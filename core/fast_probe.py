@@ -22,6 +22,14 @@ def _find_xray():
     p = shutil.which("xray")
     if p:
         return p
+    # 本地 bin/（云端下载后放这里）
+    lab = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    binp = os.path.join(lab, "bin")
+    for name in ("xray", "xray.exe"):
+        c = os.path.join(binp, name)
+        if os.path.isfile(c):
+            return c
+
     cands = [
         r"D:\Apps\Xray\xray.exe",
         os.path.join(os.environ.get("LOCALAPPDATA", ""),
@@ -32,9 +40,16 @@ def _find_xray():
     for c in cands:
         if c and os.path.isfile(c):
             return c
-    return "xray.exe"
+    return "xray"
 
-XRAY = _find_xray()
+_XRAY_CACHE = None
+
+
+def get_xray():
+    global _XRAY_CACHE
+    if _XRAY_CACHE is None:
+        _XRAY_CACHE = _find_xray()
+    return _XRAY_CACHE
 TARGET = 'https://www.gstatic.com/generate_204'
 NOC = 0x08000000
 BAD_PREFIX = ('127.', '0.0.0.0', '10.', '192.168.', '169.254.')
@@ -57,7 +72,7 @@ def test_one(args):
                    'inbounds': [{'listen': '127.0.0.1', 'port': port, 'protocol': 'socks',
                                  'settings': {'udp': False}}],
                    'outbounds': [ob]}, f, ensure_ascii=False)
-    pr = subprocess.Popen([XRAY, 'run', '-c', cfgp], stdout=subprocess.DEVNULL,
+    pr = subprocess.Popen([get_xray(), 'run', '-c', cfgp], stdout=subprocess.DEVNULL,
                           stderr=subprocess.DEVNULL, creationflags=NOC)
     try:
         for _ in range(25):
