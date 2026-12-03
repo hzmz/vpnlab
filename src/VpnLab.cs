@@ -1373,26 +1373,173 @@ namespace VpnLab
         {
             if (busy) return;
             SetBusy(true);
-            WriteLog("──── 更新节点 (" + (curEngine == "xray" ? "Xray" : "SSR") + ") ────", C.Amber);
 
-            await RunEngine("update");
+            WriteLog("════ 更新节点 ════", C.Amber);
+            WriteLog("  从云端同步（不在本地重复探测）", C.Faint);
 
-            // 更新完自动发布到公网（Gist 地址永久固定）
-            WriteLog("  自动发布到公网...", C.Faint);
-            string url = await Task.Run(() => UploadSub());
-            if (!string.IsNullOrEmpty(url))
+            // 1) 触发云端 Action
+            WriteLog("  [1/3] 触发云端更新...", C.Faint);
+            bool triggered = await Task.Run(() => TriggerCloudUpdate());
+            if (triggered)
+                WriteLog("    ✅ 云端任务已提交", C.Green);
+            else
+                WriteLog("    ⚠ 触发失败，尝试直接下载现有产物", C.Amber);
+
+            // 2) 等待云端完成并下载
+            if (triggered)
             {
-                WriteLog("  ✅ " + url, C.Cyan);
-                try { Clipboard.SetText(url); } catch { }
-                WriteLog("  地址已复制到剪贴板", C.Faint);
+                WriteLog("  [2/3] 等待云端完成（5-15 分钟，可继续用当前节点）...", C.Faint);
+                await Task.Run(() => WaitCloudUpdate());
+            }
+
+            WriteLog("  [3/3] 下载配置...", C.Faint);
+            string result = await Task.Run(() => SyncFromCloud());
+
+            if (!string.IsNullOrEmpty(result))
+            {
+                foreach (string line in result.Split('\n'))
+                {
+                    string t = line.Trim();
+                    if (t.Length > 0) WriteLog("    " + t, C.Faint);
+                }
+                WriteLog("════ 同步完成 ════", C.Green);
+
+                // 询问是否重启代理
+                if (ProxyOn())
+                {
+                    WriteLog("  代理运行中，需要重启才能用新节点", C.Amber);
+                    WriteLog("  点「停止」→「启动代理」即可", C.Faint);
+                }
             }
             else
             {
-                WriteLog("  ⚠ 自动发布失败（节点已更新，可稍后重试）", C.Amber);
+                WriteLog("  ⚠ 同步失败，继续使用当前节点", C.Amber);
             }
 
             SetBusy(false);
         }
+
+        // 触发 GitHub Actions 更新
+        bool TriggerCloudUpdate()
+        {
+            try
+            {
+                string tokFile = Path.Combine(LAB, @"data\out\github-token.txt");
+                if (!File.Exists(tokFile)) return false;
+                string token = File.ReadAllText(tokFile).Trim();
+                if (token.Length < 20) return false;
+
+                string tmp = Path.Combine(Path.GetTempPath(),
+                                          "vd_" + Guid.NewGuid().ToString("N") + ".json");
+                File.WriteAllText(tmp, "{\"ref\":\"main\"}",
+                                  new UTF8Encoding(false));
+
+                var psi = new ProcessStartInfo
+                {
+                    FileName = "curl.exe",
+                    Arguments = "-s -o NUL -w \"%{http_code}\" -m 30 -X POST " +
+                        "-H \"Authorization: token " + token + "\" " +
+                        "-H \"User-Agent: vpn-lab\" " +
+                        "-H \"Accept: application/vnd.github+json\" " +
+                        "-H \"Content-Type: application/json\" " +
+                        "--data-binary \"@" + tmp + "\" " +
+                        "\"https://api.github.com/repos/hzmz/vpnlab/actions/workflows/update.yml/dispatches\"",
+                    UseShellExecute = false,
+                    RedirectStandardOutput = true,
+                    CreateNoWindow = true
+                };
+
+                using (var pr = Process.Start(psi))
+                {
+                    string code = (pr.StandardOutput.ReadToEnd() ?? "").Trim();
+                    pr.WaitForExit(40000);
+                    try { File.Delete(tmp); } catch { }
+                    return code == "204";
+                }
+            }
+            catch { return false; }
+        }
+
+        // 轮询等待 Action 完成
+        void WaitCloudUpdate()
+        {
+            try
+            {
+                string tokFile = Path.Combine(LAB, @"data\out\github-token.txt");
+                if (!File.Exists(tokFile)) return;
+                string token = File.ReadAllText(tokFile).Trim();
+
+                var psi = new ProcessStartInfo
+                {
+                    FileName = PY,
+                    Arguments = "-c \"import json,time,urllib.request as u;" +
+                        "h={'Authorization':'token " + token + "','User-Agent':'v','Accept':'application/vnd.github+json'};" +
+                        "url='https://api.github.com/repos/hzmz/vpnlab/actions/runs?per_page=1';" +
+                        "t=time.time();" +
+                        "exec('while time.time()-t<1500:\n'+" +
+                        "' try:\n'+" +
+                        "'  r=json.loads(u.urlopen(u.Request(url,headers=h),timeout=30).read());\n'+" +
+                        "'  s=r[\"workflow_runs\"][0][\"status\"];\n'+" +
+                        "'  print(s,flush=True);\n'+" +
+                        "'  if s==\"completed\": break\n'+" +
+                        "' except Exception: pass\n'+" +
+                        "' time.sleep(15)')" + "\"",
+                    UseShellExecute = false,
+                    RedirectStandardOutput = true,
+                    CreateNoWindow = true,
+                    WorkingDirectory = LAB,
+                    StandardOutputEncoding = Encoding.UTF8
+                };
+                psi.EnvironmentVariables["PYTHONIOENCODING"] = "utf-8";
+
+                using (var pr = Process.Start(psi))
+                {
+                    string prev = "";
+                    string line;
+                    while ((line = pr.StandardOutput.ReadLine()) != null)
+                    {
+                        line = line.Trim();
+                        if (line.Length > 0 && line != prev)
+                        {
+                            prev = line;
+                            WriteLog("    云端: " + line, C.Faint);
+                        }
+                    }
+                    pr.WaitForExit(1500000);
+                }
+            }
+            catch { }
+        }
+
+        // 下载云端产物
+        string SyncFromCloud()
+        {
+            try
+            {
+                var psi = new ProcessStartInfo
+                {
+                    FileName = PY,
+                    Arguments = "\"" + Path.Combine(LAB, @"core\sync_from_cloud.py") + "\"",
+                    UseShellExecute = false,
+                    RedirectStandardOutput = true,
+                    RedirectStandardError = true,
+                    CreateNoWindow = true,
+                    WorkingDirectory = LAB,
+                    StandardOutputEncoding = Encoding.UTF8
+                };
+                psi.EnvironmentVariables["PYTHONIOENCODING"] = "utf-8";
+                psi.EnvironmentVariables["PYTHONUNBUFFERED"] = "1";
+
+                using (var pr = Process.Start(psi))
+                {
+                    string outp = pr.StandardOutput.ReadToEnd();
+                    pr.WaitForExit(180000);
+                    return pr.ExitCode == 0 ? (outp ?? "") : null;
+                }
+            }
+            catch { return null; }
+        }
+
 
         async void ENG_SWITCH_Click(object sender, EventArgs e)
         {

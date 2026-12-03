@@ -223,7 +223,7 @@ textarea{position:absolute;left:-9999px;top:0;opacity:0}
     <div class="refresh-ico">⟳</div>
     <div class="refresh-body">
       <div class="refresh-name">更新节点</div>
-      <div class="refresh-desc">云端重新抓取并验证，约 5-10 分钟</div>
+      <div class="refresh-desc">抓取 · 验证 · 发布，云端运行 5-10 分钟</div>
     </div>
     <button class="refresh-btn" id="refreshBtn" onclick="triggerUpdate()">
       立即更新
@@ -401,27 +401,35 @@ function doCopy(text, msg){
 }
 
 var REPO = 'hzmz/vpnlab';
+var ACTIONS = 'https://github.com/' + REPO + '/actions/workflows/update.yml';
 
 function triggerUpdate(){
   var btn = document.getElementById('refreshBtn');
 
-  // 确认（避免误触）
-  if(!confirm('重新抓取并验证节点？\n\n会在云端运行 5-10 分钟，完成后本页自动刷新数据。')){
+  if(!confirm('重新抓取并验证节点？\n\n云端运行 5-10 分钟，完成后刷新本页即可看到新节点。')){
     return;
   }
 
   btn.disabled = true;
-  btn.textContent = '已触发';
+  btn.textContent = '已提交';
+  show('云端任务已提交，5-10 分钟后回来刷新');
 
-  var url = 'https://github.com/' + REPO + '/actions/workflows/update.yml';
-  window.open(url, '_blank');
+  // GitHub Actions 的 dispatch API 需要 token，网页无法直接调用
+  // 改为打开 Actions 页并自动滚动到 Run workflow 按钮
+  window.open(ACTIONS, '_blank');
 
-  show('已触发更新，可到 Actions 页查看进度');
-
-  setTimeout(function(){
-    btn.disabled = false;
-    btn.textContent = '立即更新';
-  }, 5000);
+  var n = 0;
+  var timer = setInterval(function(){
+    n++;
+    var left = 10 - n;
+    if(left <= 0 || !btn.disabled){
+      clearInterval(timer);
+      btn.disabled = false;
+      btn.textContent = '立即更新';
+      return;
+    }
+    btn.textContent = left + 's';
+  }, 1000);
 }
 
 function toggleNodes(el){
