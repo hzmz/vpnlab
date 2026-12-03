@@ -11,6 +11,7 @@
   python fast_probe.py 300        只测最快的 300 个
 """
 import json, os, socket, subprocess, sys, time, concurrent.futures as cf
+from curl_bin import CURL
 
 LAB = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(LAB, 'data', 'out')
@@ -70,7 +71,7 @@ def test_one(args):
         else:
             return node['tag'], None
         t0 = time.time()
-        r = subprocess.run(['curl.exe', '-s', '-m', str(timeout), '--socks5-hostname',
+        r = subprocess.run([CURL, '-s', '-m', str(timeout), '--socks5-hostname',
                             f'127.0.0.1:{port}', '-o', 'NUL', '-w', '%{http_code}', TARGET],
                            capture_output=True, timeout=timeout + 2, creationflags=NOC)
         c = r.stdout.decode('utf-8', 'ignore').strip()

@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """重新下载全部订阅源。这是自愈链条的第一环——没有它，refresh 只是重算旧数据。"""
 import os, time, concurrent.futures as cf
+from curl_bin import CURL
 
 LAB = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SUBS = os.path.join(LAB, 'data', 'subs')
@@ -63,7 +64,7 @@ def fetch_one(item):
         cands = [url, 'https://ghfast.top/' + url, jd]
     for u in cands:
         try:
-            r = os.popen(f'curl.exe -s -m 45 -L -o "{out}" -w "%{{http_code}}" "{u}"').read().strip()
+            r = os.popen(f'{CURL} -s -m 45 -L -o "{out}" -w "%{{http_code}}" "{u}"').read().strip()
             if r == '200' and os.path.exists(out) and os.path.getsize(out) > 200:
                 n = sum(1 for ln in open(out, encoding='utf-8', errors='ignore') if '://' in ln)
                 return name, True, os.path.getsize(out), n, u.split('/')[2]

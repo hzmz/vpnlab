@@ -15,6 +15,8 @@
   python guardian.py --once    单次体检+按需修复
 """
 import json
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "core"))
+from curl_bin import CURL
 import os
 import socket
 import subprocess
@@ -86,7 +88,7 @@ def heartbeat(timeout=12):
                 'https://cp.cloudflare.com/generate_204'):
         try:
             r = subprocess.run(
-                ['curl.exe', '-s', '-m', str(timeout), '--socks5-hostname',
+                [CURL, '-s', '-m', str(timeout), '--socks5-hostname',
                  '127.0.0.1:%d' % port, '-o', 'NUL', '-w', '%{http_code}', url],
                 capture_output=True, timeout=timeout + 4, creationflags=NOC)
             if r.stdout.decode('utf-8', 'ignore').strip().startswith('2'):

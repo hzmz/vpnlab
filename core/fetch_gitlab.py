@@ -15,6 +15,7 @@ GitLab wiki 抓取器（Alvin9999 系，2026 年迁移到 GitLab）
   python fetch_gitlab.py --check  只统计不写入
 """
 import json, os, re, subprocess, sys, urllib.parse
+from curl_bin import CURL
 
 LAB = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT_DIR = os.path.join(LAB, 'data', 'subs2')
@@ -42,7 +43,7 @@ def http_get(url, timeout=30):
     """优先走本地代理，失败则直连。"""
     for extra in (['--proxy', PROXY], []):
         try:
-            cmd = ['curl.exe', '-s', '-m', str(timeout), '-L',
+            cmd = [CURL, '-s', '-m', str(timeout), '-L',
                    '-H', 'User-Agent: Mozilla/5.0 (compatible; vpnlab/1.0)']
             cmd += extra + [url]
             r = subprocess.run(cmd, capture_output=True, timeout=timeout + 8,

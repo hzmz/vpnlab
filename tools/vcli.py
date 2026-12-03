@@ -10,6 +10,8 @@ vpn-lab 一键控制台
     python vcli.py refresh   重抓订阅 + 重测 + 重建配置（耗时约 6-10 分钟）
 """
 import json, os, socket, subprocess, sys, time
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "core"))
+from curl_bin import CURL
 
 LAB = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(LAB, 'data', 'out')
@@ -91,7 +93,7 @@ def stop():
 
 
 def curl(url, timeout=20, extra=None):
-    cmd = ['curl.exe', '-s', '-L', '-m', str(timeout), '--socks5-hostname', f'127.0.0.1:{SOCKS}',
+    cmd = [CURL, '-s', '-L', '-m', str(timeout), '--socks5-hostname', f'127.0.0.1:{SOCKS}',
            '-o', 'NUL', '-w', '%{http_code} %{time_total} %{size_download} %{speed_download}']
     if extra:
         cmd += extra
@@ -178,7 +180,7 @@ def test():
         print('=' * 66)
 
     # 出口
-    r = subprocess.run(['curl.exe', '-s', '-m', '15', '--socks5-hostname',
+    r = subprocess.run([CURL, '-s', '-m', '15', '--socks5-hostname',
                         f'127.0.0.1:{SOCKS}', 'https://www.cloudflare.com/cdn-cgi/trace'],
                        capture_output=True, text=True, creationflags=NOC)
     for ln in r.stdout.splitlines():

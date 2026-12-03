@@ -16,6 +16,7 @@ ShadowsocksR 客户端管理（供上位机调用）
   修改后需要重启客户端进程才会重载。
 """
 import base64
+from curl_bin import CURL
 import json
 import os
 import re
@@ -367,7 +368,7 @@ def cmd_test(timeout=20):
         return 1
 
     # 1) 连通性
-    r = subprocess.run(['curl.exe', '-s', '-m', str(timeout), '--socks5-hostname',
+    r = subprocess.run([CURL, '-s', '-m', str(timeout), '--socks5-hostname',
                         '127.0.0.1:1080', '-o', 'NUL', '-w', '%{http_code} %{time_total}',
                         TEST_URL],
                        capture_output=True, text=True, timeout=timeout + 5, creationflags=NOC)
@@ -381,7 +382,7 @@ def cmd_test(timeout=20):
     ip = ''
     for svc in ('https://api.ipify.org', 'https://icanhazip.com'):
         try:
-            r2 = subprocess.run(['curl.exe', '-s', '-m', str(timeout), '--socks5-hostname',
+            r2 = subprocess.run([CURL, '-s', '-m', str(timeout), '--socks5-hostname',
                                  '127.0.0.1:1080', svc],
                                 capture_output=True, timeout=timeout + 5,
                                 creationflags=NOC)
