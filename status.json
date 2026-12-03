@@ -1,9 +1,8 @@
 {
-  "updated": "2026-12-03 17:42:09",
-  "updated_utc": "2026-12-03T17:42:09Z",
-  "nodes": 4,
-  "elapsed": 51.3,
-  "platform": "Linux/x86_64",
-  "fastest_ms": 411,
-  "avg_ms": 622
+  "updated": "2026-12-04 02:11:03",
+  "updated_utc": "2026-12-03T18:11:03Z",
+  "nodes": 120,
+  "elapsed": 519.8,
+  "source": "local-probe",
+  "fastest_ms": 1006
 }
