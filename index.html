@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VPN-Lab</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
+body{background:#1A1C23;color:#E8EAF0;
+     font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+     line-height:1.65;font-size:15px;
+     min-height:100vh;padding:0 0 40px}
+
+/* ── 顶栏 ── */
+.top{background:linear-gradient(135deg,#252832 0%,#1E2029 100%);
+     padding:22px 20px 20px;border-bottom:1px solid #2F333F;
+     position:sticky;top:0;z-index:10;backdrop-filter:blur(12px)}
+.brand{display:flex;align-items:center;gap:11px;margin-bottom:5px}
+.logo{width:34px;height:34px;border-radius:50%;
+      background:linear-gradient(135deg,#38CD85,#2BA86B);
+      display:flex;align-items:center;justify-content:center;
+      font-size:17px;box-shadow:0 3px 12px rgba(56,205,133,.32)}
+h1{font-size:20px;font-weight:700;letter-spacing:-.3px}
+.meta{color:#7A8090;font-size:12px;margin-left:45px}
+.dot{display:inline-block;width:6px;height:6px;border-radius:50%;
+     background:#38CD85;margin-right:5px;vertical-align:middle;
+     box-shadow:0 0 7px rgba(56,205,133,.85)}
+
+.wrap{max-width:680px;margin:0 auto;padding:0 16px}
+
+/* ── 卡片 ── */
+.card{background:#242731;border-radius:14px;padding:18px;
+      margin-top:14px;border:1px solid #303440}
+.card-h{font-size:13px;font-weight:700;color:#8FA3C7;
+        text-transform:uppercase;letter-spacing:.6px;
+        margin-bottom:4px;display:flex;align-items:center;gap:7px}
+.card-d{font-size:12.5px;color:#7A8090;margin-bottom:13px;line-height:1.55}
+
+/* ── 订阅框 ── */
+.subbox{background:#191B22;border:1px solid #2E323E;border-radius:10px;
+        padding:13px 14px;margin-bottom:11px}
+.sublabel{font-size:10.5px;color:#5F6577;text-transform:uppercase;
+          letter-spacing:.8px;margin-bottom:5px}
+.suburl{font-family:'SF Mono',Consolas,monospace;font-size:11.5px;
+        color:#6DDBA0;word-break:break-all;line-height:1.65;
+        user-select:all;-webkit-user-select:all}
+
+/* ── 按钮 ── */
+.btn{width:100%;padding:14px;border:none;border-radius:10px;
+     font-size:14.5px;font-weight:700;color:#fff;cursor:pointer;
+     font-family:inherit;display:flex;align-items:center;
+     justify-content:center;gap:7px;transition:transform .1s,opacity .15s}
+.btn:active{transform:scale(.975);opacity:.85}
+.b-green{background:linear-gradient(135deg,#38CD85,#2FB574);
+         box-shadow:0 4px 16px rgba(56,205,133,.26)}
+.b-blue{background:linear-gradient(135deg,#5457E5,#4346CC);
+        box-shadow:0 4px 16px rgba(84,87,229,.24)}
+.b-gray{background:#2F333F;color:#B8BEC9;box-shadow:none}
+
+/* ── 折叠区 ── */
+.collapse-h{display:flex;align-items:center;justify-content:space-between;
+            cursor:pointer;user-select:none;-webkit-user-select:none;
+            padding:2px 0}
+.collapse-h .left{display:flex;align-items:center;gap:8px}
+.collapse-h .arrow{color:#5F6577;font-size:11px;
+                   transition:transform .25s;display:inline-block}
+.collapse-h.open .arrow{transform:rotate(90deg)}
+.collapse-body{max-height:0;overflow:hidden;
+               transition:max-height .32s ease-out}
+.collapse-body.open{max-height:4000px;transition:max-height .42s ease-in}
+.count-badge{background:#2F333F;color:#8FA3C7;font-size:10.5px;
+             font-weight:700;padding:2px 8px;border-radius:10px;
+             font-family:Consolas,monospace}
+
+/* ── 节点 ── */
+.node{background:#1D1F27;border-radius:10px;padding:13px 14px;
+      margin-bottom:8px;display:flex;align-items:center;gap:11px;
+      border:1px solid #2A2E39;transition:border-color .15s}
+.node:active{border-color:#3A4150}
+.node-info{flex:1;min-width:0}
+.node-name{font-size:13.5px;font-weight:600;white-space:nowrap;
+           overflow:hidden;text-overflow:ellipsis;margin-bottom:2px}
+.node-tag{font-size:10.5px;color:#6B7181;font-family:Consolas,monospace;
+          display:flex;gap:8px}
+.pill{padding:1px 7px;border-radius:4px;font-size:9.5px;
+      font-weight:700;letter-spacing:.3px}
+.p-ss{background:#1F3A2E;color:#4FD693}
+.p-vless{background:#252A4A;color:#7B84F5}
+.p-vmess{background:#3A2A1F;color:#E09B4F}
+.p-ssr{background:#1F2A3A;color:#5B9BE0}
+
+.cp{background:#38CD85;border:none;color:#fff;padding:9px 16px;
+    border-radius:8px;font-size:12.5px;font-weight:700;cursor:pointer;
+    white-space:nowrap;font-family:inherit;flex-shrink:0;
+    transition:transform .1s,background .15s}
+.cp:active{transform:scale(.94);background:#2FB574}
+.cp.ssr{background:#3A7BD5}
+.cp.ssr:active{background:#3268B5}
+
+/* ── 更新按钮 ── */
+.refresh{display:flex;align-items:center;gap:13px;
+         background:linear-gradient(135deg,#2A2E3A,#23262F);
+         border:1px solid #343848;border-radius:11px;padding:15px;
+         margin-bottom:11px}
+.refresh-ico{width:42px;height:42px;border-radius:10px;flex-shrink:0;
+             background:linear-gradient(135deg,#F5A623,#D98A10);
+             display:flex;align-items:center;justify-content:center;
+             font-size:20px;box-shadow:0 3px 12px rgba(245,166,35,.28)}
+.refresh-body{flex:1;min-width:0}
+.refresh-name{font-size:14px;font-weight:700;margin-bottom:3px}
+.refresh-desc{font-size:11.5px;color:#6B7181;line-height:1.55}
+.refresh-btn{background:#38CD85;border:none;color:#fff;padding:11px 18px;
+             border-radius:9px;font-size:13px;font-weight:700;
+             cursor:pointer;font-family:inherit;white-space:nowrap;
+             flex-shrink:0;transition:transform .1s,background .15s}
+.refresh-btn:active{transform:scale(.94);background:#2FB574}
+.refresh-btn:disabled{background:#3A3E4A;color:#6B7181;cursor:not-allowed}
+.updated{font-size:11px;color:#5F6577;margin-top:9px;
+         display:flex;align-items:center;gap:5px}
+.updated .live{width:5px;height:5px;border-radius:50%;background:#38CD85}
+
+/* ── 下载 ── */
+.dl{display:flex;align-items:center;gap:12px;background:#1D1F27;
+    border:1px solid #2A2E39;border-radius:11px;padding:14px;
+    margin-bottom:9px;text-decoration:none;color:inherit;
+    transition:border-color .15s,background .15s}
+.dl:active{border-color:#38CD85;background:#1F242C}
+.dl-ico{width:40px;height:40px;border-radius:9px;flex-shrink:0;
+        display:flex;align-items:center;justify-content:center;
+        font-size:19px;font-weight:700}
+.ico-and{background:linear-gradient(135deg,#3DDC84,#2BA86B);color:#fff}
+.ico-win{background:linear-gradient(135deg,#4A9EFF,#2E7BD6);color:#fff}
+.ico-app{background:linear-gradient(135deg,#A0A4AE,#6B7080);color:#fff}
+.dl-body{flex:1;min-width:0}
+.dl-name{font-size:13.5px;font-weight:700;margin-bottom:2px}
+.dl-desc{font-size:11px;color:#6B7181;line-height:1.5}
+.dl-arrow{color:#4E5464;font-size:16px;flex-shrink:0}
+
+/* ── 步骤 ── */
+.steps{counter-reset:st;margin:0;padding:0;list-style:none}
+.steps li{counter-increment:st;position:relative;
+          padding-left:32px;margin-bottom:13px;
+          font-size:13px;color:#A8AEB9;line-height:1.7}
+.steps li::before{content:counter(st);
+                  position:absolute;left:0;top:1px;
+                  width:22px;height:22px;border-radius:50%;
+                  background:#2A3340;color:#6DDBA0;
+                  font-size:11px;font-weight:700;
+                  display:flex;align-items:center;justify-content:center;
+                  font-family:Consolas,monospace}
+.steps li b{color:#E8EAF0;font-weight:600}
+.code{background:#16181E;border:1px solid #2A2E39;border-radius:6px;
+      padding:2px 7px;font-family:Consolas,monospace;font-size:11.5px;
+      color:#6DDBA0;display:inline-block;margin:2px 0}
+
+/* ── 提示 ── */
+.tip{background:linear-gradient(135deg,#1F2E26,#1B2820);
+     border-left:3px solid #38CD85;padding:14px 16px;
+     border-radius:0 10px 10px 0;font-size:12.5px;
+     color:#9FC7B0;margin-top:14px;line-height:1.75}
+.tip b{color:#38CD85;display:block;margin-bottom:6px;font-size:13px}
+.tip ol{margin:0;padding-left:18px}
+.tip li{margin-bottom:3px}
+
+/* ── Toast ── */
+.toast{position:fixed;left:50%;bottom:46px;transform:translateX(-50%) translateY(90px);
+       background:#38CD85;color:#fff;padding:13px 26px;border-radius:11px;
+       font-weight:700;font-size:14px;z-index:99;
+       transition:transform .28s cubic-bezier(.34,1.56,.64,1),opacity .28s;
+       box-shadow:0 8px 30px rgba(0,0,0,.5);opacity:0;pointer-events:none;
+       display:flex;align-items:center;gap:8px}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+textarea{position:absolute;left:-9999px;top:0;opacity:0}
+
+/* ── 底栏 ── */
+.foot{text-align:center;color:#4E5464;font-size:11px;
+      margin-top:26px;padding-top:16px;border-top:1px solid #24272F}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="brand">
+    <div class="logo">✈</div>
+    <h1>VPN-Lab</h1>
+  </div>
+  <div class="meta">
+    <span class="dot"></span>12-03 16:49 · 10 个节点可用
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- 节点更新 -->
+  <div class="refresh">
+    <div class="refresh-ico">⟳</div>
+    <div class="refresh-body">
+      <div class="refresh-name">更新节点</div>
+      <div class="refresh-desc">云端重新抓取并验证，约 5-10 分钟</div>
+    </div>
+    <button class="refresh-btn" id="refreshBtn" onclick="triggerUpdate()">
+      立即更新
+    </button>
+  </div>
+  <div class="updated">
+    <span class="live"></span>
+    <span>上次更新: 12-03 16:49 · 10 个节点可用</span>
+  </div>
+
+  <!-- 订阅地址 -->
+  <div class="card">
+    <div class="card-h">📡 订阅地址</div>
+    <div class="card-d">复制后粘贴到 v2rayNG 的订阅设置，更新节点后地址不变</div>
+    <div class="subbox">
+      <div class="sublabel">Subscription URL</div>
+      <div class="suburl">https://gist.githubusercontent.com/hzmz/b943ad63ddcbe531d23eb8a360c7c803/raw/sub.txt</div>
+    </div>
+    <button class="btn b-green" onclick="cpSub()">
+      复制订阅地址
+    </button>
+  </div>
+
+  <!-- 快捷操作 -->
+  <div class="card">
+    <div class="card-h">⚡ 快捷导入</div>
+    <div class="card-d">不订阅也行，直接复制节点粘贴导入</div>
+    <button class="btn b-blue" onclick="cpAll()">
+      复制全部 10 个节点
+    </button>
+  </div>
+
+  <!-- 节点列表（默认折叠） -->
+  <div class="card">
+    <div class="collapse-h" onclick="toggleNodes(this)">
+      <div class="left">
+        <span class="arrow">▶</span>
+        <span class="card-h" style="margin:0">节点列表</span>
+        <span class="count-badge">10</span>
+      </div>
+      <span style="font-size:11.5px;color:#5F6577">点击展开</span>
+    </div>
+    <div class="collapse-body" id="nodeBody">
+      <div class="card-d" style="margin-top:11px">点右侧「复制」单个导入</div>
+      <div class="node"><div class="node-info"><div class="node-name">SHADOWSOCKS-n00020</div><div class="node-tag"><span class="pill p-ss">SS</span><span>202.50.253.99:19999</span></div></div><button class="cp" onclick="doCopy('ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@202.50.253.99:19999#SHADOWSOCKS-n00020','节点已复制')">复制</button></div>
+<div class="node"><div class="node-info"><div class="node-name">VLESS-n02909</div><div class="node-tag"><span class="pill p-vless">VLESS</span><span>31.130.131.133:777</span></div></div><button class="cp" onclick="doCopy('vless://1570ac88-2463-41eb-9edd-2c6c93557933@31.130.131.133:777?encryption=none&type=grpc&security=reality&sni=amd.com&pbk=L_lqpUxDX1VxNVHX0En6ExWQT5o08hD_O9O0oAeae2s&sid=d640ce767f&fp=chrome#VLESS-n02909','节点已复制')">复制</button></div>
+<div class="node"><div class="node-info"><div class="node-name">SHADOWSOCKS-n00016</div><div class="node-tag"><span class="pill p-ss">SS</span><span>202.50.253.63:19999</span></div></div><button class="cp" onclick="doCopy('ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@202.50.253.63:19999#SHADOWSOCKS-n00016','节点已复制')">复制</button></div>
+<div class="node"><div class="node-info"><div class="node-name">SHADOWSOCKS-n00018</div><div class="node-tag"><span class="pill p-ss">SS</span><span>202.50.253.54:19999</span></div></div><button class="cp" onclick="doCopy('ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@202.50.253.54:19999#SHADOWSOCKS-n00018','节点已复制')">复制</button></div>
+<div class="node"><div class="node-info"><div class="node-name">SHADOWSOCKS-n00014</div><div class="node-tag"><span class="pill p-ss">SS</span><span>202.50.253.27:19999</span></div></div><button class="cp" onclick="doCopy('ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@202.50.253.27:19999#SHADOWSOCKS-n00014','节点已复制')">复制</button></div>
+<div class="node"><div class="node-info"><div class="node-name">VLESS-n02888</div><div class="node-tag"><span class="pill p-vless">VLESS</span><span>45.150.36.111:443</span></div></div><button class="cp" onclick="doCopy('vless://810d2d46-81e4-4a3a-a9e5-0ce91983b8ed@45.150.36.111:443?encryption=none&type=xhttp&security=reality&sni=www.sutd.edu.sg&pbk=PKq6DUuCFHau4FteyGUU9jPEi1xJaAh5PmfqOaXWwQ8&sid=0123456789abcdef&fp=chrome#VLESS-n02888','节点已复制')">复制</button></div>
+<div class="node"><div class="node-info"><div class="node-name">SHADOWSOCKS-n00017</div><div class="node-tag"><span class="pill p-ss">SS</span><span>202.50.253.18:19999</span></div></div><button class="cp" onclick="doCopy('ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@202.50.253.18:19999#SHADOWSOCKS-n00017','节点已复制')">复制</button></div>
+<div class="node"><div class="node-info"><div class="node-name">SHADOWSOCKS-n00001</div><div class="node-tag"><span class="pill p-ss">SS</span><span>47.254.171.1:443</span></div></div><button class="cp" onclick="doCopy('ss://MjAyMi1ibGFrZTMtY2hhY2hhMjAtcG9seTEzMDU6OHlPM0FOV2VmdXVHczFsUktYRUNRQTFGRWh4bFdGVjJwcFFNY0JhWm81WT0@47.254.171.1:443#SHADOWSOCKS-n00001','节点已复制')">复制</button></div>
+<div class="node"><div class="node-info"><div class="node-name">VLESS-n00290</div><div class="node-tag"><span class="pill p-vless">VLESS</span><span>107.150.93.52:443</span></div></div><button class="cp" onclick="doCopy('vless://30b206c7-d2b5-4ba7-acf6-5e09b67fc602@107.150.93.52:443?encryption=none&type=xhttp&security=tls&sni=30b206c7.ferrin.uk&fp=firefox#VLESS-n00290','节点已复制')">复制</button></div>
+<div class="node"><div class="node-info"><div class="node-name">SHADOWSOCKS-n00015</div><div class="node-tag"><span class="pill p-ss">SS</span><span>202.50.253.36:19999</span></div></div><button class="cp" onclick="doCopy('ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@202.50.253.36:19999#SHADOWSOCKS-n00015','节点已复制')">复制</button></div>
+    </div>
+  </div>
+
+  <div class="card"><div class="collapse-h" onclick="toggleSsr(this)"><div class="left"><span class="arrow">▶</span><span class="card-h" style="margin:0">SSR 节点</span><span class="count-badge">2</span></div><span style="font-size:11.5px;color:#5F6577">点击展开</span></div><div class="collapse-body" id="ssrBody"><div class="card-d" style="margin-top:11px">v2rayNG 不支持，需 ShadowsocksR 客户端</div><div class="node"><div class="node-info"><div class="node-name">SSR 节点</div><div class="node-tag"><span class="pill p-ssr">SSR</span></div></div><button class="cp ssr" onclick="doCopy('ssr://c3NyMi43NjI5ODgueHl6OjMzMzM2OmF1dGhfY2hhaW5fYTpjaGFjaGEyMC1pZXRmOnRsczEuMl90aWNrZXRfYXV0aDpaRzl1WjNSaGFYZGhibWN1WTI5dC8_b2Jmc3BhcmFtPSZyZW1hcmtzPVUxTlM2SXFDNTRLNQ','SSR 已复制')">复制</button></div>
+<div class="node"><div class="node-info"><div class="node-name">SSR 节点</div><div class="node-tag"><span class="pill p-ssr">SSR</span></div></div><button class="cp ssr" onclick="doCopy('ssr://c3NyMi43NjI5ODgueHl6OjMzMzM2OmF1dGhfY2hhaW5fYTpjaGFjaGEyMC1pZXRmOnRsczEuMl90aWNrZXRfYXV0aDpaRzl1WjNSaGFYZGhibWN1WTI5dC8_cmVtYXJrcz1VMU5TNklxQzU0SzU','SSR 已复制')">复制</button></div><button class="btn b-blue" style="margin-top:10px" onclick="cpSsr()">复制全部 SSR</button></div></div>
+
+  <!-- 客户端下载 -->
+  <div class="card">
+    <div class="card-h">⬇ 客户端下载</div>
+    <div class="card-d">没有装客户端？先下载一个</div>
+
+    <a class="dl" href="https://github.com/2dust/v2rayNG/releases/latest"
+       target="_blank" rel="noopener">
+      <div class="dl-ico ico-and">🤖</div>
+      <div class="dl-body">
+        <div class="dl-name">v2rayNG（安卓）</div>
+        <div class="dl-desc">最主流，选 arm64-v8a 版 · GitHub Releases</div>
+      </div>
+      <div class="dl-arrow">›</div>
+    </a>
+
+    <a class="dl" href="https://github.com/2dust/v2rayNG/releases/download/2.3.15/v2rayNG_2.3.15_arm64-v8a.apk"
+       target="_blank" rel="noopener">
+      <div class="dl-ico ico-app">📦</div>
+      <div class="dl-body">
+        <div class="dl-name">直接下载 APK</div>
+        <div class="dl-desc">2.3.15 arm64-v8a · 30.9 MB · 绝大多数手机适用</div>
+      </div>
+      <div class="dl-arrow">›</div>
+    </a>
+
+    <a class="dl" href="https://github.com/2dust/v2rayN/releases/latest"
+       target="_blank" rel="noopener">
+      <div class="dl-ico ico-win">🖥</div>
+      <div class="dl-body">
+        <div class="dl-name">v2rayN（Windows）</div>
+        <div class="dl-desc">电脑端，选 v2rayN-windows-64.zip</div>
+      </div>
+      <div class="dl-arrow">›</div>
+    </a>
+
+    <div class="tip" style="margin-top:12px">
+      <b>下载很慢？</b>
+      国内访问 GitHub 可能限速。可以先用手机流量，或找镜像站点。
+    </div>
+  </div>
+
+  <!-- 使用教程 -->
+  <div class="card">
+    <div class="card-h">📖 使用教程</div>
+    <div class="card-d">从零开始，5 步搞定</div>
+
+    <ol class="steps">
+      <li>
+        <b>下载安装 v2rayNG</b><br>
+        点上面的下载链接，装好后打开
+      </li>
+      <li>
+        <b>复制订阅地址</b><br>
+        回到本页顶部，点「复制订阅地址」
+      </li>
+      <li>
+        <b>添加订阅</b><br>
+        v2rayNG 左上角 <span class="code">☰</span> →
+        <span class="code">订阅分组设置</span> →
+        右上角 <span class="code">+</span><br>
+        备注填 <span class="code">VPN-Lab</span>，
+        URL 长按粘贴
+      </li>
+      <li>
+        <b>更新订阅</b><br>
+        返回首页 → 右上角 <span class="code">⋮</span> →
+        <span class="code">更新订阅</span><br>
+        等几秒，列表出现 10 个节点
+      </li>
+      <li>
+        <b>连接</b><br>
+        点一个节点选中，再点右下角圆形按钮<br>
+        首次会请求 VPN 权限，点「允许」<br>
+        状态栏出现钥匙图标 = 已连接
+      </li>
+    </ol>
+
+    <div class="tip">
+      <b>连不上怎么办</b>
+      1. 换一个节点试试（有些节点会失效）<br>
+      2. 优先选 VLESS 协议（比 SS 抗封锁）<br>
+      3. 还不通就回来点「复制全部节点」，逐个粘贴导入
+    </div>
+  </div>
+
+  <div class="foot">
+    VPN-Lab · 节点来自公开订阅源自动筛选
+  </div>
+
+</div>
+
+<div class="toast" id="toast">
+  <span>✓</span><span id="toast-text">已复制</span>
+</div>
+
+<textarea id="suburl">https://gist.githubusercontent.com/hzmz/b943ad63ddcbe531d23eb8a360c7c803/raw/sub.txt</textarea>
+<textarea id="allnodes">ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@202.50.253.99:19999#SHADOWSOCKS-n00020
+vless://1570ac88-2463-41eb-9edd-2c6c93557933@31.130.131.133:777?encryption=none&amp;type=grpc&amp;security=reality&amp;sni=amd.com&amp;pbk=L_lqpUxDX1VxNVHX0En6ExWQT5o08hD_O9O0oAeae2s&amp;sid=d640ce767f&amp;fp=chrome#VLESS-n02909
+ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@202.50.253.63:19999#SHADOWSOCKS-n00016
+ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@202.50.253.54:19999#SHADOWSOCKS-n00018
+ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@202.50.253.27:19999#SHADOWSOCKS-n00014
+vless://810d2d46-81e4-4a3a-a9e5-0ce91983b8ed@45.150.36.111:443?encryption=none&amp;type=xhttp&amp;security=reality&amp;sni=www.sutd.edu.sg&amp;pbk=PKq6DUuCFHau4FteyGUU9jPEi1xJaAh5PmfqOaXWwQ8&amp;sid=0123456789abcdef&amp;fp=chrome#VLESS-n02888
+ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@202.50.253.18:19999#SHADOWSOCKS-n00017
+ss://MjAyMi1ibGFrZTMtY2hhY2hhMjAtcG9seTEzMDU6OHlPM0FOV2VmdXVHczFsUktYRUNRQTFGRWh4bFdGVjJwcFFNY0JhWm81WT0@47.254.171.1:443#SHADOWSOCKS-n00001
+vless://30b206c7-d2b5-4ba7-acf6-5e09b67fc602@107.150.93.52:443?encryption=none&amp;type=xhttp&amp;security=tls&amp;sni=30b206c7.ferrin.uk&amp;fp=firefox#VLESS-n00290
+ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@202.50.253.36:19999#SHADOWSOCKS-n00015</textarea>
+<textarea id="allssr">ssr://c3NyMi43NjI5ODgueHl6OjMzMzM2OmF1dGhfY2hhaW5fYTpjaGFjaGEyMC1pZXRmOnRsczEuMl90aWNrZXRfYXV0aDpaRzl1WjNSaGFYZGhibWN1WTI5dC8_b2Jmc3BhcmFtPSZyZW1hcmtzPVUxTlM2SXFDNTRLNQ
+ssr://c3NyMi43NjI5ODgueHl6OjMzMzM2OmF1dGhfY2hhaW5fYTpjaGFjaGEyMC1pZXRmOnRsczEuMl90aWNrZXRfYXV0aDpaRzl1WjNSaGFYZGhibWN1WTI5dC8_cmVtYXJrcz1VMU5TNklxQzU0SzU</textarea>
+
+<script>
+var toastTimer = null;
+function show(msg){
+  var t = document.getElementById('toast');
+  document.getElementById('toast-text').textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 1700);
+}
+
+function doCopy(text, msg){
+  if(!text){ show('内容为空'); return; }
+  var ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.left = '-9999px';
+  ta.style.top = '0';
+  document.body.appendChild(ta);
+  ta.focus();
+  ta.select();
+  ta.setSelectionRange(0, text.length);
+  var ok = false;
+  try { ok = document.execCommand('copy'); } catch(e) {}
+  document.body.removeChild(ta);
+  show(ok ? (msg || '已复制') : '复制失败，请长按选择');
+}
+
+var REPO = 'hzmz/vpnlab';
+
+function triggerUpdate(){
+  var btn = document.getElementById('refreshBtn');
+
+  // 确认（避免误触）
+  if(!confirm('重新抓取并验证节点？\n\n会在云端运行 5-10 分钟，完成后本页自动刷新数据。')){
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = '已触发';
+
+  var url = 'https://github.com/' + REPO + '/actions/workflows/update.yml';
+  window.open(url, '_blank');
+
+  show('已触发更新，可到 Actions 页查看进度');
+
+  setTimeout(function(){
+    btn.disabled = false;
+    btn.textContent = '立即更新';
+  }, 5000);
+}
+
+function toggleNodes(el){
+  var body = document.getElementById('nodeBody');
+  var open = body.classList.toggle('open');
+  el.classList.toggle('open', open);
+  el.querySelector('span:last-child').textContent = open ? '点击收起' : '点击展开';
+}
+function toggleSsr(el){
+  var body = document.getElementById('ssrBody');
+  if(!body) return;
+  var open = body.classList.toggle('open');
+  el.classList.toggle('open', open);
+  el.querySelector('span:last-child').textContent = open ? '点击收起' : '点击展开';
+}
+function cpSub(){
+  doCopy(document.getElementById('suburl').value.trim(), '订阅地址已复制');
+}
+function cpAll(){
+  doCopy(document.getElementById('allnodes').value, '全部 10 个节点已复制');
+}
+function cpSsr(){
+  doCopy(document.getElementById('allssr').value, 'SSR 节点已复制');
+}
+</script>
+</body>
+</html>

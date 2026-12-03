@@ -1,0 +1,106 @@
+==============================================================
+  云端节点更新
+==============================================================
+  平台: Linux x86_64
+  Python: 3.12.16
+
+[1/8] 抓取订阅源...
+    下载 21 个订阅源（并发 6）...
+      ❌ igareck_vless.txt      全部镜像失败
+      ❌ igareck_ss.txt         全部镜像失败
+      ❌ igareck_reality.txt    全部镜像失败
+      ❌ aviamasters_all.txt    全部镜像失败
+      ❌ aviamasters_ver.txt    全部镜像失败
+      ❌ radikal_top100.txt     全部镜像失败
+      ❌ morpheusadam.txt       全部镜像失败
+      ❌ pornnewbee.txt         全部镜像失败
+      ❌ kort0881.txt           全部镜像失败
+      ❌ longlon_sub1.txt       全部镜像失败
+      ❌ ermaozi.txt            全部镜像失败
+      ❌ nomorewalls.txt        全部镜像失败
+      ❌ ripaojiedian.txt       全部镜像失败
+      ❌ ripao_cl.txt           全部镜像失败
+      ❌ pawd2.txt              全部镜像失败
+      ❌ freefq.txt             全部镜像失败
+      ❌ zhangkai.txt           全部镜像失败
+      ❌ zk_meta.txt            全部镜像失败
+      ❌ anaer.txt              全部镜像失败
+      ❌ alvin_sub.txt          全部镜像失败
+      ❌ alvin_sub.yaml         全部镜像失败
+    成功 0/21，共 0 行 URI，用时 0s
+    ⚠️  成功源太少，可能是网络问题，建议先确认代理可用
+    /bin/sh: 1: curl.exe: not found
+    /bin/sh: 1: curl.exe: not found
+    /bin/sh: 1: curl.exe: not found
+    /bin/sh: 1: curl.exe: not found
+    /bin/sh: 1: curl.exe: not found
+    /bin/sh: 1: curl.exe: not found
+    /bin/sh: 1: curl.exe: not found
+    /bin/sh: 1: curl.exe: not found
+    /bin/sh: 1: curl.exe: not found
+    /bin/sh: 1: curl.exe: not found
+    /bin/sh: 1: curl.exe: not found
+    /bin/sh: 1: curl.exe: not found
+    /bin/sh: 1: curl.exe: not found
+    /bin/sh: 1: curl.exe: not found
+    /bin/sh: 1: curl.exe: not found
+    /bin/sh: 1: curl.exe: not found
+    /bin/sh: 1: curl.exe: not found/bin/sh: 1: curl.exe: not found
+    /bin/sh: 1: curl.exe: not found
+    /bin/sh: 1: curl.exe: not found
+    /bin/sh: 1: curl.exe: not found
+    /bin/sh: 1: curl.exe: not found/bin/sh: 1: curl.exe: not found
+    /bin/sh: 1: curl.exe: not found/bin/sh: 1: curl.exe: not found
+    /bin/sh: 1: curl.exe: not found
+    /bin/sh: 1: curl.exe: not found
+    /bin/sh: 1: curl.exe: not found
+    /bin/sh: 1: curl.exe: not found
+    /bin/sh: 1: curl.exe: not found
+    /bin/sh: 1: curl.exe: not found
+    /bin/sh: 1: curl.exe: not found
+    /bin/sh: 1: curl.exe: not found
+    /bin/sh: 1: curl.exe: not found
+    /bin/sh: 1: curl.exe: not found
+    /bin/sh: 1: curl.exe: not found
+    /bin/sh: 1: curl.exe: not found
+    /bin/sh: 1: curl.exe: not found
+    /bin/sh: 1: curl.exe: not found
+    /bin/sh: 1: curl.exe: not found
+    /bin/sh: 1: curl.exe: not found
+    /bin/sh: 1: curl.exe: not found
+    /bin/sh: 1: curl.exe: not found
+    /bin/sh: 1: curl.exe: not found
+    /bin/sh: 1: curl.exe: not found
+
+[2/8] 解析节点...
+    解析出 0 个节点
+
+[3/8] TCP 可达性探测...
+    待探测 0 个节点，并发 256
+    TCP 可达 0/0，耗时 0s
+    最快 25: []
+
+[4/8] 跳过真实探测 (--no-probe)
+
+[6/8] 合并与淘汰...
+    没有可用数据
+      可用节点 0 个
+    无可用节点
+
+[7/8] 导出订阅...
+    没有可导出的节点
+
+[8/8] 生成网页...
+    ============================================================
+      生成网页
+    ============================================================
+      节点: 10 个
+      大小: 23682 字节
+      已保存: data\mobile\index.html
+      --build-only：跳过上传
+
+==============================================================
+  完成，耗时 0.3 秒
+  可用节点: 10 个
+==============================================================
+  状态: data\out\last-update.json
