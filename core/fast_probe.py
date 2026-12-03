@@ -123,17 +123,52 @@ def main():
 
     nodes = {n['tag']: n for n in json.load(open(os.path.join(OUT, 'nodes.json'), encoding='utf-8'))}
     alive = json.load(open(os.path.join(OUT, 'tcp_alive.json'), encoding='utf-8'))
-    prio = {'reality': 0, 'tls': 1}
-    pool = []
+    # 按协议分组，避免某一类（如 reality）占满所有候选
+    buckets = {}
     for t, ms in alive.items():
         n = nodes.get(t)
         if not n:
             continue
+        proto = n.get('protocol', '?')
         sec = n['streamSettings'].get('security')
-        pool.append((prio.get(sec, 2), ms, n))
-    pool.sort(key=lambda x: (x[0], x[1]))
+        # 组名：协议 + 安全层，保证多样性
+        key = f'{proto}/{sec}'
+        buckets.setdefault(key, []).append((ms, n))
+
+    # 每组内按延迟排序
+    for k in buckets:
+        buckets[k].sort(key=lambda x: x[0])
+
+    # 优先组顺序（reality 抗封锁最强）
+    order = ['vless/reality', 'vless/tls', 'vmess/tls',
+             'trojan/tls', 'vless/none', 'vmess/none',
+             'shadowsocks/none', 'trojan/none']
+
+    pool = []
     if limit:
-        pool = pool[:limit]
+        # 轮询分配：每次从各组取一个，直到填满 limit
+        idx = {k: 0 for k in buckets}
+        keys = [k for k in order if k in buckets]
+        keys += [k for k in buckets if k not in order]
+        while len(pool) < limit:
+            added = False
+            for k in keys:
+                if idx[k] < len(buckets[k]):
+                    ms, n = buckets[k][idx[k]]
+                    idx[k] += 1
+                    pool.append((0, ms, n))
+                    added = True
+                    if len(pool) >= limit:
+                        break
+            if not added:
+                break
+        # 池内按延迟重排（探测时优先快节点）
+        pool.sort(key=lambda x: x[1])
+    else:
+        for k in buckets:
+            for ms, n in buckets[k]:
+                pool.append((0, ms, n))
+        pool.sort(key=lambda x: x[1])
 
     print(f'候选 {len(pool)}  并发 {workers}  超时 {timeout}s', flush=True)
     t0 = time.time()

@@ -186,7 +186,7 @@ def main():
         if xr:
             print('    ✅ %s' % xr)
             print('\n[5/8] 真实代理探测（几分钟）...')
-            run('fast_probe.py', ['600', '200', '3'], timeout=2400)
+            run('fast_probe.py', ['900', '250', '3'], timeout=2400)
         else:
             print('    ⚠ Xray 不可用，跳过')
 
