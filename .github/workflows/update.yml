@@ -1,0 +1,138 @@
+name: Update Nodes
+
+on:
+  # 定时更新：每 6 小时
+  schedule:
+    - cron: '0 */6 * * *'
+  # 手动触发（网页按钮 / 仓库 Actions 页）
+  workflow_dispatch:
+    inputs:
+      skip_probe:
+        description: '跳过真实代理探测（快速，但节点质量差）'
+        required: false
+        default: 'false'
+  # 代码更新时也跑一次
+  push:
+    branches: [main]
+    paths:
+      - 'core/**.py'
+      - '.github/workflows/update.yml'
+
+# 允许 Action 写回仓库
+permissions:
+  contents: write
+
+concurrency:
+  group: update-nodes
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 安装 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 检查环境
+        run: |
+          echo "=== 环境信息 ==="
+          python --version
+          curl --version | head -1
+          uname -a
+          echo "=== 磁盘 ==="
+          df -h | head -3
+
+      - name: 更新节点
+        id: update
+        env:
+          PYTHONIOENCODING: utf-8
+          PYTHONUNBUFFERED: '1'
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -o pipefail
+          if [ "${{ github.event.inputs.skip_probe }}" = "true" ]; then
+            echo "::notice::跳过真实探测模式"
+            python core/update_cloud.py --no-probe 2>&1 | tee update.log
+          else
+            python core/update_cloud.py 2>&1 | tee update.log
+          fi
+          echo "exit_code=$?" >> $GITHUB_OUTPUT
+
+      - name: 读取结果
+        id: result
+        if: always()
+        run: |
+          if [ -f data/out/last-update.json ]; then
+            NODES=$(python -c "import json;print(json.load(open('data/out/last-update.json'))['nodes'])" 2>/dev/null || echo 0)
+            echo "nodes=$NODES" >> $GITHUB_OUTPUT
+            echo "节点数: $NODES"
+          else
+            echo "nodes=0" >> $GITHUB_OUTPUT
+            echo "⚠ 没有状态文件"
+          fi
+
+      - name: 提交变更
+        if: steps.result.outputs.nodes != '0'
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          NODES="${{ steps.result.outputs.nodes }}"
+          TIME=$(date -u '+%Y-%m-%d %H:%M UTC')
+
+          # 拷贝生成的产物到仓库根目录
+          mkdir -p docs
+          if [ -f data/mobile/index.html ]; then
+            cp data/mobile/index.html ./index.html
+          fi
+          if [ -f data/mobile/v2ray-sub.txt ]; then
+            cp data/mobile/v2ray-sub.txt ./sub.txt
+          fi
+          if [ -f data/mobile/v2ray-sub-raw.txt ]; then
+            cp data/mobile/v2ray-sub-raw.txt ./sub-plain.txt
+          fi
+          if [ -f data/out/last-update.json ]; then
+            cp data/out/last-update.json ./status.json
+          fi
+
+          git add -A
+          if git diff --staged --quiet; then
+            echo "无变更"
+          else
+            git commit -m "auto: 更新节点 ($NODES 个) · $TIME"
+            git push
+            echo "✅ 已提交"
+          fi
+
+      - name: 上传日志
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: update-log-${{ github.run_number }}
+          path: |
+            update.log
+            data/out/last-update.json
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: 汇总
+        if: always()
+        run: |
+          {
+            echo "## 节点更新结果"
+            echo ""
+            echo "| 项目 | 值 |"
+            echo "|---|---|"
+            echo "| 节点数 | ${{ steps.result.outputs.nodes }} |"
+            echo "| 触发方式 | ${{ github.event_name }} |"
+            echo "| 耗时 | 见日志 |"
+          } >> $GITHUB_STEP_SUMMARY

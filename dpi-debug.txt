@@ -1,0 +1,3 @@
+before=96  after=144
+SetProcessDpiAwareness(2) hr=0
+SetProcessDPIAware()=1

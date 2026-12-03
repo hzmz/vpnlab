@@ -1,0 +1,21 @@
+{
+  "configs": [
+    {
+      "remarks": "SSR节点",
+      "id": "368D5616D6B25D63F269D6E27683AED5",
+      "server": "ssr2.762988.xyz",
+      "server_port": 33336,
+      "server_udp_port": 0,
+      "password": "dongtaiwang.com",
+      "method": "chacha20-ietf",
+      "protocol": "auth_chain_a",
+      "protocolparam": "",
+      "obfs": "tls1.2_ticket_auth",
+      "obfsparam": "",
+      "remarks_base64": "U1NS6IqC54K5",
+      "group": "",
+      "enable": true,
+      "udp_over_tcp": false
+    }
+  ]
+}

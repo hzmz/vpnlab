@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# 本地数据（节点池、日志）
+data/out/*.json
+data/out/*.txt
+!data/out/last-update.json
+data/logs/
+data/subs/
+data/subs2/
+data/tmp/
+
+# 敏感信息
+data/out/github-token.txt
+data/out/.github-token
+data/out/gist-id.txt
+data/out/gist-config.json
+
+# 编译产物
+bin/
+src/build/
+*.exe
+*.ico
+
+# 系统
+Thumbs.db
+desktop.ini
+.DS_Store
