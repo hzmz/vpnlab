@@ -1,7 +1,4 @@
-vless://976f82d9-0e6b-40ed-9c09-cafd06c4bc98@135.126.21.141:47443?encryption=none&type=tcp&security=reality&sni=tg.mech-pro.online&pbk=2-l612CTVIhib8m5qtGe1cFB1r9ob8K9ZONMKxy6vn8&sid=73c41be2&fp=chrome&flow=xtls-rprx-vision#VLESS-n04188
-vless://63c5f8b3-3d3d-46a9-ae1f-58635cdaf891@185.121.179.122:443?encryption=none&type=tcp&security=reality&sni=de.stream-node6.com&pbk=wpZDT_592emHu309qN-7-qceofbMJzoAdIx9m9RFJGg&sid=98753667b2406829&fp=chrome&flow=xtls-rprx-vision#VLESS-n03660
-vless://04812b68-47ad-48ee-b96d-ab9127679634@147.45.61.144:443?encryption=none&type=tcp&security=reality&sni=s2.frenchymyrsep.click&pbk=tmiOsPsVgiWU7usQWetCpVdEp3ZTWl9tPY-r399JdCs&sid=b725584749527b07&fp=chrome&flow=xtls-rprx-vision#VLESS-n02751
-vless://e5827b6d-aa77-4ab8-a670-24193cfd1ec5@45.131.65.242:443?encryption=none&type=tcp&security=reality&sni=playza-app.com&pbk=K41mxSIT1WcM8QEiZQxs7n_qOroaPucFMHamzWICKVQ&fp=firefox#VLESS-n00454
-vless://cc84e386-b814-4cc8-bef1-a0732da9a6b3@179.255.176.26:20113?encryption=none&type=tcp&security=reality&sni=betmenvpn.store&pbk=zc8xxFUb7t-0Sqa4tORr_uTH4bFKsJjyqqgTLeoGtlY&sid=fcfff30694e4a94b&fp=edge&flow=xtls-rprx-vision#VLESS-n05732
-vless://b9bfa54d-bc44-4592-a6d6-89a9665d286f@9.247.23.209:443?encryption=none&type=tcp&security=reality&sni=mother-earth.fyi&pbk=SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc&fp=chrome&flow=xtls-rprx-vision#VLESS-n04574
-vless://67eb6b17-7797-4ded-bf52-423c4c5f6cbd@50.117.15.225:443?encryption=none&type=raw&security=reality&sni=www.foxsports.com&pbk=G7bpUPFSW28-oE6ff8qZac1_apU6PiJ-GHmi7tAPDSY&sid=91af08b1ce1f&fp=chrome&flow=xtls-rprx-vision#VLESS-n05680
+ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@149.40.57.135:19999#SHADOWSOCKS-n02458
+ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@84.20.27.183:19999#SHADOWSOCKS-n05591
+ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@38.91.107.57:19999#SHADOWSOCKS-n06149
+ss://YWVzLTI1Ni1nY206MTIzNDU2@47.91.29.60:5555#SHADOWSOCKS-n02400

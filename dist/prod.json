@@ -82,213 +82,76 @@
  ],
  "outbounds": [
   {
-   "protocol": "vless",
+   "protocol": "shadowsocks",
    "settings": {
-    "vnext": [
+    "servers": [
      {
-      "address": "135.126.21.141",
-      "port": 47443,
-      "users": [
-       {
-        "id": "976f82d9-0e6b-40ed-9c09-cafd06c4bc98",
-        "encryption": "none",
-        "flow": "xtls-rprx-vision"
-       }
-      ]
+      "address": "149.40.57.135",
+      "port": 19999,
+      "method": "aes-256-gcm",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
      }
     ]
    },
    "streamSettings": {
     "network": "tcp",
-    "security": "reality",
-    "realitySettings": {
-     "serverName": "tg.mech-pro.online",
-     "fingerprint": "chrome",
-     "publicKey": "2-l612CTVIhib8m5qtGe1cFB1r9ob8K9ZONMKxy6vn8",
-     "shortId": "73c41be2",
-     "spiderX": "/"
-    }
+    "security": "none"
    },
-   "tag": "n04188"
+   "tag": "n02458"
   },
   {
-   "protocol": "vless",
+   "protocol": "shadowsocks",
    "settings": {
-    "vnext": [
+    "servers": [
      {
-      "address": "185.121.179.122",
-      "port": 443,
-      "users": [
-       {
-        "id": "63c5f8b3-3d3d-46a9-ae1f-58635cdaf891",
-        "encryption": "none",
-        "flow": "xtls-rprx-vision"
-       }
-      ]
+      "address": "84.20.27.183",
+      "port": 19999,
+      "method": "aes-256-gcm",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
      }
     ]
    },
    "streamSettings": {
     "network": "tcp",
-    "security": "reality",
-    "realitySettings": {
-     "serverName": "de.stream-node6.com",
-     "fingerprint": "chrome",
-     "publicKey": "wpZDT_592emHu309qN-7-qceofbMJzoAdIx9m9RFJGg",
-     "shortId": "98753667b2406829",
-     "spiderX": "/"
-    }
+    "security": "none"
    },
-   "tag": "n03660"
+   "tag": "n05591"
   },
   {
-   "protocol": "vless",
+   "protocol": "shadowsocks",
    "settings": {
-    "vnext": [
+    "servers": [
      {
-      "address": "147.45.61.144",
-      "port": 443,
-      "users": [
-       {
-        "id": "04812b68-47ad-48ee-b96d-ab9127679634",
-        "encryption": "none",
-        "flow": "xtls-rprx-vision"
-       }
-      ]
+      "address": "38.91.107.57",
+      "port": 19999,
+      "method": "aes-256-gcm",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
      }
     ]
    },
    "streamSettings": {
     "network": "tcp",
-    "security": "reality",
-    "realitySettings": {
-     "serverName": "s2.frenchymyrsep.click",
-     "fingerprint": "chrome",
-     "publicKey": "tmiOsPsVgiWU7usQWetCpVdEp3ZTWl9tPY-r399JdCs",
-     "shortId": "b725584749527b07",
-     "spiderX": "/"
-    }
+    "security": "none"
    },
-   "tag": "n02751"
+   "tag": "n06149"
   },
   {
-   "protocol": "vless",
+   "protocol": "shadowsocks",
    "settings": {
-    "vnext": [
+    "servers": [
      {
-      "address": "45.131.65.242",
-      "port": 443,
-      "users": [
-       {
-        "id": "e5827b6d-aa77-4ab8-a670-24193cfd1ec5",
-        "encryption": "none"
-       }
-      ]
+      "address": "47.91.29.60",
+      "port": 5555,
+      "method": "aes-256-gcm",
+      "password": "123456"
      }
     ]
    },
    "streamSettings": {
     "network": "tcp",
-    "security": "reality",
-    "realitySettings": {
-     "serverName": "playza-app.com",
-     "fingerprint": "firefox",
-     "publicKey": "K41mxSIT1WcM8QEiZQxs7n_qOroaPucFMHamzWICKVQ",
-     "shortId": "",
-     "spiderX": "/"
-    }
+    "security": "none"
    },
-   "tag": "n00454"
-  },
-  {
-   "protocol": "vless",
-   "settings": {
-    "vnext": [
-     {
-      "address": "179.255.176.26",
-      "port": 20113,
-      "users": [
-       {
-        "id": "cc84e386-b814-4cc8-bef1-a0732da9a6b3",
-        "encryption": "none",
-        "flow": "xtls-rprx-vision"
-       }
-      ]
-     }
-    ]
-   },
-   "streamSettings": {
-    "network": "tcp",
-    "security": "reality",
-    "realitySettings": {
-     "serverName": "betmenvpn.store",
-     "fingerprint": "edge",
-     "publicKey": "zc8xxFUb7t-0Sqa4tORr_uTH4bFKsJjyqqgTLeoGtlY",
-     "shortId": "fcfff30694e4a94b",
-     "spiderX": "/"
-    }
-   },
-   "tag": "n05732"
-  },
-  {
-   "protocol": "vless",
-   "settings": {
-    "vnext": [
-     {
-      "address": "9.247.23.209",
-      "port": 443,
-      "users": [
-       {
-        "id": "b9bfa54d-bc44-4592-a6d6-89a9665d286f",
-        "encryption": "none",
-        "flow": "xtls-rprx-vision"
-       }
-      ]
-     }
-    ]
-   },
-   "streamSettings": {
-    "network": "tcp",
-    "security": "reality",
-    "realitySettings": {
-     "serverName": "mother-earth.fyi",
-     "fingerprint": "chrome",
-     "publicKey": "SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc",
-     "shortId": "",
-     "spiderX": "/"
-    }
-   },
-   "tag": "n04574"
-  },
-  {
-   "protocol": "vless",
-   "settings": {
-    "vnext": [
-     {
-      "address": "50.117.15.225",
-      "port": 443,
-      "users": [
-       {
-        "id": "67eb6b17-7797-4ded-bf52-423c4c5f6cbd",
-        "encryption": "none",
-        "flow": "xtls-rprx-vision"
-       }
-      ]
-     }
-    ]
-   },
-   "streamSettings": {
-    "network": "raw",
-    "security": "reality",
-    "realitySettings": {
-     "serverName": "www.foxsports.com",
-     "fingerprint": "chrome",
-     "publicKey": "G7bpUPFSW28-oE6ff8qZac1_apU6PiJ-GHmi7tAPDSY",
-     "shortId": "91af08b1ce1f",
-     "spiderX": "/"
-    }
-   },
-   "tag": "n05680"
+   "tag": "n02400"
   },
   {
    "tag": "direct",
@@ -305,13 +168,10 @@
    {
     "tag": "auto",
     "selector": [
-     "n04188",
-     "n03660",
-     "n02751",
-     "n00454",
-     "n05732",
-     "n04574",
-     "n05680"
+     "n02458",
+     "n05591",
+     "n06149",
+     "n02400"
     ],
     "strategy": {
      "type": "leastPing"
@@ -320,13 +180,10 @@
    {
     "tag": "random",
     "selector": [
-     "n04188",
-     "n03660",
-     "n02751",
-     "n00454",
-     "n05732",
-     "n04574",
-     "n05680"
+     "n02458",
+     "n05591",
+     "n06149",
+     "n02400"
     ],
     "strategy": {
      "type": "random"
@@ -366,13 +223,10 @@
  },
  "observatory": {
   "subjectSelector": [
-   "n04188",
-   "n03660",
-   "n02751",
-   "n00454",
-   "n05732",
-   "n04574",
-   "n05680"
+   "n02458",
+   "n05591",
+   "n06149",
+   "n02400"
   ],
   "probeUrl": "https://www.gstatic.com/generate_204",
   "probeInterval": "60s",
