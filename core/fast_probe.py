@@ -51,7 +51,7 @@ def get_xray():
         _XRAY_CACHE = _find_xray()
     return _XRAY_CACHE
 TARGET = 'https://www.gstatic.com/generate_204'
-NOC = 0x08000000
+NOC = 0x08000000 if os.name == 'nt' else 0
 BAD_PREFIX = ('127.', '0.0.0.0', '10.', '192.168.', '169.254.')
 
 
@@ -72,8 +72,17 @@ def test_one(args):
                    'inbounds': [{'listen': '127.0.0.1', 'port': port, 'protocol': 'socks',
                                  'settings': {'udp': False}}],
                    'outbounds': [ob]}, f, ensure_ascii=False)
-    pr = subprocess.Popen([get_xray(), 'run', '-c', cfgp], stdout=subprocess.DEVNULL,
-                          stderr=subprocess.DEVNULL, creationflags=NOC)
+    try:
+        pr = subprocess.Popen([get_xray(), 'run', '-c', cfgp],
+                              stdout=subprocess.DEVNULL,
+                              stderr=subprocess.DEVNULL,
+                              creationflags=NOC)
+    except Exception:
+        try:
+            os.remove(cfgp)
+        except Exception:
+            pass
+        return node['tag'], None
     try:
         for _ in range(25):
             if pr.poll() is not None:
@@ -107,6 +116,10 @@ def main():
     limit = int(sys.argv[1]) if len(sys.argv) > 1 else 0
     workers = int(sys.argv[2]) if len(sys.argv) > 2 else 72
     timeout = int(sys.argv[3]) if len(sys.argv) > 3 else 4
+
+    # 关键：确保工作目录存在（云端首次运行会缺）
+    os.makedirs(WORK, exist_ok=True)
+    os.makedirs(OUT, exist_ok=True)
 
     nodes = {n['tag']: n for n in json.load(open(os.path.join(OUT, 'nodes.json'), encoding='utf-8'))}
     alive = json.load(open(os.path.join(OUT, 'tcp_alive.json'), encoding='utf-8'))

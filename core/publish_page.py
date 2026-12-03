@@ -146,6 +146,30 @@ h1{font-size:20px;font-weight:700;letter-spacing:-.3px}
          display:flex;align-items:center;gap:5px}
 .updated .live{width:5px;height:5px;border-radius:50%;background:#38CD85}
 
+/* ── 进度 ── */
+.prog{display:none;margin-top:12px;padding:14px;
+      background:#1A1D24;border-radius:9px;border:1px solid #2E323E}
+.prog.show{display:block}
+.prog-row{display:flex;align-items:center;gap:9px;margin-bottom:9px;
+          font-size:12.5px;color:#A8AEB9}
+.prog-row:last-child{margin-bottom:0}
+.spin{width:13px;height:13px;border:2px solid #2F3644;
+      border-top-color:#38CD85;border-radius:50%;
+      animation:sp .8s linear infinite;flex-shrink:0}
+@keyframes sp{to{transform:rotate(360deg)}}
+.dot-ok{width:13px;height:13px;border-radius:50%;background:#38CD85;
+        display:flex;align-items:center;justify-content:center;
+        font-size:9px;color:#fff;flex-shrink:0}
+.dot-wait{width:13px;height:13px;border-radius:50%;background:#3A3E4A;
+          flex-shrink:0}
+.dot-err{width:13px;height:13px;border-radius:50%;background:#E05C5C;
+         flex-shrink:0}
+.prog-link{font-size:11.5px;color:#5B9BE0;text-decoration:none;
+           margin-top:10px;display:inline-block}
+.prog-link:active{opacity:.7}
+.prog-time{font-size:11px;color:#5F6577;margin-left:auto;
+           font-family:Consolas,monospace}
+
 /* ── 下载 ── */
 .dl{display:flex;align-items:center;gap:12px;background:#1D1F27;
     border:1px solid #2A2E39;border-radius:11px;padding:14px;
@@ -231,7 +255,39 @@ textarea{position:absolute;left:-9999px;top:0;opacity:0}
   </div>
   <div class="updated">
     <span class="live"></span>
-    <span>上次更新: __UPDATED__ · __COUNT__ 个节点可用</span>
+    <span id="lastUpdate">上次更新: __UPDATED__ · __COUNT__ 个节点可用</span>
+  </div>
+
+  <!-- 实时进度 -->
+  <div class="prog" id="progBox">
+    <div class="prog-row" id="step1">
+      <span class="spin"></span>
+      <span>提交云端任务</span>
+      <span class="prog-time" id="t1"></span>
+    </div>
+    <div class="prog-row" id="step2">
+      <span class="dot-wait"></span>
+      <span>抓取订阅源</span>
+      <span class="prog-time" id="t2"></span>
+    </div>
+    <div class="prog-row" id="step3">
+      <span class="dot-wait"></span>
+      <span>TCP 探测</span>
+      <span class="prog-time" id="t3"></span>
+    </div>
+    <div class="prog-row" id="step4">
+      <span class="dot-wait"></span>
+      <span>真实代理验证</span>
+      <span class="prog-time" id="t4"></span>
+    </div>
+    <div class="prog-row" id="step5">
+      <span class="dot-wait"></span>
+      <span>导出并部署</span>
+      <span class="prog-time" id="t5"></span>
+    </div>
+    <a class="prog-link" id="actionsLink" href="#" target="_blank" rel="noopener">
+      查看 Actions 详细日志 →
+    </a>
   </div>
 
   <!-- 订阅地址 -->
@@ -401,38 +457,107 @@ function doCopy(text, msg){
 }
 
 var REPO = 'hzmz/vpnlab';
+var API_RUNS = 'https://api.github.com/repos/' + REPO + '/actions/runs?per_page=1';
 var ACTIONS = 'https://github.com/' + REPO + '/actions/workflows/update.yml';
+var pollTimer = null;
+var startTime = 0;
 
 function triggerUpdate(){
   var btn = document.getElementById('refreshBtn');
 
-  if(!confirm('重新抓取并验证节点？\n\n云端运行 5-10 分钟，完成后刷新本页即可看到新节点。')){
+  if(!confirm('重新抓取并验证节点？\n\n云端运行 5-10 分钟，可实时查看进度。')){
     return;
   }
 
   btn.disabled = true;
-  btn.textContent = '已提交';
-  show('云端任务已提交，5-10 分钟后回来刷新');
+  btn.textContent = '进行中';
+  show('任务已提交');
 
-  // GitHub Actions 的 dispatch API 需要 token，网页无法直接调用
-  // 改为打开 Actions 页并自动滚动到 Run workflow 按钮
+  // 显示进度面板
+  startTime = Date.now();
+  document.getElementById('progBox').classList.add('show');
+  document.getElementById('actionsLink').href = ACTIONS;
+  resetProgress();
+  setStep(1, 'run', '提交云端任务');
+
   window.open(ACTIONS, '_blank');
 
-  var n = 0;
-  var timer = setInterval(function(){
-    n++;
-    var left = 10 - n;
-    if(left <= 0 || !btn.disabled){
-      clearInterval(timer);
-      btn.disabled = false;
-      btn.textContent = '立即更新';
-      return;
-    }
-    btn.textContent = left + 's';
-  }, 1000);
+  // 开始轮询
+  pollProgress();
+  pollTimer = setInterval(pollProgress, 15000);
 }
 
-function toggleNodes(el){
+function resetProgress(){
+  for(var i=1;i<=5;i++){
+    var r = document.getElementById('step'+i);
+    if(!r) continue;
+    var d = r.querySelector('span:nth-child(1)');
+    d.className = 'dot-wait';
+    document.getElementById('t'+i).textContent = '';
+  }
+}
+
+function setStep(n, state, text){
+  var r = document.getElementById('step'+n);
+  if(!r) return;
+  var d = r.querySelector('span:nth-child(1)');
+  var label = r.querySelector('span:nth-child(2)');
+  if(text) label.textContent = text;
+
+  if(state === 'run'){
+    d.className = 'spin';
+  } else if(state === 'ok'){
+    d.className = 'dot-ok';
+    d.textContent = '✓';
+    var el = document.getElementById('t'+n);
+    if(el && !el.textContent){
+      var sec = Math.round((Date.now() - startTime) / 1000);
+      el.textContent = sec + 's';
+    }
+  } else if(state === 'err'){
+    d.className = 'dot-err';
+    d.textContent = '!';
+  }
+}
+
+function pollProgress(){
+  fetch(API_RUNS + '&t=' + Date.now())
+    .then(function(r){ return r.json(); })
+    .then(function(j){
+      var run = (j.workflow_runs && j.workflow_runs[0]);
+      if(!run) return;
+
+      var st = run.status;
+      var el = Math.round((Date.now() - startTime) / 1000);
+      document.getElementById('t1').textContent = el + 's';
+
+      if(st === 'queued'){
+        setStep(1, 'run', '云端排队中');
+      } else if(st === 'in_progress'){
+        setStep(1, 'ok', '任务已提交');
+        setStep(2, 'run', '抓取订阅源');
+      } else if(st === 'completed'){
+        clearInterval(pollTimer);
+        var ok = run.conclusion === 'success';
+        for(var i=2;i<=5;i++){
+          setStep(i, ok ? 'ok' : 'err');
+        }
+        var btn = document.getElementById('refreshBtn');
+        btn.disabled = false;
+        btn.textContent = '立即更新';
+
+        if(ok){
+          show('更新完成，正在刷新...');
+          setTimeout(function(){ location.reload(); }, 2000);
+        } else {
+          show('更新失败，查看 Actions 日志');
+        }
+      }
+    })
+    .catch(function(){});
+}
+
+function toggleNodes(el)function toggleNodes(el){
   var body = document.getElementById('nodeBody');
   var open = body.classList.toggle('open');
   el.classList.toggle('open', open);
