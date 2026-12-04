@@ -86,7 +86,7 @@
    "settings": {
     "servers": [
      {
-      "address": "202.50.253.27",
+      "address": "185.176.206.9",
       "port": 19999,
       "method": "aes-256-gcm",
       "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
@@ -97,14 +97,14 @@
     "network": "tcp",
     "security": "none"
    },
-   "tag": "n00005"
+   "tag": "n00127"
   },
   {
    "protocol": "shadowsocks",
    "settings": {
     "servers": [
      {
-      "address": "202.50.253.63",
+      "address": "193.151.160.18",
       "port": 19999,
       "method": "aes-256-gcm",
       "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
@@ -115,212 +115,18 @@
     "network": "tcp",
     "security": "none"
    },
-   "tag": "n00007"
-  },
-  {
-   "protocol": "shadowsocks",
-   "settings": {
-    "servers": [
-     {
-      "address": "202.50.253.36",
-      "port": 19999,
-      "method": "aes-256-gcm",
-      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-     }
-    ]
-   },
-   "streamSettings": {
-    "network": "tcp",
-    "security": "none"
-   },
-   "tag": "n00006"
+   "tag": "n04363"
   },
   {
    "protocol": "vless",
    "settings": {
     "vnext": [
      {
-      "address": "104.20.0.89",
-      "port": 2053,
-      "users": [
-       {
-        "id": "5f4e9bd0-4c9a-416b-92c3-ca43174728de",
-        "encryption": "none"
-       }
-      ]
-     }
-    ]
-   },
-   "streamSettings": {
-    "network": "ws",
-    "security": "tls",
-    "tlsSettings": {
-     "serverName": "farsnewsir.pages.dev"
-    },
-    "wsSettings": {
-     "path": "/",
-     "host": "farsnewsir.pages.dev"
-    }
-   },
-   "tag": "n00779"
-  },
-  {
-   "protocol": "shadowsocks",
-   "settings": {
-    "servers": [
-     {
-      "address": "149.88.106.74",
-      "port": 19999,
-      "method": "aes-256-gcm",
-      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-     }
-    ]
-   },
-   "streamSettings": {
-    "network": "tcp",
-    "security": "none"
-   },
-   "tag": "n00155"
-  },
-  {
-   "protocol": "shadowsocks",
-   "settings": {
-    "servers": [
-     {
-      "address": "149.88.106.73",
-      "port": 19999,
-      "method": "aes-256-gcm",
-      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-     }
-    ]
-   },
-   "streamSettings": {
-    "network": "tcp",
-    "security": "none"
-   },
-   "tag": "n02444"
-  },
-  {
-   "protocol": "shadowsocks",
-   "settings": {
-    "servers": [
-     {
-      "address": "149.88.107.74",
-      "port": 19999,
-      "method": "aes-256-gcm",
-      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-     }
-    ]
-   },
-   "streamSettings": {
-    "network": "tcp",
-    "security": "none"
-   },
-   "tag": "n00156"
-  },
-  {
-   "protocol": "shadowsocks",
-   "settings": {
-    "servers": [
-     {
-      "address": "8.209.222.150",
-      "port": 5555,
-      "method": "aes-256-gcm",
-      "password": "123456"
-     }
-    ]
-   },
-   "streamSettings": {
-    "network": "tcp",
-    "security": "none"
-   },
-   "tag": "n02403"
-  },
-  {
-   "protocol": "shadowsocks",
-   "settings": {
-    "servers": [
-     {
-      "address": "8.216.18.173",
-      "port": 5555,
-      "method": "aes-256-gcm",
-      "password": "123456"
-     }
-    ]
-   },
-   "streamSettings": {
-    "network": "tcp",
-    "security": "none"
-   },
-   "tag": "n02415"
-  },
-  {
-   "protocol": "vmess",
-   "settings": {
-    "vnext": [
-     {
-      "address": "146.56.112.110",
-      "port": 8888,
-      "users": [
-       {
-        "id": "e7c302f3-90d6-42dd-9d7d-94a3683a3707",
-        "alterId": 0,
-        "security": "auto"
-       }
-      ]
-     }
-    ]
-   },
-   "streamSettings": {
-    "network": "tcp",
-    "security": "none"
-   },
-   "tag": "n06624"
-  },
-  {
-   "protocol": "vless",
-   "settings": {
-    "vnext": [
-     {
-      "address": "172.67.207.3",
-      "port": 2087,
-      "users": [
-       {
-        "id": "6e19662f-5f17-187a-5675-3d09fd6e2d21",
-        "encryption": "none"
-       }
-      ]
-     }
-    ]
-   },
-   "streamSettings": {
-    "network": "xhttp",
-    "security": "tls",
-    "tlsSettings": {
-     "serverName": "demsnp.welnax.ir",
-     "alpn": [
-      "h2",
-      "http/1.1"
-     ],
-     "fingerprint": "chrome"
-    },
-    "xhttpSettings": {
-     "path": "/945746c7d0",
-     "host": "demsnp.welnax.ir"
-    }
-   },
-   "tag": "n05667"
-  },
-  {
-   "protocol": "vless",
-   "settings": {
-    "vnext": [
-     {
-      "address": "216.24.57.1",
+      "address": "2.27.27.33",
       "port": 443,
       "users": [
        {
-        "id": "ce0892f5-32ad-4907-8e7b-39b9c31ecc3d",
+        "id": "43948542-5c01-4fc3-bf42-e339e9ca3fbe",
         "encryption": "none"
        }
       ]
@@ -329,27 +135,30 @@
    },
    "streamSettings": {
     "network": "xhttp",
-    "security": "tls",
-    "tlsSettings": {
-     "serverName": "us-cdn.nexavps.com.tr",
-     "fingerprint": "chrome"
+    "security": "reality",
+    "realitySettings": {
+     "serverName": "pimg.mycdn.me",
+     "fingerprint": "chrome",
+     "publicKey": "B4NK8UZflXK2SI7P6wvCbfSw0wspQRO0ElZM30gc_1E",
+     "shortId": "",
+     "spiderX": "/"
     },
     "xhttpSettings": {
-     "path": "/usx-7q4n8w",
-     "host": "us-cdn.nexavps.com.tr"
+     "path": "/??ed=2048",
+     "host": "pimg.mycdn.me"
     }
    },
-   "tag": "n00538"
+   "tag": "n02089"
   },
   {
    "protocol": "shadowsocks",
    "settings": {
     "servers": [
      {
-      "address": "8.216.8.185",
-      "port": 5555,
+      "address": "15.204.246.111",
+      "port": 5498,
       "method": "aes-256-gcm",
-      "password": "123456"
+      "password": "lGqs95QkFHo2NV"
      }
     ]
    },
@@ -357,172 +166,19 @@
     "network": "tcp",
     "security": "none"
    },
-   "tag": "n02421"
+   "tag": "n04219"
   },
   {
    "protocol": "vless",
    "settings": {
     "vnext": [
      {
-      "address": "172.67.207.3",
-      "port": 2087,
+      "address": "152.89.253.167",
+      "port": 22413,
       "users": [
        {
-        "id": "31824124-1c4b-fa74-1498-d265bc34eb18",
+        "id": "My-chanel-Telegram-ATOVPN ",
         "encryption": "none"
-       }
-      ]
-     }
-    ]
-   },
-   "streamSettings": {
-    "network": "xhttp",
-    "security": "tls",
-    "tlsSettings": {
-     "serverName": "demsnp.welnax.ir",
-     "alpn": [
-      "h2",
-      "http/1.1"
-     ],
-     "fingerprint": "chrome"
-    },
-    "xhttpSettings": {
-     "path": "/945746c7d0",
-     "host": "demsnp.welnax.ir"
-    }
-   },
-   "tag": "n05665"
-  },
-  {
-   "protocol": "shadowsocks",
-   "settings": {
-    "servers": [
-     {
-      "address": "38.64.138.135",
-      "port": 19999,
-      "method": "aes-256-gcm",
-      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-     }
-    ]
-   },
-   "streamSettings": {
-    "network": "tcp",
-    "security": "none"
-   },
-   "tag": "n06081"
-  },
-  {
-   "protocol": "vless",
-   "settings": {
-    "vnext": [
-     {
-      "address": "172.67.217.240",
-      "port": 443,
-      "users": [
-       {
-        "id": "4e4f1f70-5e56-4a76-bb9d-db087f4690c4",
-        "encryption": "none"
-       }
-      ]
-     }
-    ]
-   },
-   "streamSettings": {
-    "network": "ws",
-    "security": "tls",
-    "tlsSettings": {
-     "serverName": "jp3.yohototo.top",
-     "fingerprint": "ios"
-    },
-    "wsSettings": {
-     "path": "/tyxyws",
-     "host": "jp3.yohototo.top"
-    }
-   },
-   "tag": "n00405"
-  },
-  {
-   "protocol": "shadowsocks",
-   "settings": {
-    "servers": [
-     {
-      "address": "jpa.123069.xyz",
-      "port": 53758,
-      "method": "aes-128-gcm",
-      "password": "Bwlqh7GcFB"
-     }
-    ]
-   },
-   "streamSettings": {
-    "network": "tcp",
-    "security": "none"
-   },
-   "tag": "n05591"
-  },
-  {
-   "protocol": "shadowsocks",
-   "settings": {
-    "servers": [
-     {
-      "address": "8.216.1.127",
-      "port": 5555,
-      "method": "aes-256-gcm",
-      "password": "123456"
-     }
-    ]
-   },
-   "streamSettings": {
-    "network": "tcp",
-    "security": "none"
-   },
-   "tag": "n02410"
-  },
-  {
-   "protocol": "vless",
-   "settings": {
-    "vnext": [
-     {
-      "address": "demsnp.welnax.ir",
-      "port": 2087,
-      "users": [
-       {
-        "id": "6e19662f-5f17-187a-5675-3d09fd6e2d21",
-        "encryption": "none"
-       }
-      ]
-     }
-    ]
-   },
-   "streamSettings": {
-    "network": "xhttp",
-    "security": "tls",
-    "tlsSettings": {
-     "serverName": "demsnp.welnax.ir",
-     "alpn": [
-      "h2",
-      "http/1.1"
-     ],
-     "fingerprint": "chrome"
-    },
-    "xhttpSettings": {
-     "path": "/945746c7d0",
-     "host": "demsnp.welnax.ir"
-    }
-   },
-   "tag": "n00382"
-  },
-  {
-   "protocol": "vless",
-   "settings": {
-    "vnext": [
-     {
-      "address": "xray1-direct-mci1-fs-ce.freesocks.work",
-      "port": 443,
-      "users": [
-       {
-        "id": "67e4dbd9-2519-4e22-a611-abdab7cffa61",
-        "encryption": "none",
-        "flow": "xtls-rprx-vision"
        }
       ]
      }
@@ -532,138 +188,14 @@
     "network": "tcp",
     "security": "reality",
     "realitySettings": {
-     "serverName": "dl.google.com",
+     "serverName": "cdn.samsung.com",
      "fingerprint": "chrome",
-     "publicKey": "7j3hmlHrEDk3Kjx-dFG3E3jf0c6PZF45trIPFsuKWmI",
-     "shortId": "",
+     "publicKey": "ZmypNzB5eDiTrqkQUKmOVa_Ctvc6TQXumygE8G0AOjI",
+     "shortId": "69dca8ad",
      "spiderX": "/"
     }
    },
-   "tag": "n00518"
-  },
-  {
-   "protocol": "shadowsocks",
-   "settings": {
-    "servers": [
-     {
-      "address": "47.91.29.60",
-      "port": 5555,
-      "method": "aes-256-gcm",
-      "password": "123456"
-     }
-    ]
-   },
-   "streamSettings": {
-    "network": "tcp",
-    "security": "none"
-   },
-   "tag": "n02391"
-  },
-  {
-   "protocol": "shadowsocks",
-   "settings": {
-    "servers": [
-     {
-      "address": "149.40.57.133",
-      "port": 19999,
-      "method": "aes-256-gcm",
-      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-     }
-    ]
-   },
-   "streamSettings": {
-    "network": "tcp",
-    "security": "none"
-   },
-   "tag": "n02442"
-  },
-  {
-   "protocol": "shadowsocks",
-   "settings": {
-    "servers": [
-     {
-      "address": "138.197.89.234",
-      "port": 28960,
-      "method": "chacha20-ietf-poly1305",
-      "password": "DZRy4Q3QH0jUGfKFl2jDCZ"
-     }
-    ]
-   },
-   "streamSettings": {
-    "network": "tcp",
-    "security": "none"
-   },
-   "tag": "n02202"
-  },
-  {
-   "protocol": "shadowsocks",
-   "settings": {
-    "servers": [
-     {
-      "address": "67.220.73.247",
-      "port": 443,
-      "method": "chacha20-ietf-poly1305",
-      "password": "DGjtV63aPW3E"
-     }
-    ]
-   },
-   "streamSettings": {
-    "network": "tcp",
-    "security": "none"
-   },
-   "tag": "n02201"
-  },
-  {
-   "protocol": "vless",
-   "settings": {
-    "vnext": [
-     {
-      "address": "demsnp.welnax.ir",
-      "port": 2087,
-      "users": [
-       {
-        "id": "148f88dc-dcba-d224-6d5f-475f50f9294d",
-        "encryption": "none"
-       }
-      ]
-     }
-    ]
-   },
-   "streamSettings": {
-    "network": "xhttp",
-    "security": "tls",
-    "tlsSettings": {
-     "serverName": "demsnp.welnax.ir",
-     "alpn": [
-      "h2",
-      "http/1.1"
-     ],
-     "fingerprint": "chrome"
-    },
-    "xhttpSettings": {
-     "path": "/945746c7d0",
-     "host": "demsnp.welnax.ir"
-    }
-   },
-   "tag": "n05663"
-  },
-  {
-   "protocol": "shadowsocks",
-   "settings": {
-    "servers": [
-     {
-      "address": "23.150.152.38",
-      "port": 19999,
-      "method": "aes-256-gcm",
-      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-     }
-    ]
-   },
-   "streamSettings": {
-    "network": "tcp",
-    "security": "none"
-   },
-   "tag": "n00159"
+   "tag": "n00345"
   },
   {
    "protocol": "shadowsocks",
@@ -688,7 +220,7 @@
    "settings": {
     "servers": [
      {
-      "address": "149.40.57.134",
+      "address": "67.220.73.178",
       "port": 19999,
       "method": "aes-256-gcm",
       "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
@@ -699,54 +231,18 @@
     "network": "tcp",
     "security": "none"
    },
-   "tag": "n02443"
-  },
-  {
-   "protocol": "shadowsocks",
-   "settings": {
-    "servers": [
-     {
-      "address": "8.216.7.248",
-      "port": 5555,
-      "method": "aes-256-gcm",
-      "password": "123456"
-     }
-    ]
-   },
-   "streamSettings": {
-    "network": "tcp",
-    "security": "none"
-   },
-   "tag": "n02418"
-  },
-  {
-   "protocol": "shadowsocks",
-   "settings": {
-    "servers": [
-     {
-      "address": "8.216.16.102",
-      "port": 5555,
-      "method": "aes-256-gcm",
-      "password": "123456"
-     }
-    ]
-   },
-   "streamSettings": {
-    "network": "tcp",
-    "security": "none"
-   },
-   "tag": "n02413"
+   "tag": "n01250"
   },
   {
    "protocol": "vless",
    "settings": {
     "vnext": [
      {
-      "address": "104.21.76.96",
-      "port": 443,
+      "address": "172.67.207.3",
+      "port": 2087,
       "users": [
        {
-        "id": "8344360f-0349-4784-a19f-33fd92e89389",
+        "id": "6e19662f-5f17-187a-5675-3d09fd6e2d21",
         "encryption": "none"
        }
       ]
@@ -754,83 +250,32 @@
     ]
    },
    "streamSettings": {
-    "network": "grpc",
+    "network": "xhttp",
     "security": "tls",
     "tlsSettings": {
-     "serverName": "sync.2ml.bid",
+     "serverName": "demsnp.welnax.ir",
+     "alpn": [
+      "h2",
+      "http/1.1"
+     ],
      "fingerprint": "chrome"
     },
-    "grpcSettings": {
-     "serviceName": "v3-direct",
-     "multiMode": false
+    "xhttpSettings": {
+     "path": "/945746c7d0",
+     "host": "demsnp.welnax.ir"
     }
    },
-   "tag": "n03916"
+   "tag": "n00366"
   },
   {
-   "protocol": "vless",
+   "protocol": "shadowsocks",
    "settings": {
-    "vnext": [
+    "servers": [
      {
-      "address": "104.16.183.101",
+      "address": "173.244.56.6",
       "port": 443,
-      "users": [
-       {
-        "id": "8344360f-0349-4784-a19f-33fd92e89389",
-        "encryption": "none"
-       }
-      ]
-     }
-    ]
-   },
-   "streamSettings": {
-    "network": "grpc",
-    "security": "tls",
-    "tlsSettings": {
-     "serverName": "sync.2ml.bid"
-    },
-    "grpcSettings": {
-     "serviceName": "v3-direct",
-     "multiMode": false
-    }
-   },
-   "tag": "n03913"
-  },
-  {
-   "protocol": "vmess",
-   "settings": {
-    "vnext": [
-     {
-      "address": "149.88.107.51",
-      "port": 1270,
-      "users": [
-       {
-        "id": "5c040f1d-45db-43bd-8d46-e4950e433735",
-        "alterId": 0,
-        "security": "auto"
-       }
-      ]
-     }
-    ]
-   },
-   "streamSettings": {
-    "network": "tcp",
-    "security": "tls",
-    "tlsSettings": {
-     "serverName": "xmfhlpy.com"
-    }
-   },
-   "tag": "n01828"
-  },
-  {
-   "protocol": "shadowsocks",
-   "settings": {
-    "servers": [
-     {
-      "address": "178.83.185.156",
-      "port": 8080,
-      "method": "chacha20-ietf-poly1305",
-      "password": "oZIoA69Q8yhcQV8ka3Pa3A"
+      "method": "aes-128-gcm",
+      "password": "shadowsocks"
      }
     ]
    },
@@ -838,17 +283,17 @@
     "network": "tcp",
     "security": "none"
    },
-   "tag": "n00152"
+   "tag": "n01134"
   },
   {
    "protocol": "shadowsocks",
    "settings": {
     "servers": [
      {
-      "address": "82.38.31.46",
-      "port": 8080,
+      "address": "67.220.73.247",
+      "port": 443,
       "method": "chacha20-ietf-poly1305",
-      "password": "oZIoA69Q8yhcQV8ka3Pa3A"
+      "password": "DGjtV63aPW3E"
      }
     ]
    },
@@ -856,7 +301,61 @@
     "network": "tcp",
     "security": "none"
    },
-   "tag": "n00143"
+   "tag": "n00985"
+  },
+  {
+   "protocol": "shadowsocks",
+   "settings": {
+    "servers": [
+     {
+      "address": "108.181.88.2",
+      "port": 443,
+      "method": "chacha20-ietf-poly1305",
+      "password": "6yzcGxLalx0T"
+     }
+    ]
+   },
+   "streamSettings": {
+    "network": "tcp",
+    "security": "none"
+   },
+   "tag": "n04857"
+  },
+  {
+   "protocol": "shadowsocks",
+   "settings": {
+    "servers": [
+     {
+      "address": "38.121.43.231",
+      "port": 19999,
+      "method": "aes-256-gcm",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+     }
+    ]
+   },
+   "streamSettings": {
+    "network": "tcp",
+    "security": "none"
+   },
+   "tag": "n04370"
+  },
+  {
+   "protocol": "shadowsocks",
+   "settings": {
+    "servers": [
+     {
+      "address": "95.215.201.18",
+      "port": 19999,
+      "method": "aes-256-gcm",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+     }
+    ]
+   },
+   "streamSettings": {
+    "network": "tcp",
+    "security": "none"
+   },
+   "tag": "n01229"
   },
   {
    "protocol": "shadowsocks",
@@ -881,7 +380,7 @@
    "settings": {
     "servers": [
      {
-      "address": "149.88.107.47",
+      "address": "23.150.152.38",
       "port": 19999,
       "method": "aes-256-gcm",
       "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
@@ -892,35 +391,17 @@
     "network": "tcp",
     "security": "none"
    },
-   "tag": "n00157"
+   "tag": "n00159"
   },
   {
    "protocol": "shadowsocks",
    "settings": {
     "servers": [
      {
-      "address": "108.181.9.202",
-      "port": 443,
-      "method": "chacha20-ietf-poly1305",
-      "password": "G5p6ww4o67HB"
-     }
-    ]
-   },
-   "streamSettings": {
-    "network": "tcp",
-    "security": "none"
-   },
-   "tag": "n06079"
-  },
-  {
-   "protocol": "shadowsocks",
-   "settings": {
-    "servers": [
-     {
-      "address": "185.226.172.8",
-      "port": 8008,
+      "address": "38.64.138.135",
+      "port": 19999,
       "method": "aes-256-gcm",
-      "password": "XKFKl2rULjIp74"
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
      }
     ]
    },
@@ -928,7 +409,67 @@
     "network": "tcp",
     "security": "none"
    },
-   "tag": "n05414"
+   "tag": "n04856"
+  },
+  {
+   "protocol": "vless",
+   "settings": {
+    "vnext": [
+     {
+      "address": "45.144.112.55",
+      "port": 443,
+      "users": [
+       {
+        "id": "d65cc14c-f53f-4fe2-b262-97856601319c",
+        "encryption": "none",
+        "flow": "xtls-rprx-vision"
+       }
+      ]
+     }
+    ]
+   },
+   "streamSettings": {
+    "network": "tcp",
+    "security": "reality",
+    "realitySettings": {
+     "serverName": "yahoo.com",
+     "fingerprint": "chrome",
+     "publicKey": "e2RLf57Li_-MDZGE9ss1BWPgP54mqRb5PfXhW2jcVVg",
+     "shortId": "c39cc7310a",
+     "spiderX": "/"
+    }
+   },
+   "tag": "n00795"
+  },
+  {
+   "protocol": "vless",
+   "settings": {
+    "vnext": [
+     {
+      "address": "209.50.50.174",
+      "port": 443,
+      "users": [
+       {
+        "id": "41b8b7e5-17bc-496e-a725-125545bb2c57",
+        "encryption": "none",
+        "flow": "xtls-rprx-vision"
+       }
+      ]
+     }
+    ]
+   },
+   "streamSettings": {
+    "network": "tcp",
+    "security": "reality",
+    "realitySettings": {
+     "serverName": "www.microsoft.com",
+     "fingerprint": "chrome",
+     "publicKey": "SetkHCEuwTCJLii9zJ4K_wz2Oe8ut4au8Czm5y_xt18",
+     "shortId": "12",
+     "spiderX": "/"
+    }
+   },
+   "tag": "n04855"
   },
   {
    "protocol": "shadowsocks",
@@ -946,281 +487,47 @@
     "network": "tcp",
     "security": "none"
    },
-   "tag": "n05576"
-  },
-  {
-   "protocol": "shadowsocks",
-   "settings": {
-    "servers": [
-     {
-      "address": "193.151.160.18",
-      "port": 19999,
-      "method": "aes-256-gcm",
-      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-     }
-    ]
-   },
-   "streamSettings": {
-    "network": "tcp",
-    "security": "none"
-   },
-   "tag": "n05561"
-  },
-  {
-   "protocol": "shadowsocks",
-   "settings": {
-    "servers": [
-     {
-      "address": "173.244.56.9",
-      "port": 443,
-      "method": "aes-128-gcm",
-      "password": "shadowsocks"
-     }
-    ]
-   },
-   "streamSettings": {
-    "network": "tcp",
-    "security": "none"
-   },
-   "tag": "n02352"
-  },
-  {
-   "protocol": "shadowsocks",
-   "settings": {
-    "servers": [
-     {
-      "address": "38.54.59.102",
-      "port": 443,
-      "method": "aes-256-gcm",
-      "password": "pKEW8JPByTVTLtM"
-     }
-    ]
-   },
-   "streamSettings": {
-    "network": "tcp",
-    "security": "none"
-   },
-   "tag": "n00114"
-  },
-  {
-   "protocol": "shadowsocks",
-   "settings": {
-    "servers": [
-     {
-      "address": "82.38.31.157",
-      "port": 8080,
-      "method": "chacha20-ietf-poly1305",
-      "password": "oZIoA69Q8yhcQV8ka3Pa3A"
-     }
-    ]
-   },
-   "streamSettings": {
-    "network": "tcp",
-    "security": "none"
-   },
-   "tag": "n02311"
-  },
-  {
-   "protocol": "shadowsocks",
-   "settings": {
-    "servers": [
-     {
-      "address": "151.241.19.29",
-      "port": 19999,
-      "method": "aes-256-gcm",
-      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-     }
-    ]
-   },
-   "streamSettings": {
-    "network": "tcp",
-    "security": "none"
-   },
-   "tag": "n00142"
-  },
-  {
-   "protocol": "shadowsocks",
-   "settings": {
-    "servers": [
-     {
-      "address": "208.69.78.133",
-      "port": 443,
-      "method": "chacha20-ietf-poly1305",
-      "password": "ncIkubmoDGslAA"
-     }
-    ]
-   },
-   "streamSettings": {
-    "network": "tcp",
-    "security": "none"
-   },
-   "tag": "n02013"
-  },
-  {
-   "protocol": "shadowsocks",
-   "settings": {
-    "servers": [
-     {
-      "address": "167.17.64.175",
-      "port": 19999,
-      "method": "aes-256-gcm",
-      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-     }
-    ]
-   },
-   "streamSettings": {
-    "network": "tcp",
-    "security": "none"
-   },
-   "tag": "n00121"
-  },
-  {
-   "protocol": "shadowsocks",
-   "settings": {
-    "servers": [
-     {
-      "address": "168.138.205.100",
-      "port": 53758,
-      "method": "aes-128-gcm",
-      "password": "Bwlqh7GcFB"
-     }
-    ]
-   },
-   "streamSettings": {
-    "network": "tcp",
-    "security": "none"
-   },
-   "tag": "n05584"
-  },
-  {
-   "protocol": "shadowsocks",
-   "settings": {
-    "servers": [
-     {
-      "address": "82.38.31.213",
-      "port": 8080,
-      "method": "chacha20-ietf-poly1305",
-      "password": "k1dBOmOB4oqi7Ump37a1bQ"
-     }
-    ]
-   },
-   "streamSettings": {
-    "network": "tcp",
-    "security": "none"
-   },
-   "tag": "n00150"
-  },
-  {
-   "protocol": "shadowsocks",
-   "settings": {
-    "servers": [
-     {
-      "address": "193.29.139.168",
-      "port": 8080,
-      "method": "chacha20-ietf-poly1305",
-      "password": "QCXDxuDlTTMD7jtgHUjIoj"
-     }
-    ]
-   },
-   "streamSettings": {
-    "network": "tcp",
-    "security": "none"
-   },
-   "tag": "n02214"
-  },
-  {
-   "protocol": "shadowsocks",
-   "settings": {
-    "servers": [
-     {
-      "address": "149.40.57.138",
-      "port": 19999,
-      "method": "aes-256-gcm",
-      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-     }
-    ]
-   },
-   "streamSettings": {
-    "network": "tcp",
-    "security": "none"
-   },
-   "tag": "n05573"
-  },
-  {
-   "protocol": "shadowsocks",
-   "settings": {
-    "servers": [
-     {
-      "address": "141.98.101.182",
-      "port": 443,
-      "method": "aes-128-gcm",
-      "password": "shadowsocks"
-     }
-    ]
-   },
-   "streamSettings": {
-    "network": "tcp",
-    "security": "none"
-   },
-   "tag": "n02348"
-  },
-  {
-   "protocol": "shadowsocks",
-   "settings": {
-    "servers": [
-     {
-      "address": "82.38.31.191",
-      "port": 8080,
-      "method": "chacha20-ietf-poly1305",
-      "password": "k1dBOmOB4oqi7Ump37a1bQ"
-     }
-    ]
-   },
-   "streamSettings": {
-    "network": "tcp",
-    "security": "none"
-   },
-   "tag": "n05564"
+   "tag": "n04374"
   },
   {
    "protocol": "vless",
    "settings": {
     "vnext": [
      {
-      "address": "172.67.192.112",
+      "address": "67.209.184.133",
       "port": 443,
       "users": [
        {
-        "id": "8344360f-0349-4784-a19f-33fd92e89389",
-        "encryption": "none"
+        "id": "96ebc166-565c-474f-9712-7990b55c368a",
+        "encryption": "none",
+        "flow": "xtls-rprx-vision"
        }
       ]
      }
     ]
    },
    "streamSettings": {
-    "network": "grpc",
-    "security": "tls",
-    "tlsSettings": {
-     "serverName": "sync.2ml.bid",
-     "fingerprint": "chrome"
-    },
-    "grpcSettings": {
-     "serviceName": "v3-direct",
-     "multiMode": false
+    "network": "raw",
+    "security": "reality",
+    "realitySettings": {
+     "serverName": "www.bing.com",
+     "fingerprint": "firefox",
+     "publicKey": "Tp015Ga5LodBwKs4z7Wz4hTvqeh8-4q1EQPZqvZfWR0",
+     "shortId": "ad09494d431b2b92",
+     "spiderX": "/"
     }
    },
-   "tag": "n03918"
+   "tag": "n00485"
   },
   {
    "protocol": "shadowsocks",
    "settings": {
     "servers": [
      {
-      "address": "47.254.169.3",
+      "address": "136.176.66.193",
       "port": 443,
-      "method": "2022-blake3-chacha20-poly1305",
-      "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y="
+      "method": "chacha20-ietf-poly1305",
+      "password": "SWBJ2eOCrLJkAAA"
      }
     ]
    },
@@ -1228,17 +535,17 @@
     "network": "tcp",
     "security": "none"
    },
-   "tag": "n02084"
+   "tag": "n00786"
   },
   {
    "protocol": "shadowsocks",
    "settings": {
     "servers": [
      {
-      "address": "67.220.73.178",
-      "port": 19999,
+      "address": "15.204.233.41",
+      "port": 8882,
       "method": "aes-256-gcm",
-      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+      "password": "kDWvXYZoTBcGkC4"
      }
     ]
    },
@@ -1246,395 +553,44 @@
     "network": "tcp",
     "security": "none"
    },
-   "tag": "n02468"
-  },
-  {
-   "protocol": "shadowsocks",
-   "settings": {
-    "servers": [
-     {
-      "address": "172.99.189.142",
-      "port": 19999,
-      "method": "aes-256-gcm",
-      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-     }
-    ]
-   },
-   "streamSettings": {
-    "network": "tcp",
-    "security": "none"
-   },
-   "tag": "n00120"
-  },
-  {
-   "protocol": "shadowsocks",
-   "settings": {
-    "servers": [
-     {
-      "address": "193.108.116.98",
-      "port": 19999,
-      "method": "aes-256-gcm",
-      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-     }
-    ]
-   },
-   "streamSettings": {
-    "network": "tcp",
-    "security": "none"
-   },
-   "tag": "n02457"
+   "tag": "n00798"
   },
   {
    "protocol": "vless",
    "settings": {
     "vnext": [
      {
-      "address": "sync.2ml.bid",
+      "address": "47.251.25.74",
       "port": 443,
       "users": [
        {
-        "id": "8344360f-0349-4784-a19f-33fd92e89389",
-        "encryption": "none"
+        "id": "18805ff3-b420-45de-af18-93be14024ae8",
+        "encryption": "none",
+        "flow": "xtls-rprx-vision"
        }
       ]
      }
     ]
    },
    "streamSettings": {
-    "network": "grpc",
-    "security": "tls",
-    "tlsSettings": {
-     "serverName": "sync.2ml.bid",
-     "fingerprint": "chrome"
-    },
-    "grpcSettings": {
-     "serviceName": "v3-direct",
-     "multiMode": false
+    "network": "tcp",
+    "security": "reality",
+    "realitySettings": {
+     "serverName": "www.amazon.com",
+     "fingerprint": "firefox",
+     "publicKey": "H56cOJhw0xw76lDEpt7IuJJmVGemK6_CK34KtHwDMX8",
+     "shortId": "",
+     "spiderX": "/"
     }
    },
-   "tag": "n03919"
+   "tag": "n00487"
   },
   {
    "protocol": "shadowsocks",
    "settings": {
     "servers": [
      {
-      "address": "54.39.96.233",
-      "port": 8080,
-      "method": "chacha20-ietf-poly1305",
-      "password": "gpw3chbi1bquce0s"
-     }
-    ]
-   },
-   "streamSettings": {
-    "network": "tcp",
-    "security": "none"
-   },
-   "tag": "n02255"
-  },
-  {
-   "protocol": "shadowsocks",
-   "settings": {
-    "servers": [
-     {
-      "address": "40.160.86.43",
-      "port": 8388,
-      "method": "aes-256-gcm",
-      "password": "itzvpn@321"
-     }
-    ]
-   },
-   "streamSettings": {
-    "network": "tcp",
-    "security": "none"
-   },
-   "tag": "n02484"
-  },
-  {
-   "protocol": "shadowsocks",
-   "settings": {
-    "servers": [
-     {
-      "address": "47.245.173.25",
-      "port": 443,
-      "method": "2022-blake3-chacha20-poly1305",
-      "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y="
-     }
-    ]
-   },
-   "streamSettings": {
-    "network": "tcp",
-    "security": "none"
-   },
-   "tag": "n02080"
-  },
-  {
-   "protocol": "shadowsocks",
-   "settings": {
-    "servers": [
-     {
-      "address": "185.215.132.9",
-      "port": 19999,
-      "method": "aes-256-gcm",
-      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-     }
-    ]
-   },
-   "streamSettings": {
-    "network": "tcp",
-    "security": "none"
-   },
-   "tag": "n02456"
-  },
-  {
-   "protocol": "shadowsocks",
-   "settings": {
-    "servers": [
-     {
-      "address": "38.109.228.110",
-      "port": 19999,
-      "method": "aes-256-gcm",
-      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-     }
-    ]
-   },
-   "streamSettings": {
-    "network": "tcp",
-    "security": "none"
-   },
-   "tag": "n00118"
-  },
-  {
-   "protocol": "vmess",
-   "settings": {
-    "vnext": [
-     {
-      "address": "board-02.ddnskunlun.com",
-      "port": 11998,
-      "users": [
-       {
-        "id": "4fa65799-694e-316b-b2d3-30c793777cbf",
-        "alterId": 0,
-        "security": "auto"
-       }
-      ]
-     }
-    ]
-   },
-   "streamSettings": {
-    "network": "tcp",
-    "security": "none"
-   },
-   "tag": "n05652"
-  },
-  {
-   "protocol": "shadowsocks",
-   "settings": {
-    "servers": [
-     {
-      "address": "192.99.151.230",
-      "port": 8388,
-      "method": "aes-256-gcm",
-      "password": "itzvpn@321"
-     }
-    ]
-   },
-   "streamSettings": {
-    "network": "tcp",
-    "security": "none"
-   },
-   "tag": "n02015"
-  },
-  {
-   "protocol": "shadowsocks",
-   "settings": {
-    "servers": [
-     {
-      "address": "38.22.17.214",
-      "port": 19999,
-      "method": "aes-256-gcm",
-      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-     }
-    ]
-   },
-   "streamSettings": {
-    "network": "tcp",
-    "security": "none"
-   },
-   "tag": "n06086"
-  },
-  {
-   "protocol": "vmess",
-   "settings": {
-    "vnext": [
-     {
-      "address": "129.146.143.80",
-      "port": 48111,
-      "users": [
-       {
-        "id": "d4603cc2-e0ee-4651-83f5-1db5b7168177",
-        "alterId": 0,
-        "security": "auto"
-       }
-      ]
-     }
-    ]
-   },
-   "streamSettings": {
-    "network": "tcp",
-    "security": "none"
-   },
-   "tag": "n01911"
-  },
-  {
-   "protocol": "shadowsocks",
-   "settings": {
-    "servers": [
-     {
-      "address": "8.220.81.25",
-      "port": 443,
-      "method": "2022-blake3-chacha20-poly1305",
-      "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y="
-     }
-    ]
-   },
-   "streamSettings": {
-    "network": "tcp",
-    "security": "none"
-   },
-   "tag": "n02061"
-  },
-  {
-   "protocol": "shadowsocks",
-   "settings": {
-    "servers": [
-     {
-      "address": "38.107.226.140",
-      "port": 19999,
-      "method": "aes-256-gcm",
-      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-     }
-    ]
-   },
-   "streamSettings": {
-    "network": "tcp",
-    "security": "none"
-   },
-   "tag": "n02461"
-  },
-  {
-   "protocol": "vmess",
-   "settings": {
-    "vnext": [
-     {
-      "address": "38.60.224.173",
-      "port": 32153,
-      "users": [
-       {
-        "id": "5cf1f470-3f70-4589-a2a4-4657ea3a1edf",
-        "alterId": 0,
-        "security": "auto"
-       }
-      ]
-     }
-    ]
-   },
-   "streamSettings": {
-    "network": "tcp",
-    "security": "none"
-   },
-   "tag": "n05648"
-  },
-  {
-   "protocol": "shadowsocks",
-   "settings": {
-    "servers": [
-     {
-      "address": "84.247.155.196",
-      "port": 443,
-      "method": "aes-256-gcm",
-      "password": "3eOFeNssde7PYYMv"
-     }
-    ]
-   },
-   "streamSettings": {
-    "network": "tcp",
-    "security": "none"
-   },
-   "tag": "n05596"
-  },
-  {
-   "protocol": "shadowsocks",
-   "settings": {
-    "servers": [
-     {
-      "address": "82.38.31.193",
-      "port": 8080,
-      "method": "chacha20-ietf-poly1305",
-      "password": "k1dBOmOB4oqi7Ump37a1bQ"
-     }
-    ]
-   },
-   "streamSettings": {
-    "network": "tcp",
-    "security": "none"
-   },
-   "tag": "n02274"
-  },
-  {
-   "protocol": "vless",
-   "settings": {
-    "vnext": [
-     {
-      "address": "104.18.53.172",
-      "port": 8443,
-      "users": [
-       {
-        "id": "8344360f-0349-4784-a19f-33fd92e89389",
-        "encryption": "none"
-       }
-      ]
-     }
-    ]
-   },
-   "streamSettings": {
-    "network": "grpc",
-    "security": "tls",
-    "tlsSettings": {
-     "serverName": "sync.2ml.bid",
-     "fingerprint": "chrome"
-    },
-    "grpcSettings": {
-     "serviceName": "v3-direct",
-     "multiMode": false
-    }
-   },
-   "tag": "n03914"
-  },
-  {
-   "protocol": "shadowsocks",
-   "settings": {
-    "servers": [
-     {
-      "address": "202.50.253.99",
-      "port": 19999,
-      "method": "aes-256-gcm",
-      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
-     }
-    ]
-   },
-   "streamSettings": {
-    "network": "tcp",
-    "security": "none"
-   },
-   "tag": "n00010"
-  },
-  {
-   "protocol": "shadowsocks",
-   "settings": {
-    "servers": [
-     {
-      "address": "8.211.132.94",
+      "address": "47.74.17.125",
       "port": 5555,
       "method": "aes-256-gcm",
       "password": "123456"
@@ -1645,73 +601,7 @@
     "network": "tcp",
     "security": "none"
    },
-   "tag": "n02408"
-  },
-  {
-   "protocol": "vless",
-   "settings": {
-    "vnext": [
-     {
-      "address": "wallweb-46a4.acq.lat",
-      "port": 443,
-      "users": [
-       {
-        "id": "46a4e674-653f-42eb-b405-9f6b08d4ff72",
-        "encryption": "none"
-       }
-      ]
-     }
-    ]
-   },
-   "streamSettings": {
-    "network": "ws",
-    "security": "tls",
-    "tlsSettings": {
-     "serverName": "wallweb-46a4.acq.lat",
-     "fingerprint": "chrome"
-    },
-    "wsSettings": {
-     "path": "/vless",
-     "host": "wallweb-46a4.acq.lat"
-    }
-   },
-   "tag": "n03338"
-  },
-  {
-   "protocol": "shadowsocks",
-   "settings": {
-    "servers": [
-     {
-      "address": "198.98.53.130",
-      "port": 443,
-      "method": "chacha20-ietf-poly1305",
-      "password": "eDfN7SODQceIOmIAbtJJtK"
-     }
-    ]
-   },
-   "streamSettings": {
-    "network": "tcp",
-    "security": "none"
-   },
-   "tag": "n02250"
-  },
-  {
-   "protocol": "shadowsocks",
-   "settings": {
-    "servers": [
-     {
-      "address": "82.38.31.192",
-      "port": 8080,
-      "method": "chacha20-ietf-poly1305",
-      "password": "k1dBOmOB4oqi7Ump37a1bQ"
-     }
-    ]
-   },
-   "streamSettings": {
-    "network": "tcp",
-    "security": "none"
-   },
-   "tag": "n02273"
+   "tag": "n01168"
   },
   {
    "tag": "direct",
@@ -1728,85 +618,30 @@
    {
     "tag": "auto",
     "selector": [
-     "n00005",
-     "n00007",
-     "n00006",
-     "n00779",
-     "n00155",
-     "n02444",
-     "n00156",
-     "n02403",
-     "n02415",
-     "n06624",
-     "n05667",
-     "n00538",
-     "n02421",
-     "n05665",
-     "n06081",
-     "n00405",
-     "n05591",
-     "n02410",
-     "n00382",
-     "n00518",
-     "n02391",
-     "n02442",
-     "n02202",
-     "n02201",
-     "n05663",
-     "n00159",
+     "n00127",
+     "n04363",
+     "n02089",
+     "n04219",
+     "n00345",
      "n00161",
-     "n02443",
-     "n02418",
-     "n02413",
-     "n03916",
-     "n03913",
-     "n01828",
-     "n00152",
-     "n00143",
+     "n01250",
+     "n00366",
+     "n01134",
+     "n00985",
+     "n04857",
+     "n04370",
+     "n01229",
      "n00160",
-     "n00157",
-     "n06079",
-     "n05414",
-     "n05576",
-     "n05561",
-     "n02352",
-     "n00114",
-     "n02311",
-     "n00142",
-     "n02013",
-     "n00121",
-     "n05584",
-     "n00150",
-     "n02214",
-     "n05573",
-     "n02348",
-     "n05564",
-     "n03918",
-     "n02084",
-     "n02468",
-     "n00120",
-     "n02457",
-     "n03919",
-     "n02255",
-     "n02484",
-     "n02080",
-     "n02456",
-     "n00118",
-     "n05652",
-     "n02015",
-     "n06086",
-     "n01911",
-     "n02061",
-     "n02461",
-     "n05648",
-     "n05596",
-     "n02274",
-     "n03914",
-     "n00010",
-     "n02408",
-     "n03338",
-     "n02250",
-     "n02273"
+     "n00159",
+     "n04856",
+     "n00795",
+     "n04855",
+     "n04374",
+     "n00485",
+     "n00786",
+     "n00798",
+     "n00487",
+     "n01168"
     ],
     "strategy": {
      "type": "leastPing"
@@ -1815,85 +650,30 @@
    {
     "tag": "random",
     "selector": [
-     "n00005",
-     "n00007",
-     "n00006",
-     "n00779",
-     "n00155",
-     "n02444",
-     "n00156",
-     "n02403",
-     "n02415",
-     "n06624",
-     "n05667",
-     "n00538",
-     "n02421",
-     "n05665",
-     "n06081",
-     "n00405",
-     "n05591",
-     "n02410",
-     "n00382",
-     "n00518",
-     "n02391",
-     "n02442",
-     "n02202",
-     "n02201",
-     "n05663",
-     "n00159",
+     "n00127",
+     "n04363",
+     "n02089",
+     "n04219",
+     "n00345",
      "n00161",
-     "n02443",
-     "n02418",
-     "n02413",
-     "n03916",
-     "n03913",
-     "n01828",
-     "n00152",
-     "n00143",
+     "n01250",
+     "n00366",
+     "n01134",
+     "n00985",
+     "n04857",
+     "n04370",
+     "n01229",
      "n00160",
-     "n00157",
-     "n06079",
-     "n05414",
-     "n05576",
-     "n05561",
-     "n02352",
-     "n00114",
-     "n02311",
-     "n00142",
-     "n02013",
-     "n00121",
-     "n05584",
-     "n00150",
-     "n02214",
-     "n05573",
-     "n02348",
-     "n05564",
-     "n03918",
-     "n02084",
-     "n02468",
-     "n00120",
-     "n02457",
-     "n03919",
-     "n02255",
-     "n02484",
-     "n02080",
-     "n02456",
-     "n00118",
-     "n05652",
-     "n02015",
-     "n06086",
-     "n01911",
-     "n02061",
-     "n02461",
-     "n05648",
-     "n05596",
-     "n02274",
-     "n03914",
-     "n00010",
-     "n02408",
-     "n03338",
-     "n02250",
-     "n02273"
+     "n00159",
+     "n04856",
+     "n00795",
+     "n04855",
+     "n04374",
+     "n00485",
+     "n00786",
+     "n00798",
+     "n00487",
+     "n01168"
     ],
     "strategy": {
      "type": "random"
@@ -1933,85 +713,30 @@
  },
  "observatory": {
   "subjectSelector": [
-   "n00005",
-   "n00007",
-   "n00006",
-   "n00779",
-   "n00155",
-   "n02444",
-   "n00156",
-   "n02403",
-   "n02415",
-   "n06624",
-   "n05667",
-   "n00538",
-   "n02421",
-   "n05665",
-   "n06081",
-   "n00405",
-   "n05591",
-   "n02410",
-   "n00382",
-   "n00518",
-   "n02391",
-   "n02442",
-   "n02202",
-   "n02201",
-   "n05663",
-   "n00159",
+   "n00127",
+   "n04363",
+   "n02089",
+   "n04219",
+   "n00345",
    "n00161",
-   "n02443",
-   "n02418",
-   "n02413",
-   "n03916",
-   "n03913",
-   "n01828",
-   "n00152",
-   "n00143",
+   "n01250",
+   "n00366",
+   "n01134",
+   "n00985",
+   "n04857",
+   "n04370",
+   "n01229",
    "n00160",
-   "n00157",
-   "n06079",
-   "n05414",
-   "n05576",
-   "n05561",
-   "n02352",
-   "n00114",
-   "n02311",
-   "n00142",
-   "n02013",
-   "n00121",
-   "n05584",
-   "n00150",
-   "n02214",
-   "n05573",
-   "n02348",
-   "n05564",
-   "n03918",
-   "n02084",
-   "n02468",
-   "n00120",
-   "n02457",
-   "n03919",
-   "n02255",
-   "n02484",
-   "n02080",
-   "n02456",
-   "n00118",
-   "n05652",
-   "n02015",
-   "n06086",
-   "n01911",
-   "n02061",
-   "n02461",
-   "n05648",
-   "n05596",
-   "n02274",
-   "n03914",
-   "n00010",
-   "n02408",
-   "n03338",
-   "n02250",
-   "n02273"
+   "n00159",
+   "n04856",
+   "n00795",
+   "n04855",
+   "n04374",
+   "n00485",
+   "n00786",
+   "n00798",
+   "n00487",
+   "n01168"
   ],
   "probeUrl": "https://www.gstatic.com/generate_204",
   "probeInterval": "60s",
