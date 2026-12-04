@@ -1,9 +1,21 @@
 {
-  "updated": "2026-12-04 09:32:39",
-  "updated_utc": "2026-12-04T09:32:39Z",
-  "nodes": 10,
-  "elapsed": 60.9,
-  "platform": "Linux/x86_64",
-  "fastest_ms": 327,
-  "avg_ms": 840
+  "generated": "2026-12-04 23:30:46",
+  "generated_utc": "2026-12-04T15:30:46Z",
+  "total": 7431,
+  "elapsed": 46.1,
+  "source": "cloud-collect",
+  "protocols": {
+    "shadowsocks": 661,
+    "vmess": 1480,
+    "vless": 4737,
+    "trojan": 553
+  },
+  "security": {
+    "none": 2258,
+    "tls": 3729,
+    "reality": 1438,
+    "false": 5,
+    "mohammad": 1
+  },
+  "size_kb": 3025.0
 }
