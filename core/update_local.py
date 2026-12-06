@@ -69,7 +69,7 @@ def build_dist():
 
 
 def publish():
-    """用 GitHub API 直接推送（不依赖 git）"""
+    """用 GitHub API 直接推送（不依赖 git），同时刷新仓库根目录的同名文件"""
     tokf = os.path.join(OUT, 'github-token.txt')
     if not os.path.exists(tokf):
         print('  缺少 token')
@@ -77,9 +77,21 @@ def publish():
     tok = open(tokf, encoding='utf-8').read().strip()
 
     import base64
+    import shutil
     import urllib.error
     import urllib.request
     import uuid
+
+    # 本地也放一份到根目录，避免下次 git 拉取时和远端版本打架
+    for dst, src in (('index.html', os.path.join(MOBILE, 'index.html')),
+                     ('sub.txt', os.path.join(MOBILE, 'v2ray-sub.txt')),
+                     ('sub-plain.txt', os.path.join(MOBILE, 'v2ray-sub-raw.txt')),
+                     ('status.json', os.path.join(OUT, 'last-update.json'))):
+        try:
+            if os.path.exists(src):
+                shutil.copy2(src, os.path.join(LAB, dst))
+        except Exception:
+            pass
 
     OWNER, REPO, BRANCH = 'hzmz', 'vpnlab', 'main'
     ok = 0
