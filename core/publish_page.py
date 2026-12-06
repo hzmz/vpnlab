@@ -21,6 +21,7 @@ import time
 LAB = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MOBILE = os.path.join(LAB, 'data', 'mobile')
 OUT = os.path.join(LAB, 'data', 'out')
+DIST = os.path.join(LAB, 'dist')
 
 SUB_URL = 'https://hzmz.github.io/vpnlab/sub.txt'
 SUB_URL2 = 'https://cdn.jsdelivr.net/gh/hzmz/vpnlab@main/sub.txt'
@@ -149,6 +150,26 @@ h1{font-size:20px;font-weight:700;letter-spacing:-.3px}
            border-bottom:1px dotted #3A3E4A;font-size:11px}
 .mini-link:active{color:#38CD85}
 
+/* ── 令牌弹窗 ── */
+.mask{position:fixed;inset:0;background:rgba(10,11,15,.72);display:none;
+      align-items:center;justify-content:center;padding:20px;z-index:50;
+      backdrop-filter:blur(3px)}
+.mask.show{display:flex}
+.dlg{background:#242731;border:1px solid #343848;border-radius:14px;
+     padding:20px;max-width:420px;width:100%}
+.dlg-t{font-size:15px;font-weight:700;margin-bottom:8px}
+.dlg-d{font-size:12px;color:#8A90A0;line-height:1.7;margin-bottom:14px}
+.dlg-d a{color:#38CD85;text-decoration:none}
+.dlg-in{width:100%;background:#191B22;border:1px solid #343848;
+        border-radius:9px;padding:12px;color:#E8EAF0;font-size:13px;
+        font-family:Consolas,monospace;outline:none}
+.dlg-in:focus{border-color:#38CD85}
+.dlg-row{display:flex;gap:10px;margin-top:14px}
+.dlg-btn{flex:1;padding:11px;border:none;border-radius:9px;font-size:13px;
+         font-weight:700;cursor:pointer;font-family:inherit}
+.dlg-btn.ghost{background:#2F333F;color:#B8BEC9}
+.dlg-btn.main{background:#38CD85;color:#fff}
+
 /* ── 进度 ── */
 .prog{display:none;margin-top:12px;padding:14px;
       background:#1A1D24;border-radius:9px;border:1px solid #2E323E}
@@ -159,6 +180,11 @@ h1{font-size:20px;font-weight:700;letter-spacing:-.3px}
 .spin{width:13px;height:13px;border:2px solid #2F3644;
       border-top-color:#38CD85;border-radius:50%;
       animation:sp .8s linear infinite;flex-shrink:0}
+.dot-ok,.dot-err{width:14px;height:14px;border-radius:50%;flex-shrink:0;
+                 display:inline-flex;align-items:center;justify-content:center;
+                 font-size:10px;font-weight:900}
+.dot-ok{background:rgba(56,205,133,.16);color:#38CD85}
+.dot-err{background:rgba(255,94,94,.16);color:#FF5E5E}
 @keyframes sp{to{transform:rotate(360deg)}}
 .dot-ok{width:13px;height:13px;border-radius:50%;background:#38CD85;
         display:flex;align-items:center;justify-content:center;
@@ -245,22 +271,50 @@ textarea{position:absolute;left:-9999px;top:0;opacity:0}
 
 <div class="wrap">
 
-  <!-- 节点来源说明 -->
+  <!-- 云端节点库 -->
   <div class="refresh">
     <div class="refresh-ico">⟳</div>
     <div class="refresh-body">
-      <div class="refresh-name">节点由桌面端本地验证</div>
-      <div class="refresh-desc">
-        云端每 6 小时自动采集原始节点，不需要手动点；<br>
-        真实可用性在桌面端「更新节点」里验证后，才会出现在本页。
-      </div>
+      <div class="refresh-name">云端节点库</div>
+      <div class="refresh-desc" id="dbLine">__DBLINE__</div>
+    </div>
+    <button class="refresh-btn" id="refreshBtn" onclick="triggerUpdate()">
+      立即采集
+    </button>
+  </div>
+
+  <div class="prog" id="progBox">
+    <div class="prog-row">
+      <span class="spin" id="pdot"></span>
+      <span id="ptext">准备中...</span>
+      <span class="prog-time" id="ptime"></span>
     </div>
   </div>
+
   <div class="updated">
     <span class="live"></span>
     <span id="lastUpdate">__LASTLINE__</span>
     <a class="mini-link" href="https://github.com/hzmz/vpnlab/actions/workflows/update.yml"
        target="_blank" rel="noopener">采集记录</a>
+  </div>
+
+  <!-- 令牌弹窗：只存在本机浏览器，不进页面源码 -->
+  <div class="mask" id="tokMask">
+    <div class="dlg">
+      <div class="dlg-t">填入 GitHub 令牌</div>
+      <div class="dlg-d">
+        触发云端采集需要一个令牌，只保存在这台设备的浏览器里，不会写进页面。<br>
+        建议用 fine-grained token，权限只勾 <b>Actions: Read and write</b>。
+        <a href="https://github.com/settings/personal-access-tokens/new"
+           target="_blank" rel="noopener">去创建 →</a>
+      </div>
+      <input class="dlg-in" id="tokInput" type="password"
+             placeholder="github_pat_... 或 ghp_..." autocomplete="off">
+      <div class="dlg-row">
+        <button class="dlg-btn ghost" onclick="closeToken()">取消</button>
+        <button class="dlg-btn main" onclick="saveToken()">保存并采集</button>
+      </div>
+    </div>
   </div>
 
   <!-- 订阅地址 -->
@@ -433,6 +487,144 @@ function doCopy(text, msg){
   show(ok ? (msg || '已复制') : '复制失败，请长按选择');
 }
 
+var REPO = 'hzmz/vpnlab';
+var WF = 'update.yml';
+var TOKEN_KEY = 'vpnlab_pat';
+var pollTimer = null, t0 = 0, baseRun = 0;
+
+function tk(){ try{ return localStorage.getItem(TOKEN_KEY) || ''; }catch(e){ return ''; } }
+function closeToken(){ document.getElementById('tokMask').classList.remove('show'); }
+function saveToken(){
+  var v = document.getElementById('tokInput').value.trim();
+  if(!v){ show('请先粘贴令牌'); return; }
+  try{ localStorage.setItem(TOKEN_KEY, v); }catch(e){}
+  closeToken();
+  doDispatch(v);
+}
+function triggerUpdate(){
+  if(!tk()){
+    document.getElementById('tokMask').classList.add('show');
+    document.getElementById('tokInput').focus();
+    return;
+  }
+  doDispatch(tk());
+}
+function setProg(state, text){
+  document.getElementById('progBox').classList.add('show');
+  var d = document.getElementById('pdot');
+  d.className = (state === 'run') ? 'spin' : (state === 'ok' ? 'dot-ok' : 'dot-err');
+  if(state === 'ok') d.textContent = '✓';
+  if(state === 'err') d.textContent = '!';
+  document.getElementById('ptext').textContent = text;
+  document.getElementById('ptime').textContent = Math.round((Date.now() - t0) / 1000) + 's';
+}
+function fail(msg){
+  if(pollTimer){ clearInterval(pollTimer); pollTimer = null; }
+  setProg('err', msg);
+  var btn = document.getElementById('refreshBtn');
+  btn.disabled = false;
+  btn.textContent = '重新采集';
+}
+function doDispatch(t){
+  var btn = document.getElementById('refreshBtn');
+  btn.disabled = true;
+  btn.textContent = '采集中';
+  t0 = Date.now();
+  setProg('run', '提交采集任务');
+
+  fetch('https://api.github.com/repos/' + REPO + '/actions/runs?per_page=1',
+        { headers: { Authorization: 'Bearer ' + t } })
+    .then(function(r){ return r.ok ? r.json() : {}; })
+    .then(function(j){
+      baseRun = (j.workflow_runs && j.workflow_runs[0]) ? j.workflow_runs[0].id : 0;
+    })
+    .catch(function(){})
+    .then(function(){
+      return fetch('https://api.github.com/repos/' + REPO + '/actions/workflows/' + WF + '/dispatches', {
+        method: 'POST',
+        headers: {
+          Authorization: 'Bearer ' + t,
+          Accept: 'application/vnd.github+json',
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ ref: 'main' })
+      });
+    })
+    .then(function(r){
+      if(r.status === 204){
+        setProg('run', '已提交，等待云端接手');
+        pollTimer = setInterval(pollRuns, 4000);
+      } else if(r.status === 401 || r.status === 403){
+        try{ localStorage.removeItem(TOKEN_KEY); }catch(e){}
+        fail('令牌无效或权限不够，请重填（需要 Actions: write）');
+      } else {
+        r.text().then(function(x){ fail('提交失败 ' + r.status + '：' + x.slice(0, 90)); });
+      }
+    })
+    .catch(function(){ fail('网络错误，稍后重试'); });
+}
+function pollRuns(){
+  if(Date.now() - t0 > 300000){ fail('等太久了，去「采集记录」看看状态'); return; }
+  fetch('https://api.github.com/repos/' + REPO + '/actions/runs?per_page=5',
+        { headers: { Authorization: 'Bearer ' + tk() } })
+    .then(function(r){ return r.json(); })
+    .then(function(j){
+      var runs = (j.workflow_runs || []).filter(function(x){
+        return x.id > baseRun && x.name === 'Update Nodes';
+      });
+      if(!runs.length){ setProg('run', '等待云端排队'); return; }
+      pollRun(runs[0].id);
+    })
+    .catch(function(){});
+}
+function pad2(n){ return (n < 10 ? '0' : '') + n; }
+function refreshDb(){
+  // 走 API 读最新 collect.json，绕开 CDN 缓存，立刻能看到新数字
+  fetch('https://api.github.com/repos/' + REPO + '/contents/dist/collect.json?ref=main',
+        { headers: { Authorization: 'Bearer ' + tk() } })
+    .then(function(r){ return r.json(); })
+    .then(function(j){
+      var raw = atob((j.content || '').replace(/\n/g, ''));
+      var buf = new Uint8Array(raw.length);
+      for(var i = 0; i < raw.length; i++) buf[i] = raw.charCodeAt(i);
+      var c = JSON.parse(new TextDecoder('utf-8').decode(buf));
+      var d = new Date(c.generated_utc);
+      var when = isNaN(d) ? (c.generated || '')
+        : pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + ' ' +
+          pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+      var tot = (c.total || 0).toLocaleString('en-US');
+      document.getElementById('dbLine').innerHTML =
+        '数据库 ' + tot + ' 个原始节点 · ' + when + ' 采集<br>' +
+        '真实可用性由桌面端验证，云端测不出墙内能不能用';
+      setProg('ok', '已更新 ' + tot + ' 个节点 · ' + when);
+    })
+    .catch(function(){ setProg('ok', '采集完成（数字刷新失败，可直接刷新页面）'); });
+}
+function pollRun(id){
+  fetch('https://api.github.com/repos/' + REPO + '/actions/runs/' + id,
+        { headers: { Authorization: 'Bearer ' + tk() } })
+    .then(function(r){ return r.json(); })
+    .then(function(run){
+      if(run.status === 'queued'){
+        setProg('run', '云端排队中');
+      } else if(run.status === 'in_progress'){
+        setProg('run', '正在抓取并解析节点');
+      } else if(run.status === 'completed'){
+        if(pollTimer){ clearInterval(pollTimer); pollTimer = null; }
+        if(run.conclusion === 'success'){
+          setProg('ok', '采集完成，正在读取新数据');
+          var btn = document.getElementById('refreshBtn');
+          btn.disabled = false;
+          btn.textContent = '再采集一次';
+          refreshDb();
+        } else {
+          fail('采集失败：' + run.conclusion);
+        }
+      }
+    })
+    .catch(function(){});
+}
+
 function toggleNodes(el){
   var body = document.getElementById('nodeBody');
   var open = body.classList.toggle('open');
@@ -582,10 +774,34 @@ def build():
     else:
         lastline = '上次更新 %s · %d 个节点可用' % (updated, len(uris))
 
+    # 云端数据库规模（dist/collect.json 由 GitHub Action 写）
+    dbline = '数据库还没采集过，点右边手动跑一次'
+    try:
+        c = json.load(open(os.path.join(DIST, 'collect.json'),
+                           encoding='utf-8'))
+        tot = int(c.get('total') or 0)
+        gt = (c.get('generated') or '')
+        # 云端时间是 UTC，转成本机时区显示
+        gu = c.get('generated_utc') or ''
+        try:
+            from datetime import datetime, timezone
+            gt = datetime.strptime(gu, '%Y-%m-%dT%H:%M:%SZ') \
+                .replace(tzinfo=timezone.utc).astimezone() \
+                .strftime('%m-%d %H:%M')
+        except Exception:
+            gt = gt[5:16] if len(gt) >= 16 else gt
+        if tot:
+            dbline = ('数据库 %s 个原始节点 · %s 采集<br>'
+                      '真实可用性由桌面端验证，云端测不出墙内能不能用'
+                      % (format(tot, ','), gt or '—'))
+    except Exception:
+        pass
+
     return (PAGE
             .replace('__TIME__', time.strftime('%m-%d %H:%M'))
             .replace('__UPDATED__', updated)
             .replace('__LASTLINE__', lastline)
+            .replace('__DBLINE__', dbline)
             .replace('__COUNT__', str(len(uris)))
             .replace('__SUBURL__', SUB_URL)
             .replace('__SUBURL2__', SUB_URL2)
