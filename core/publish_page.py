@@ -170,6 +170,13 @@ h1{font-size:20px;font-weight:700;letter-spacing:-.3px}
 .dlg-btn.ghost{background:#2F333F;color:#B8BEC9}
 .dlg-btn.main{background:#38CD85;color:#fff}
 
+/* 窄屏：按钮另起一行占满宽度 */
+@media (max-width:460px){
+  .refresh{flex-wrap:wrap}
+  .refresh-btn{width:100%;padding:12px}
+  .dlg{padding:16px}
+}
+
 /* ── 进度 ── */
 .prog{display:none;margin-top:12px;padding:14px;
       background:#1A1D24;border-radius:9px;border:1px solid #2E323E}
