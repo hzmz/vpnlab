@@ -1,14 +1,12 @@
 name: Update Nodes
 
+# 新架构：云端只采集（抓订阅 + 解析），产出 dist/database.json；
+# 真实验证在客户端做（core/sync_verify.py），因为只有国内网络才能反映实际可用性。
+
 on:
   schedule:
     - cron: '0 */6 * * *'
   workflow_dispatch:
-    inputs:
-      skip_probe:
-        description: '跳过真实代理探测（快速，质量差）'
-        required: false
-        default: 'false'
   push:
     branches: [main]
     paths:
@@ -25,7 +23,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 45
 
     steps:
       - name: 检出
@@ -42,25 +40,21 @@ jobs:
           curl --version | head -1
           df -h / | tail -1
 
-      - name: 更新节点
+      - name: 采集节点（抓订阅 + 解析，不验证）
         id: upd
         env:
           PYTHONIOENCODING: utf-8
           PYTHONUNBUFFERED: '1'
         run: |
-          if [ "${{ github.event.inputs.skip_probe }}" = "true" ]; then
-            python core/update_cloud.py --no-probe 2>&1 | tee update.log
-          else
-            python core/update_cloud.py 2>&1 | tee update.log
-          fi
+          python core/update_cloud.py 2>&1 | tee update.log
 
       - name: 读取结果
         id: res
         if: always()
         run: |
           N=0
-          if [ -f dist/meta.json ]; then
-            N=$(python -c "import json;print(json.load(open('dist/meta.json'))['nodes'])" 2>/dev/null || echo 0)
+          if [ -f dist/collect.json ]; then
+            N=$(python -c "import json;m=json.load(open('dist/collect.json'));print(m.get('total') or 0)" 2>/dev/null || echo 0)
           fi
           echo "nodes=$N" >> $GITHUB_OUTPUT
           echo "节点数: $N"
@@ -68,18 +62,13 @@ jobs:
       - name: 部署到根目录
         if: steps.res.outputs.nodes != '0'
         run: |
-          # 网页
-          [ -f data/mobile/index.html ] && cp data/mobile/index.html ./index.html
+          # 节点数据库（客户端 sync_verify.py 下载这个）
+          [ -f dist/database.json ] && cp dist/database.json ./database.json
 
-          # 订阅（兼容旧路径）
-          [ -f dist/sub.txt ]       && cp dist/sub.txt ./sub.txt
-          [ -f dist/sub-plain.txt ] && cp dist/sub-plain.txt ./sub-plain.txt
-
-          # 状态
-          [ -f dist/meta.json ] && cp dist/meta.json ./status.json
+          # 注意：根目录 status.json 归本地验证所有，云端不要覆盖
 
           echo "=== 根目录 ==="
-          ls -lh index.html sub.txt sub-plain.txt status.json 2>/dev/null || true
+          ls -lh database.json 2>/dev/null || true
           echo "=== dist ==="
           ls -lh dist/ 2>/dev/null || true
 
@@ -92,14 +81,24 @@ jobs:
           N="${{ steps.res.outputs.nodes }}"
           T=$(date -u '+%m-%d %H:%M UTC')
 
-          git add index.html sub.txt sub-plain.txt status.json dist/ 2>/dev/null || true
+          git add database.json dist/ 2>/dev/null || true
           if git diff --staged --quiet; then
             echo "无变更"
           else
-            git commit -m "auto: $N 个节点 · $T"
+            git commit -m "auto: 采集 $N 个节点 · $T"
             git push
             echo "✅ 已提交"
           fi
+
+      - name: 刷新 CDN 缓存
+        if: steps.res.outputs.nodes != '0'
+        continue-on-error: true
+        run: |
+          # 客户端默认从 jsDelivr 下载数据库，推送后主动清一次缓存
+          for f in dist/database.json dist/collect.json; do
+            curl -s -m 20 "https://purge.jsdelivr.net/gh/hzmz/vpnlab@main/$f" || true
+            echo "purged $f"
+          done
 
       - name: 上传日志
         if: always()
@@ -108,7 +107,7 @@ jobs:
           name: log-${{ github.run_number }}
           path: |
             update.log
-            dist/meta.json
+            dist/collect.json
           retention-days: 7
           if-no-files-found: ignore
 
@@ -116,15 +115,15 @@ jobs:
         if: always()
         run: |
           {
-            echo "## 节点更新"
+            echo "## 节点采集"
             echo ""
-            echo "- 节点数: **${{ steps.res.outputs.nodes }}**"
+            echo "- 采集数: **${{ steps.res.outputs.nodes }}**"
             echo "- 触发: \`${{ github.event_name }}\`"
             echo ""
-            echo "### 下载"
+            echo "### 客户端用法"
             echo '```'
-            echo "订阅: https://raw.githubusercontent.com/hzmz/vpnlab/main/dist/sub.txt"
-            echo "配置: https://raw.githubusercontent.com/hzmz/vpnlab/main/dist/prod.json"
-            echo "网页: https://hzmz.github.io/vpnlab/"
+            echo "python core/sync_verify.py    # 下载数据库 + 本地验证 + 导出订阅"
             echo '```'
+            echo ""
+            echo "数据库: https://raw.githubusercontent.com/hzmz/vpnlab/main/dist/database.json"
           } >> $GITHUB_STEP_SUMMARY

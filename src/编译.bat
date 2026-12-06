@@ -1,23 +1,25 @@
 @echo off
 chcp 936 >nul 2>&1
-title ±àÒë VPN-Lab
+title ç¼–è¯‘ VPN-Lab
 set CSC=C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe
 set SRC=%~dp0VpnLab.cs
+set MAN=%~dp0app.manifest
 set OUT=%~dp0build\VPN-Lab.exe
 
-echo ±àÒëÖĞ...
+echo ç¼–è¯‘ä¸­...
 if not exist "%~dp0build" mkdir "%~dp0build"
-"%CSC%" /target:winexe /out:"%OUT%" /reference:System.dll,System.Drawing.dll,System.Windows.Forms.dll,System.Core.dll /optimize+ /nologo "%SRC%"
+rem /win32manifest å¿…é¡»å¸¦ä¸Šï¼šDPI æ„ŸçŸ¥ç”± manifest å£°æ˜ï¼Œå¦åˆ™ 150% ç¼©æ”¾ä¸‹çª—å£ä¼šè¢«å‹å°
+"%CSC%" /target:winexe /out:"%OUT%" /win32icon:"%~dp0..\app.ico" /win32manifest:"%MAN%" /reference:System.dll,System.Drawing.dll,System.Windows.Forms.dll,System.Core.dll /optimize+ /nologo "%SRC%"
 
 if errorlevel 1 (
     echo.
-    echo ±àÒëÊ§°Ü
+    echo ç¼–è¯‘å¤±è´¥
     pause
     exit /b 1
 )
 echo.
-echo ±àÒë³É¹¦: %OUT%
+echo ç¼–è¯‘æˆåŠŸ: %OUT%
 copy /y "%OUT%" "%~dp0..\VPN-Lab.exe" >nul
-echo ÒÑ¸´ÖÆµ½ vpn-lab\VPN-Lab.exe
+echo å·²å¤åˆ¶åˆ° vpn-lab\VPN-Lab.exe
 echo.
 pause

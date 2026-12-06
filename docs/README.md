@@ -8,17 +8,21 @@
 
 | 线路 | 技术 | 稳定性 | 速度 | 用途 |
 |---|---|---|---|---|
-| **A线 Xray** | 212 个实测可用节点池，leastPing 自动选最快 + 60s 探活剔除死节点 | 中（节点抖动，但自动切换） | 0.3–5 MB/s | 日常上网、GitHub、AI 服务 |
+| **A线 Xray** | 本地验证过的节点池，leastPing 自动选最快 + observatory 探活 | 中（节点抖动，但自动切换） | 0.3–5 MB/s | 日常上网、GitHub、AI 服务 |
 | **B线 WARP** | Cloudflare 官方，MASQUE 协议 | 高（官方基础设施） | 5–20 MB/s | 兜底、大流量下载 |
 
 **建议**：平时用 A 线；A 线抽风时切 B 线。
+
+> 2026-12-06 起架构改为「**云端只采集 + 本地验证**」：GitHub Actions 每 6 小时抓订阅生成
+> `dist/database.json`，真实可用性一律由本机 `core/sync_verify.py` 验证。
+> 详细数据流见 `docs/目录结构.md`。
 
 ---
 
 ## 二、快速启停
 
-**双击 `启动代理.bat`** → 自动启动 Xray + 开启系统代理 + 体检
-**双击 `停止代理.bat`** → 停止代理 + 恢复直连
+**双击 `VPN-Lab.exe`** → 点「启动代理」→ 自动起 Xray + 开系统代理 + 体检
+**点「停止」** → 停代理 + 恢复直连
 
 代理地址：
 - **SOCKS5**: `127.0.0.1:10808`
@@ -28,13 +32,14 @@
 
 ## 三、命令行控制
 
-```bash
-cd vpn-lab
-python vcli.py start      # 启动
-python vcli.py stop       # 停止
-python vcli.py status     # 看状态
-python vcli.py test       # 连通性体检
-python vcli.py refresh    # 重抓节点+重测+重建（约 6-10 分钟）
+```powershell
+cd D:\Apps\vpn-lab
+python tools\vcli.py start      # 启动
+python tools\vcli.py stop       # 停止
+python tools\vcli.py status     # 看状态
+python tools\vcli.py test       # 连通性体检
+python core\sync_verify.py      # 更新节点：云端采集 + 本地验证 + 发布（约 10 分钟）
+python core\sync_verify.py --reuse   # 复用 TCP 结果，快很多
 ```
 
 ## 四、WARP 控制
@@ -52,16 +57,21 @@ WARP 走 MASQUE 协议，`warp=on` 时 Cloudflare trace 会显示 `warp=on`。
 
 ## 五、节点池构成（实测数据）
 
-抓取 40+ 订阅源，去重后 **5915 个节点**，经 TCP 探测 + 真实代理验证：
+云端采集 40+ 订阅源，去重后 **7431 个节点**；本机（深圳电信，直连）实测：
 
 ```
-TCP 可达      3588 / 5915   (60.7%)
-真实可用       212 / 1400   (15.1% 抽样)
-协议分布      vless 199 / vmess 12 / trojan 1
-安全层分布    reality 178 / tls 34
+TCP 可达      2456 / 7431   (33.1%，40 并发)
+真实可用        29 / 2456   (1.2%)
+出口去重后      18 个（稳定 13）
+最快 / 平均   1276 ms / 2964 ms
 ```
 
-**关键结论：reality 节点占可用节点的 84%**，ws+tls 老式节点存活率极低。这是选择节点的第一优先级。
+**为什么可用率这么低**：免费订阅源里的节点大量被墙，TCP 能通不代表 TLS/协议能过。
+1.2% 是 2026-12-06 这一天的真实水平——之前记录的「212 个可用 / 15%」是在 WARP
+出口下测的，不代表直连可用性（那次的验证流程本身有缺陷，已废弃）。
+
+**关键结论**：可用节点里 reality / tls 占绝对多数，ws+明文的老式节点存活率极低。
+所以候选排序永远 reality 优先。想要稳定高速，最终还是要自建（见第十一节）。
 
 ### 订阅源（自动更新，按质量排序）
 

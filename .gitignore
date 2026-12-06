@@ -28,3 +28,8 @@ src/build/
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# 调试残留
+dpi-debug.txt
+data/out.bak_*/
+dist.bak_*/

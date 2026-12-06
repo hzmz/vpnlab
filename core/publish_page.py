@@ -22,8 +22,8 @@ LAB = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MOBILE = os.path.join(LAB, 'data', 'mobile')
 OUT = os.path.join(LAB, 'data', 'out')
 
-SUB_URL = ('https://gist.githubusercontent.com/hzmz/'
-           'b943ad63ddcbe531d23eb8a360c7c803/raw/sub.txt')
+SUB_URL = 'https://hzmz.github.io/vpnlab/sub.txt'
+SUB_URL2 = 'https://cdn.jsdelivr.net/gh/hzmz/vpnlab@main/sub.txt'
 
 PAGE = r'''<!DOCTYPE html>
 <html lang="zh-CN">
@@ -246,8 +246,8 @@ textarea{position:absolute;left:-9999px;top:0;opacity:0}
   <div class="refresh">
     <div class="refresh-ico">⟳</div>
     <div class="refresh-body">
-      <div class="refresh-name">更新节点</div>
-      <div class="refresh-desc">抓取 · 验证 · 发布，云端运行 5-10 分钟</div>
+      <div class="refresh-name">刷新节点数据库</div>
+      <div class="refresh-desc">云端只采集，1-2 分钟；真实可用性由本地客户端验证</div>
     </div>
     <button class="refresh-btn" id="refreshBtn" onclick="triggerUpdate()">
       立即更新
@@ -255,7 +255,7 @@ textarea{position:absolute;left:-9999px;top:0;opacity:0}
   </div>
   <div class="updated">
     <span class="live"></span>
-    <span id="lastUpdate">上次更新: __UPDATED__ · __COUNT__ 个节点可用</span>
+    <span id="lastUpdate">__LASTLINE__</span>
   </div>
 
   <!-- 实时进度 -->
@@ -272,17 +272,17 @@ textarea{position:absolute;left:-9999px;top:0;opacity:0}
     </div>
     <div class="prog-row" id="step3">
       <span class="dot-wait"></span>
-      <span>TCP 探测</span>
+      <span>解析节点</span>
       <span class="prog-time" id="t3"></span>
     </div>
     <div class="prog-row" id="step4">
       <span class="dot-wait"></span>
-      <span>真实代理验证</span>
+      <span>生成数据库</span>
       <span class="prog-time" id="t4"></span>
     </div>
     <div class="prog-row" id="step5">
       <span class="dot-wait"></span>
-      <span>导出并部署</span>
+      <span>部署数据库</span>
       <span class="prog-time" id="t5"></span>
     </div>
     <a class="prog-link" id="actionsLink" href="#" target="_blank" rel="noopener">
@@ -301,6 +301,10 @@ textarea{position:absolute;left:-9999px;top:0;opacity:0}
     <button class="btn b-green" onclick="cpSub()">
       复制订阅地址
     </button>
+    <div class="subbox" style="margin-top:10px">
+      <div class="sublabel">备用地址（主地址打不开时用）</div>
+      <div class="suburl">__SUBURL2__</div>
+    </div>
   </div>
 
   <!-- 快捷操作 -->
@@ -397,7 +401,7 @@ textarea{position:absolute;left:-9999px;top:0;opacity:0}
         <b>更新订阅</b><br>
         返回首页 → 右上角 <span class="code">⋮</span> →
         <span class="code">更新订阅</span><br>
-        等几秒，列表出现 10 个节点
+        等几秒，列表出现 __COUNT__ 个节点
       </li>
       <li>
         <b>连接</b><br>
@@ -465,7 +469,7 @@ var startTime = 0;
 function triggerUpdate(){
   var btn = document.getElementById('refreshBtn');
 
-  if(!confirm('重新抓取并验证节点？\n\n云端运行 5-10 分钟，可实时查看进度。')){
+  if(!confirm('刷新云端节点数据库？\n\n云端只做采集（1-2 分钟），不会改变本页的可用节点。\n要在本机验证并更新本页，请在客户端点「更新节点」。')){
     return;
   }
 
@@ -557,7 +561,7 @@ function pollProgress(){
     .catch(function(){});
 }
 
-function toggleNodes(el)function toggleNodes(el){
+function toggleNodes(el){
   var body = document.getElementById('nodeBody');
   var open = body.classList.toggle('open');
   el.classList.toggle('open', open);
@@ -686,21 +690,33 @@ def build():
     else:
         ssr_card = ''
 
-    # 读取上次更新时间
+    # 读取上次更新时间和验证规模
     updated = time.strftime('%m-%d %H:%M')
+    tested = 0
+    stable = 0
     try:
         st = json.load(open(os.path.join(OUT, 'last-update.json'),
                             encoding='utf-8'))
         if st.get('updated'):
             updated = st['updated'][5:16]
+        tested = int(st.get('tested') or 0)
+        stable = int(st.get('stable') or 0)
     except Exception:
         pass
+
+    if tested:
+        lastline = '上次验证 %s · %s 个候选里筛出 %d 个（稳定 %d）' % (
+            updated, format(tested, ','), len(uris), stable)
+    else:
+        lastline = '上次更新 %s · %d 个节点可用' % (updated, len(uris))
 
     return (PAGE
             .replace('__TIME__', time.strftime('%m-%d %H:%M'))
             .replace('__UPDATED__', updated)
+            .replace('__LASTLINE__', lastline)
             .replace('__COUNT__', str(len(uris)))
             .replace('__SUBURL__', SUB_URL)
+            .replace('__SUBURL2__', SUB_URL2)
             .replace('__NODES__', '\n'.join(nodes))
             .replace('__SSRCARD__', ssr_card)
             .replace('__ALLURIS__', html.escape('\n'.join(uris)))

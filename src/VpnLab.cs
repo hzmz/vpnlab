@@ -35,49 +35,9 @@ namespace VpnLab
 
     static class Program
     {
-        [DllImport("user32.dll")]
-        static extern bool SetProcessDPIAware();
-
-        [DllImport("shcore.dll")]
-        static extern int SetProcessDpiAwareness(int value);
-
-        [DllImport("user32.dll")]
-        static extern IntPtr GetDC(IntPtr h);
-
-        [DllImport("gdi32.dll")]
-        static extern int GetDeviceCaps(IntPtr h, int idx);
-
-        [DllImport("user32.dll")]
-        static extern int ReleaseDC(IntPtr h, IntPtr dc);
-
         [STAThread]
         static void Main()
         {
-            string dbg = System.IO.Path.Combine(
-                AppDomain.CurrentDomain.BaseDirectory, "dpi-debug.txt");
-            try
-            {
-                IntPtr dc0 = GetDC(IntPtr.Zero);
-                int before = GetDeviceCaps(dc0, 88);
-                ReleaseDC(IntPtr.Zero, dc0);
-
-                int hr1 = -1, hr2 = -1;
-                try { hr1 = SetProcessDpiAwareness(2); } catch (Exception ex) { hr1 = ex.HResult; }
-                try { hr2 = SetProcessDPIAware() ? 1 : 0; } catch (Exception ex) { hr2 = ex.HResult; }
-
-                IntPtr dc1 = GetDC(IntPtr.Zero);
-                int after = GetDeviceCaps(dc1, 88);
-                ReleaseDC(IntPtr.Zero, dc1);
-
-                System.IO.File.WriteAllText(dbg, string.Format(
-                    "before={0}  after={1}\r\nSetProcessDpiAwareness(2) hr={2}\r\nSetProcessDPIAware()={3}\r\n",
-                    before, after, hr1, hr2));
-            }
-            catch (Exception ex)
-            {
-                try { System.IO.File.WriteAllText(dbg, "ERR " + ex); } catch { }
-            }
-
             bool created;
             using (var m = new Mutex(true, "VpnLab_Single_9x2", out created))
             {
@@ -255,10 +215,50 @@ namespace VpnLab
     // ═════════════ 主窗体 ═════════════
     public class MainForm : Form
     {
-        const string PY = @"C:\Users\admin\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\python.exe";
-        const string WARPC = @"C:\Program Files\Cloudflare\Cloudflare WARP\warp-cli.exe";
-        const int SOCKS = 10808, HTTPP = 10809;
         static readonly string LAB = AppDomain.CurrentDomain.BaseDirectory.TrimEnd('\\');
+        static readonly string PY = FindPython();
+        static readonly string WARPC = FindWarp();
+        const int SOCKS = 10808, HTTPP = 10809;
+
+        // Python：优先用项目自带 / PATH 里的，最后才回落到固定路径
+        static string FindPython()
+        {
+            var cands = new System.Collections.Generic.List<string>
+            {
+                Path.Combine(LAB, @"python\python.exe"),
+                Path.Combine(LAB, @"..\python\python.exe"),
+                @"C:\Users\admin\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\python.exe",
+            };
+            foreach (var c in cands)
+                try { if (File.Exists(c)) return c; } catch { }
+
+            var path = Environment.GetEnvironmentVariable("PATH") ?? "";
+            foreach (var dir in path.Split(';'))
+            {
+                if (dir.Trim().Length == 0) continue;
+                try
+                {
+                    var p = Path.Combine(dir.Trim(), "python.exe");
+                    if (File.Exists(p)) return p;
+                }
+                catch { }
+            }
+            return "python.exe";
+        }
+
+        // WARP CLI：安装位置可能变，逐个探测
+        static string FindWarp()
+        {
+            var cands = new[]
+            {
+                @"D:\Apps\Cloudflare\Cloudflare WARP\warp-cli.exe",
+                @"C:\Program Files\Cloudflare\Cloudflare WARP\warp-cli.exe",
+                @"C:\Program Files (x86)\Cloudflare\Cloudflare WARP\warp-cli.exe",
+            };
+            foreach (var c in cands)
+                try { if (File.Exists(c)) return c; } catch { }
+            return "warp-cli.exe";
+        }
 
         Label lblState, lblSub, lblNet;
         Label vNode, vProxy, vGuard, vLatency, vNet, kNode, kProxy, kGuard, kLatency, kNet, kModeKey;
@@ -334,7 +334,30 @@ namespace VpnLab
         protected override void OnShown(EventArgs e)
         {
             base.OnShown(e);
+            FitWindow();
             WriteLog(string.Format("显示缩放  {0:P0}  ({1} DPI)", DpiScale, (int)(DpiScale * 96)), C.Faint);
+        }
+
+        [DllImport("user32.dll")]
+        static extern bool SetWindowPos(IntPtr h, IntPtr after, int x, int y,
+                                        int cx, int cy, uint flags);
+
+        // 构造时设的 ClientSize 在 150% 缩放下会被系统压回虚拟尺寸，导致右侧被裁掉。
+        // 这里在窗口真正显示后按物理像素再定一次尺寸，保证内容完整。
+        void FitWindow()
+        {
+            try
+            {
+                var wa = Screen.FromControl(this).WorkingArea;
+                int w = Math.Min(S(900), wa.Width - S(24));
+                int h = Math.Min(S(640), wa.Height - S(24));
+                MinimumSize = new Size(Math.Min(S(790), w), Math.Min(S(560), h));
+                const uint NOMOVE = 0x0002, NOZORDER = 0x0004, NOACTIVATE = 0x0010;
+                SetWindowPos(Handle, IntPtr.Zero, 0, 0, w, h,
+                             NOMOVE | NOZORDER | NOACTIVATE);
+                CenterToScreen();
+            }
+            catch { }
         }
 
         // DPI 缩放系数（96 = 1.0，144 = 1.5）—— 不缓存，每次实时查询
@@ -1374,48 +1397,50 @@ namespace VpnLab
             if (busy) return;
             SetBusy(true);
 
-            WriteLog("════ 更新节点 ════", C.Amber);
-            WriteLog("  从云端同步（不在本地重复探测）", C.Faint);
+            bool wasOn = PortAlive(curEngine == "ssr" ? 1080 : SOCKS);
+            WriteLog("════ 更新节点：云端采集 → 本地验证 ════", C.Amber);
+            if (wasOn) WriteLog("  验证期间代理保持可用，结束后自动重启引擎", C.Faint);
 
-            // 1) 触发云端 Action
-            WriteLog("  [1/3] 触发云端更新...", C.Faint);
+            // 1) 让云端重新抓一遍订阅（只采集，不验证）
+            WriteLog("[1/3] 触发云端采集（约 1-2 分钟）...", C.Dim);
             bool triggered = await Task.Run(() => TriggerCloudUpdate());
             if (triggered)
-                WriteLog("    ✅ 云端任务已提交", C.Green);
-            else
-                WriteLog("    ⚠ 触发失败，尝试直接下载现有产物", C.Amber);
-
-            // 2) 等待云端完成并下载
-            if (triggered)
             {
-                WriteLog("  [2/3] 等待云端完成（5-15 分钟，可继续用当前节点）...", C.Faint);
+                WriteLog("    已提交，等待云端完成...", C.Faint);
                 await Task.Run(() => WaitCloudUpdate());
             }
-
-            WriteLog("  [3/3] 下载配置...", C.Faint);
-            string result = await Task.Run(() => SyncFromCloud());
-
-            if (!string.IsNullOrEmpty(result))
+            else
             {
-                foreach (string line in result.Split('\n'))
-                {
-                    string t = line.Trim();
-                    if (t.Length > 0) WriteLog("    " + t, C.Faint);
-                }
-                WriteLog("════ 同步完成 ════", C.Green);
+                WriteLog("    云端未触发，直接用现有数据库", C.Faint);
+            }
 
-                // 询问是否重启代理
-                if (ProxyOn())
-                {
-                    WriteLog("  代理运行中，需要重启才能用新节点", C.Amber);
-                    WriteLog("  点「停止」→「启动代理」即可", C.Faint);
-                }
+            // 2) 本地验证（只有国内网络才能反映真实可用性）
+            WriteLog("[2/3] 下载数据库 + 本地验证（约 8-12 分钟）...", C.Dim);
+            int rc = await RunPy(@"core\sync_verify.py", "--no-publish");
+            if (rc != 0)
+            {
+                WriteLog("════ 更新失败，继续使用当前节点 ════", C.Red);
+                SetBusy(false);
+                return;
+            }
+
+            // 3) 重启引擎加载新配置
+            if (wasOn)
+            {
+                WriteLog("[3/3] 重启引擎...", C.Dim);
+                await RunPy(@"tools\vcli.py", "stop");
+                await RunPy(@"tools\vcli.py", "start");
             }
             else
             {
-                WriteLog("  ⚠ 同步失败，继续使用当前节点", C.Amber);
+                WriteLog("[3/3] 引擎未运行，跳过重启", C.Faint);
             }
 
+            WriteLog("════ 更新完成 ════", C.Green);
+            SetBusy(false);
+            await Task.Delay(250);
+            SetBusy(true);
+            await RunPy(@"tools\vcli.py", "test");
             SetBusy(false);
         }
 
@@ -1621,37 +1646,6 @@ async void MODE_Click(object sender, EventArgs e)
             SetBusy(true);
             WriteLog("──── 测试连接 ────", C.Blue);
             await RunEngine("test");
-            SetBusy(false);
-        }
-
-        async void UPDATE_Click(object sender, EventArgs e)
-        {
-            if (busy) return;
-
-            SetBusy(true);
-            WriteLog("════════ 开始更新节点（约 3-4 分钟，期间代理会短暂中断） ════════", C.Amber);
-
-            WriteLog("[1/6] 下载订阅源", C.Dim);
-            await RunPy(@"core\fetch_subs.py", "");
-            WriteLog("[2/6] 解析节点", C.Dim);
-            await RunPy(@"core\parse_subs.py", "");
-            await RunPy(@"core\parse_clash.py", "");
-            WriteLog("[3/6] TCP 可达性探测", C.Dim);
-            await RunPy(@"core\probe_tcp.py", "");
-            WriteLog("[4/6] 真实代理验证", C.Dim);
-            await RunPy(@"core\fast_probe.py", "0 72 4");
-            WriteLog("[5/6] 合并节点池", C.Dim);
-            await RunPy(@"core\merge_pool.py", "");
-            WriteLog("[6/6] 重建配置并重启", C.Dim);
-            await RunPy(@"core\build_prod.py", "");
-            await RunPy(@"tools\vcli.py", "stop");
-            await RunPy(@"tools\vcli.py", "start");
-
-            WriteLog("════════ 更新完成 ════════", C.Green);
-            SetBusy(false);
-            await Task.Delay(250);
-            SetBusy(true);
-            await RunPy(@"tools\vcli.py", "test");
             SetBusy(false);
         }
 

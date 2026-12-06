@@ -1,5 +1,5 @@
 # VPN-Lab 导出 - 供 Clash / Mihomo 使用
-# 生成时间: 2026-12-04 00:28:46
+# 生成时间: 2026-12-06 21:59:23
 
 mixed-port: 7890
 allow-lan: false
@@ -7,47 +7,71 @@ mode: rule
 log-level: info
 
 proxies:
-  - {"name": "SHADOWSOCKS-n00020", "type": "shadowsocks", "server": "202.50.253.99", "port": 19999, "cipher": "aes-256-gcm", "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=", "network": "tcp"}
-  - {"name": "VLESS-n02909", "type": "vless", "server": "31.130.131.133", "port": 777, "uuid": "1570ac88-2463-41eb-9edd-2c6c93557933", "flow": "", "network": "grpc", "tls": true, "servername": "amd.com", "reality-opts": {"public-key": "L_lqpUxDX1VxNVHX0En6ExWQT5o08hD_O9O0oAeae2s", "short-id": "d640ce767f"}, "client-fingerprint": "chrome", "grpc-opts": {"grpc-service-name": ""}}
-  - {"name": "SHADOWSOCKS-n00016", "type": "shadowsocks", "server": "202.50.253.63", "port": 19999, "cipher": "aes-256-gcm", "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=", "network": "tcp"}
-  - {"name": "SHADOWSOCKS-n00018", "type": "shadowsocks", "server": "202.50.253.54", "port": 19999, "cipher": "aes-256-gcm", "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=", "network": "tcp"}
-  - {"name": "SHADOWSOCKS-n00014", "type": "shadowsocks", "server": "202.50.253.27", "port": 19999, "cipher": "aes-256-gcm", "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=", "network": "tcp"}
-  - {"name": "VLESS-n02888", "type": "vless", "server": "45.150.36.111", "port": 443, "uuid": "810d2d46-81e4-4a3a-a9e5-0ce91983b8ed", "flow": "", "network": "xhttp", "tls": true, "servername": "www.sutd.edu.sg", "reality-opts": {"public-key": "PKq6DUuCFHau4FteyGUU9jPEi1xJaAh5PmfqOaXWwQ8", "short-id": "0123456789abcdef"}, "client-fingerprint": "chrome"}
-  - {"name": "SHADOWSOCKS-n00017", "type": "shadowsocks", "server": "202.50.253.18", "port": 19999, "cipher": "aes-256-gcm", "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=", "network": "tcp"}
-  - {"name": "SHADOWSOCKS-n00001", "type": "shadowsocks", "server": "47.254.171.1", "port": 443, "cipher": "2022-blake3-chacha20-poly1305", "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=", "network": "tcp"}
-  - {"name": "VLESS-n00290", "type": "vless", "server": "107.150.93.52", "port": 443, "uuid": "30b206c7-d2b5-4ba7-acf6-5e09b67fc602", "flow": "", "network": "xhttp", "tls": true, "servername": "30b206c7.ferrin.uk", "client-fingerprint": "firefox"}
-  - {"name": "SHADOWSOCKS-n00015", "type": "shadowsocks", "server": "202.50.253.36", "port": 19999, "cipher": "aes-256-gcm", "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=", "network": "tcp"}
+  - {"name": "VLESS-n03095", "type": "vless", "server": "8d3887t.nl25.h1clayd.shop", "port": 443, "uuid": "2d6b68d0-8376-4338-8225-db1c8226a6eb", "flow": "", "network": "tcp", "tls": true, "servername": "8d3887t.nl25.h1clayd.shop", "reality-opts": {"public-key": "U7ImjCYEBT1tWOuNwz06qezlLVXsXDkcwVUKfIwV6BM", "short-id": "3c32e1d148f1b29c"}, "client-fingerprint": "chrome"}
+  - {"name": "SHADOWSOCKS-n00133", "type": "shadowsocks", "server": "202.50.253.90", "port": 19999, "cipher": "aes-256-gcm", "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=", "network": "tcp"}
+  - {"name": "VMESS-n01817", "type": "vmess", "server": "120.48.133.162", "port": 10086, "uuid": "a063d297-c577-433d-964f-74dec8287326", "alterId": 0, "cipher": "auto", "network": "ws", "ws-opts": {"path": "/", "headers": {}}}
+  - {"name": "SHADOWSOCKS-n00012", "type": "shadowsocks", "server": "202.50.253.72", "port": 19999, "cipher": "aes-256-gcm", "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=", "network": "tcp"}
+  - {"name": "VLESS-n04544", "type": "vless", "server": "edge.bookmai.com", "port": 443, "uuid": "b9bfa54d-bc44-4592-a6d6-89a9665d286f", "flow": "xtls-rprx-vision", "network": "tcp", "tls": true, "servername": "mother-earth.fyi", "reality-opts": {"public-key": "SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc", "short-id": ""}, "client-fingerprint": "chrome"}
+  - {"name": "SHADOWSOCKS-n00170", "type": "shadowsocks", "server": "202.50.253.18", "port": 19999, "cipher": "aes-256-gcm", "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=", "network": "tcp"}
+  - {"name": "VLESS-n00267", "type": "vless", "server": "nl.alpheratzz.org", "port": 8443, "uuid": "fedcf544-dc4f-4160-affc-d6aa35fc7e58", "flow": "xtls-rprx-vision", "network": "tcp", "tls": true, "servername": "api-v1-6b10251e.vmagnum.win", "client-fingerprint": "firefox"}
+  - {"name": "SHADOWSOCKS-n00007", "type": "shadowsocks", "server": "202.50.253.63", "port": 19999, "cipher": "aes-256-gcm", "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=", "network": "tcp"}
+  - {"name": "SHADOWSOCKS-n00306", "type": "shadowsocks", "server": "47.254.143.169", "port": 443, "cipher": "2022-blake3-chacha20-poly1305", "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=", "network": "tcp"}
+  - {"name": "VLESS-n03973", "type": "vless", "server": "13.141.36.121", "port": 443, "uuid": "891f0db1-7a8c-40b5-9c47-39f540e12c64", "flow": "", "network": "tcp", "tls": true, "servername": "bdc5a0t.lt1.h1clayd.click", "reality-opts": {"public-key": "I-cI3okOx4SiWx96IJOm9T0EZV-MX_7NwZ4DeKS1WDo", "short-id": "0b7a02ad3ef5b4e3"}, "client-fingerprint": "chrome"}
+  - {"name": "VLESS-n00491", "type": "vless", "server": "n4.fernstatic.com", "port": 443, "uuid": "ad295072-0049-4981-a9aa-6314c43e87e5", "flow": "", "network": "xhttp", "tls": true, "servername": "n4.fernstatic.com", "reality-opts": {"public-key": "0MSoevDfxrS1SB5IVdzFT2sMmicWY3Q1FjgZWbqsvXo", "short-id": "3b1a6acf74e481e7"}, "client-fingerprint": "chrome"}
+  - {"name": "VLESS-n04488", "type": "vless", "server": "185.16.110.62", "port": 443, "uuid": "b538377e-c372-414d-bd02-becfed21852f", "flow": "", "network": "ws", "tls": true, "servername": "shazam.wbciran.com", "client-fingerprint": "chrome", "ws-opts": {"path": "/usiHjIz", "headers": {"Host": "shazam.wbciran.com"}}}
+  - {"name": "VMESS-n00002", "type": "vmess", "server": "188.114.99.137", "port": 443, "uuid": "6a89a215-22bf-4bd7-9642-b95b2e09583a", "alterId": 0, "cipher": "auto", "network": "ws", "tls": true, "servername": "guanwang.awsno.com", "client-fingerprint": "chrome", "ws-opts": {"path": "/hls/cctv5phd.m3u8", "headers": {"Host": "guanwang.awsno.com"}}}
+  - {"name": "VMESS-n05282", "type": "vmess", "server": "172.67.190.164", "port": 443, "uuid": "6a89a215-22bf-4bd7-9642-b95b2e09583a", "alterId": 0, "cipher": "auto", "network": "ws", "tls": true, "servername": "guanwang.awsno.com", "client-fingerprint": "firefox", "ws-opts": {"path": "/hls/cctv5phd.m3u8", "headers": {"Host": "guanwang.awsno.com"}}}
+  - {"name": "VLESS-n04922", "type": "vless", "server": "196.242.3.9", "port": 443, "uuid": "e3a5bf36-5607-4fc7-bd56-a11d335e204b", "flow": "", "network": "tcp", "tls": true, "servername": "c12d96t.es7.h1clayd.click", "reality-opts": {"public-key": "9XQoqN7-WFqEQyy7qCfnduEISTbInIc3O-JOCB7PM2w", "short-id": "81aa48dc17a132ee"}, "client-fingerprint": "chrome"}
+  - {"name": "VLESS-n00481", "type": "vless", "server": "5d0319t.nl7.h1clayd.click", "port": 443, "uuid": "cda0862a-0f87-4be9-8ed8-1d0c9e382839", "flow": "", "network": "tcp", "tls": true, "servername": "5d0319t.nl7.h1clayd.click", "reality-opts": {"public-key": "l-GzBDuNuhnjxoRlZqKvT7jAt_sbVAxhGFsAttO5kXs", "short-id": "361d0dd59c70516f"}, "client-fingerprint": "chrome"}
+  - {"name": "VLESS-n00482", "type": "vless", "server": "e60833x.nl7.h1clayd.click", "port": 443, "uuid": "cda0862a-0f87-4be9-8ed8-1d0c9e382839", "flow": "", "network": "xhttp", "tls": true, "servername": "e60833x.nl7.h1clayd.click", "reality-opts": {"public-key": "jIRVNEf9SpuWP2nJrAbHGGIUnfzOmwZZlrNGw-Y-O2Q", "short-id": "2d2598d60447a967"}, "client-fingerprint": "qq"}
+  - {"name": "VLESS-n00588", "type": "vless", "server": "ffffff.02o.ccwu.cc", "port": 443, "uuid": "ec7b8366-7003-4363-802a-9a08494ffc40", "flow": "", "network": "xhttp", "tls": true, "servername": "ffffff.02o.ccwu.cc", "client-fingerprint": "chrome"}
 
 proxy-groups:
   - name: PROXY
     type: select
     proxies:
       - 自动选择
-      - SHADOWSOCKS-n00020
-      - VLESS-n02909
-      - SHADOWSOCKS-n00016
-      - SHADOWSOCKS-n00018
-      - SHADOWSOCKS-n00014
-      - VLESS-n02888
-      - SHADOWSOCKS-n00017
-      - SHADOWSOCKS-n00001
-      - VLESS-n00290
-      - SHADOWSOCKS-n00015
+      - VLESS-n03095
+      - SHADOWSOCKS-n00133
+      - VMESS-n01817
+      - SHADOWSOCKS-n00012
+      - VLESS-n04544
+      - SHADOWSOCKS-n00170
+      - VLESS-n00267
+      - SHADOWSOCKS-n00007
+      - SHADOWSOCKS-n00306
+      - VLESS-n03973
+      - VLESS-n00491
+      - VLESS-n04488
+      - VMESS-n00002
+      - VMESS-n05282
+      - VLESS-n04922
+      - VLESS-n00481
+      - VLESS-n00482
+      - VLESS-n00588
   - name: 自动选择
     type: url-test
     url: http://www.gstatic.com/generate_204
     interval: 300
     proxies:
-      - SHADOWSOCKS-n00020
-      - VLESS-n02909
-      - SHADOWSOCKS-n00016
-      - SHADOWSOCKS-n00018
-      - SHADOWSOCKS-n00014
-      - VLESS-n02888
-      - SHADOWSOCKS-n00017
-      - SHADOWSOCKS-n00001
-      - VLESS-n00290
-      - SHADOWSOCKS-n00015
+      - VLESS-n03095
+      - SHADOWSOCKS-n00133
+      - VMESS-n01817
+      - SHADOWSOCKS-n00012
+      - VLESS-n04544
+      - SHADOWSOCKS-n00170
+      - VLESS-n00267
+      - SHADOWSOCKS-n00007
+      - SHADOWSOCKS-n00306
+      - VLESS-n03973
+      - VLESS-n00491
+      - VLESS-n04488
+      - VMESS-n00002
+      - VMESS-n05282
+      - VLESS-n04922
+      - VLESS-n00481
+      - VLESS-n00482
+      - VLESS-n00588
 
 rules:
   - GEOIP,LAN,DIRECT,no-resolve
