@@ -1,9 +1,12 @@
 {
-  "updated": "2026-12-06 06:05:34",
-  "updated_utc": "2026-12-06T06:05:34Z",
-  "nodes": 16,
-  "elapsed": 59.0,
-  "platform": "Linux/x86_64",
-  "fastest_ms": 383,
-  "avg_ms": 904
+  "updated": "2026-12-06 22:01:01",
+  "updated_utc": "2026-12-06T14:01:01Z",
+  "nodes": 18,
+  "stable": 13,
+  "tested": 2456,
+  "source": "client-verified",
+  "platform": "nt/AMD64",
+  "elapsed": 741.8,
+  "fastest_ms": 1276,
+  "avg_ms": 2964
 }
