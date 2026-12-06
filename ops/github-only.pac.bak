@@ -1,0 +1,24 @@
+// 只把 GitHub 相关域名走本地代理（WARP: 127.0.0.1:40000），其余全部直连
+function FindProxyForURL(url, host) {
+    host = host.toLowerCase();
+
+    // GitHub 主域名及其所有子域（api.github.com、codeload.github.com、gist.github.com 等）
+    if (dnsDomainIs(host, ".github.com") || host == "github.com") return "PROXY 127.0.0.1:40000";
+
+    // GitHub 的资源/内容域
+    var ghDomains = [
+        "github.io",
+        "githubassets.com",
+        "githubusercontent.com",
+        "github.dev",
+        "githubnext.com",
+        "ghcr.io",
+        "github-cloud.s3.amazonaws.com"
+    ];
+    for (var i = 0; i < ghDomains.length; i++) {
+        if (dnsDomainIs(host, "." + ghDomains[i]) || host == ghDomains[i]) return "PROXY 127.0.0.1:40000";
+    }
+
+    // 其他一律直连
+    return "DIRECT";
+}

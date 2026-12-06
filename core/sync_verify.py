@@ -84,17 +84,46 @@ def get_xray():
     return 'xray'
 
 
-def local_ip():
-    """本机出口 IP（Cloudflare trace，比 ip-api 稳定且不限流）"""
+def _trace():
+    """本机出口信息（Cloudflare trace，--noproxy 保证不吃系统代理）"""
     try:
-        r = subprocess.run([CURL, '-s', '-m', '10', TARGET_TRACE],
-                           capture_output=True, timeout=15, creationflags=NOC)
+        r = subprocess.run(
+            [CURL, '-s', '-m', '10', '--noproxy', '*', TARGET_TRACE],
+            capture_output=True, timeout=15, creationflags=NOC)
+        d = {}
         for ln in r.stdout.decode('utf-8', 'ignore').splitlines():
-            if ln.startswith('ip='):
-                return ln[3:].strip()
+            if '=' in ln:
+                k, v = ln.split('=', 1)
+                d[k.strip()] = v.strip()
+        return d
     except Exception:
-        pass
-    return ''
+        return {}
+
+
+def local_ip():
+    return _trace().get('ip', '')
+
+
+def preflight_network(allow_warp=False):
+    """验证前自检出口。WARP 一开，所有节点都从 Cloudflare 出去，
+    测出来的“可用”是假数据（历史上 212 个可用就是这么来的）。"""
+    d = _trace()
+    ip = d.get('ip', '')
+    warp = (d.get('warp') == 'on')
+    if not warp and ip.startswith(('104.28.', '172.64.', '162.159.')):
+        warp = True   # trace 没给 warp 字段时按常见 WARP 出口段兜底判断
+    if warp and not allow_warp:
+        print('')
+        print('❌ 出口自检: WARP 正在生效（出口 %s）' % (ip or '未知'))
+        print('   这样所有节点都从 Cloudflare 出去，测出来的可用性是假的。')
+        print('   处理: warp-cli disconnect  （或把 WARP 切到 proxy 模式）后再跑。')
+        print('   确实要测就加 --allow-warp。')
+        return False
+    if warp:
+        print('  ⚠ 出口自检: WARP 生效中（--allow-warp），本轮结果只供自测')
+    else:
+        print('  出口自检: %s · WARP 未生效' % (ip or '未知'))
+    return True
 
 
 def free_port():
@@ -488,6 +517,10 @@ def main():
     print('=' * 66)
     print('  云端采集 → 本地验证')
     print('=' * 66)
+
+    # ── 0. 出口自检：WARP 开着就中止，别再造假数据 ──
+    if not preflight_network('--allow-warp' in sys.argv):
+        return 2
 
     # ── 1. 下载数据库 ──
     print('\n[1/6] 获取节点数据库...')
