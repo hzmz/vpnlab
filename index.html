@@ -118,6 +118,9 @@ h1{font-size:20px;font-weight:700;letter-spacing:-.3px}
 .updated{font-size:11px;color:#5F6577;margin-top:9px;
          display:flex;align-items:center;gap:5px}
 .updated .live{width:5px;height:5px;border-radius:50%;background:#38CD85}
+.mini-link{margin-left:auto;color:#6B7181;text-decoration:none;
+           border-bottom:1px dotted #3A3E4A;font-size:11px}
+.mini-link:active{color:#38CD85}
 
 /* ── 进度 ── */
 .prog{display:none;margin-top:12px;padding:14px;
@@ -209,58 +212,28 @@ textarea{position:absolute;left:-9999px;top:0;opacity:0}
     <h1>VPN-Lab</h1>
   </div>
   <div class="meta">
-    <span class="dot"></span>12-06 22:04 · 18 个节点可用
+    <span class="dot"></span>12-06 22:16 · 18 个节点可用
   </div>
 </div>
 
 <div class="wrap">
 
-  <!-- 节点更新 -->
+  <!-- 节点来源说明 -->
   <div class="refresh">
     <div class="refresh-ico">⟳</div>
     <div class="refresh-body">
-      <div class="refresh-name">刷新节点数据库</div>
-      <div class="refresh-desc">云端只采集，1-2 分钟；真实可用性由本地客户端验证</div>
+      <div class="refresh-name">节点由桌面端本地验证</div>
+      <div class="refresh-desc">
+        云端每 6 小时自动采集原始节点，不需要手动点；<br>
+        真实可用性在桌面端「更新节点」里验证后，才会出现在本页。
+      </div>
     </div>
-    <button class="refresh-btn" id="refreshBtn" onclick="triggerUpdate()">
-      立即更新
-    </button>
   </div>
   <div class="updated">
     <span class="live"></span>
-    <span id="lastUpdate">上次验证 12-06 22:01 · 2,456 个候选里筛出 18 个（稳定 13）</span>
-  </div>
-
-  <!-- 实时进度 -->
-  <div class="prog" id="progBox">
-    <div class="prog-row" id="step1">
-      <span class="spin"></span>
-      <span>提交云端任务</span>
-      <span class="prog-time" id="t1"></span>
-    </div>
-    <div class="prog-row" id="step2">
-      <span class="dot-wait"></span>
-      <span>抓取订阅源</span>
-      <span class="prog-time" id="t2"></span>
-    </div>
-    <div class="prog-row" id="step3">
-      <span class="dot-wait"></span>
-      <span>解析节点</span>
-      <span class="prog-time" id="t3"></span>
-    </div>
-    <div class="prog-row" id="step4">
-      <span class="dot-wait"></span>
-      <span>生成数据库</span>
-      <span class="prog-time" id="t4"></span>
-    </div>
-    <div class="prog-row" id="step5">
-      <span class="dot-wait"></span>
-      <span>部署数据库</span>
-      <span class="prog-time" id="t5"></span>
-    </div>
-    <a class="prog-link" id="actionsLink" href="#" target="_blank" rel="noopener">
-      查看 Actions 详细日志 →
-    </a>
+    <span id="lastUpdate">上次验证 12-06 22:04 · 2,456 个候选里筛出 18 个（稳定 13）</span>
+    <a class="mini-link" href="https://github.com/hzmz/vpnlab/actions/workflows/update.yml"
+       target="_blank" rel="noopener">采集记录</a>
   </div>
 
   <!-- 订阅地址 -->
@@ -467,107 +440,6 @@ function doCopy(text, msg){
   try { ok = document.execCommand('copy'); } catch(e) {}
   document.body.removeChild(ta);
   show(ok ? (msg || '已复制') : '复制失败，请长按选择');
-}
-
-var REPO = 'hzmz/vpnlab';
-var API_RUNS = 'https://api.github.com/repos/' + REPO + '/actions/runs?per_page=1';
-var ACTIONS = 'https://github.com/' + REPO + '/actions/workflows/update.yml';
-var pollTimer = null;
-var startTime = 0;
-
-function triggerUpdate(){
-  var btn = document.getElementById('refreshBtn');
-
-  if(!confirm('刷新云端节点数据库？\n\n云端只做采集（1-2 分钟），不会改变本页的可用节点。\n要在本机验证并更新本页，请在客户端点「更新节点」。')){
-    return;
-  }
-
-  btn.disabled = true;
-  btn.textContent = '进行中';
-  show('任务已提交');
-
-  // 显示进度面板
-  startTime = Date.now();
-  document.getElementById('progBox').classList.add('show');
-  document.getElementById('actionsLink').href = ACTIONS;
-  resetProgress();
-  setStep(1, 'run', '提交云端任务');
-
-  window.open(ACTIONS, '_blank');
-
-  // 开始轮询
-  pollProgress();
-  pollTimer = setInterval(pollProgress, 15000);
-}
-
-function resetProgress(){
-  for(var i=1;i<=5;i++){
-    var r = document.getElementById('step'+i);
-    if(!r) continue;
-    var d = r.querySelector('span:nth-child(1)');
-    d.className = 'dot-wait';
-    document.getElementById('t'+i).textContent = '';
-  }
-}
-
-function setStep(n, state, text){
-  var r = document.getElementById('step'+n);
-  if(!r) return;
-  var d = r.querySelector('span:nth-child(1)');
-  var label = r.querySelector('span:nth-child(2)');
-  if(text) label.textContent = text;
-
-  if(state === 'run'){
-    d.className = 'spin';
-  } else if(state === 'ok'){
-    d.className = 'dot-ok';
-    d.textContent = '✓';
-    var el = document.getElementById('t'+n);
-    if(el && !el.textContent){
-      var sec = Math.round((Date.now() - startTime) / 1000);
-      el.textContent = sec + 's';
-    }
-  } else if(state === 'err'){
-    d.className = 'dot-err';
-    d.textContent = '!';
-  }
-}
-
-function pollProgress(){
-  fetch(API_RUNS + '&t=' + Date.now())
-    .then(function(r){ return r.json(); })
-    .then(function(j){
-      var run = (j.workflow_runs && j.workflow_runs[0]);
-      if(!run) return;
-
-      var st = run.status;
-      var el = Math.round((Date.now() - startTime) / 1000);
-      document.getElementById('t1').textContent = el + 's';
-
-      if(st === 'queued'){
-        setStep(1, 'run', '云端排队中');
-      } else if(st === 'in_progress'){
-        setStep(1, 'ok', '任务已提交');
-        setStep(2, 'run', '抓取订阅源');
-      } else if(st === 'completed'){
-        clearInterval(pollTimer);
-        var ok = run.conclusion === 'success';
-        for(var i=2;i<=5;i++){
-          setStep(i, ok ? 'ok' : 'err');
-        }
-        var btn = document.getElementById('refreshBtn');
-        btn.disabled = false;
-        btn.textContent = '立即更新';
-
-        if(ok){
-          show('更新完成，正在刷新...');
-          setTimeout(function(){ location.reload(); }, 2000);
-        } else {
-          show('更新失败，查看 Actions 日志');
-        }
-      }
-    })
-    .catch(function(){});
 }
 
 function toggleNodes(el){
