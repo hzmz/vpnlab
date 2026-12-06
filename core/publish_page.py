@@ -25,6 +25,7 @@ DIST = os.path.join(LAB, 'dist')
 
 SUB_URL = 'https://hzmz.github.io/vpnlab/sub.txt'
 SUB_URL2 = 'https://cdn.jsdelivr.net/gh/hzmz/vpnlab@main/sub.txt'
+CAND_URL = 'https://hzmz.github.io/vpnlab/dist/candidates.txt'
 
 PAGE = r'''<!DOCTYPE html>
 <html lang="zh-CN">
@@ -341,6 +342,25 @@ textarea{position:absolute;left:-9999px;top:0;opacity:0}
     </div>
   </div>
 
+  <!-- 候选池 -->
+  <div class="card">
+    <div class="card-h">🎯 候选池（手机自己测）</div>
+    <div class="card-d">__CANDLINE__</div>
+    <div class="subbox">
+      <div class="sublabel">Candidate Pool</div>
+      <div class="suburl">__CANDURL__</div>
+    </div>
+    <button class="btn b-blue" onclick="cpCand()">
+      复制候选池地址
+    </button>
+    <div class="tip" style="margin-top:12px">
+      <b>怎么用</b>
+      v2rayNG 右上角 → 订阅设置 → 加这个地址 → 更新订阅 →<br>
+      选中全部 → 「测试全部配置」→ 按延迟排序，能通的留着，其余删掉。<br>
+      测的是你手机当下的网络，比电脑那边更接近真实。
+    </div>
+  </div>
+
   <!-- 快捷操作 -->
   <div class="card">
     <div class="card-h">⚡ 快捷导入</div>
@@ -464,6 +484,7 @@ textarea{position:absolute;left:-9999px;top:0;opacity:0}
 </div>
 
 <textarea id="suburl">__SUBURL__</textarea>
+<textarea id="candurl">__CANDURL__</textarea>
 <textarea id="allnodes">__ALLURIS__</textarea>
 <textarea id="allssr">__ALLSSR__</textarea>
 
@@ -648,6 +669,9 @@ function toggleSsr(el){
 function cpSub(){
   doCopy(document.getElementById('suburl').value.trim(), '订阅地址已复制');
 }
+function cpCand(){
+  doCopy(document.getElementById('candurl').value.trim(), '候选池地址已复制');
+}
 function cpAll(){
   doCopy(document.getElementById('allnodes').value, '全部 __COUNT__ 个节点已复制');
 }
@@ -804,6 +828,28 @@ def build():
     except Exception:
         pass
 
+    # 候选池规模（dist/candidates.meta.json 由 GitHub Action 写）
+    candline = '云端还没生成候选池，点上面「立即采集」跑一次'
+    try:
+        cm = json.load(open(os.path.join(DIST, 'candidates.meta.json'),
+                            encoding='utf-8'))
+        cnt = int(cm.get('count') or 0)
+        cu = cm.get('generated_utc') or ''
+        cw = ''
+        try:
+            from datetime import datetime, timezone
+            cw = datetime.strptime(cu, '%Y-%m-%dT%H:%M:%SZ') \
+                .replace(tzinfo=timezone.utc).astimezone() \
+                .strftime('%m-%d %H:%M')
+        except Exception:
+            pass
+        if cnt:
+            candline = ('%d 个配置合法的候选 · %s 生成<br>'
+                        '没验过活性，导入手机测一遍再留'
+                        % (cnt, cw or '—'))
+    except Exception:
+        pass
+
     return (PAGE
             .replace('__TIME__', time.strftime('%m-%d %H:%M'))
             .replace('__UPDATED__', updated)
@@ -812,6 +858,8 @@ def build():
             .replace('__COUNT__', str(len(uris)))
             .replace('__SUBURL__', SUB_URL)
             .replace('__SUBURL2__', SUB_URL2)
+            .replace('__CANDURL__', CAND_URL)
+            .replace('__CANDLINE__', candline)
             .replace('__NODES__', '\n'.join(nodes))
             .replace('__SSRCARD__', ssr_card)
             .replace('__ALLURIS__', html.escape('\n'.join(uris)))

@@ -59,6 +59,13 @@ jobs:
           echo "nodes=$N" >> $GITHUB_OUTPUT
           echo "节点数: $N"
 
+      - name: 生成候选池（给手机端自己测）
+        if: steps.res.outputs.nodes != '0'
+        env:
+          PYTHONIOENCODING: utf-8
+        run: |
+          python core/build_candidates.py 200 2>&1 | tee -a update.log
+
       - name: 部署到根目录
         if: steps.res.outputs.nodes != '0'
         run: |
@@ -78,6 +85,7 @@ jobs:
           T=$(date -u '+%m-%d %H:%M UTC')
 
           git add dist/database.json dist/collect.json 2>/dev/null || true
+          git add dist/candidates.txt dist/candidates.meta.json 2>/dev/null || true
           if git diff --staged --quiet; then
             echo "无变更"
           else
@@ -91,7 +99,7 @@ jobs:
         continue-on-error: true
         run: |
           # 客户端默认从 jsDelivr 下载数据库，推送后主动清一次缓存
-          for f in dist/database.json dist/collect.json; do
+          for f in dist/database.json dist/collect.json dist/candidates.txt; do
             curl -s -m 20 "https://purge.jsdelivr.net/gh/hzmz/vpnlab@main/$f" || true
             echo "purged $f"
           done

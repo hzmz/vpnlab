@@ -244,7 +244,7 @@ textarea{position:absolute;left:-9999px;top:0;opacity:0}
     <h1>VPN-Lab</h1>
   </div>
   <div class="meta">
-    <span class="dot"></span>12-06 22:51 · 18 个节点可用
+    <span class="dot"></span>12-06 23:12 · 18 个节点可用
   </div>
 </div>
 
@@ -310,6 +310,25 @@ textarea{position:absolute;left:-9999px;top:0;opacity:0}
     <div class="subbox" style="margin-top:10px">
       <div class="sublabel">备用地址（主地址打不开时用）</div>
       <div class="suburl">https://cdn.jsdelivr.net/gh/hzmz/vpnlab@main/sub.txt</div>
+    </div>
+  </div>
+
+  <!-- 候选池 -->
+  <div class="card">
+    <div class="card-h">🎯 候选池（手机自己测）</div>
+    <div class="card-d">200 个配置合法的候选 · 12-06 23:11 生成<br>没验过活性，导入手机测一遍再留</div>
+    <div class="subbox">
+      <div class="sublabel">Candidate Pool</div>
+      <div class="suburl">https://hzmz.github.io/vpnlab/dist/candidates.txt</div>
+    </div>
+    <button class="btn b-blue" onclick="cpCand()">
+      复制候选池地址
+    </button>
+    <div class="tip" style="margin-top:12px">
+      <b>怎么用</b>
+      v2rayNG 右上角 → 订阅设置 → 加这个地址 → 更新订阅 →<br>
+      选中全部 → 「测试全部配置」→ 按延迟排序，能通的留着，其余删掉。<br>
+      测的是你手机当下的网络，比电脑那边更接近真实。
     </div>
   </div>
 
@@ -454,6 +473,7 @@ textarea{position:absolute;left:-9999px;top:0;opacity:0}
 </div>
 
 <textarea id="suburl">https://hzmz.github.io/vpnlab/sub.txt</textarea>
+<textarea id="candurl">https://hzmz.github.io/vpnlab/dist/candidates.txt</textarea>
 <textarea id="allnodes">vless://2d6b68d0-8376-4338-8225-db1c8226a6eb@8d3887t.nl25.h1clayd.shop:443?encryption=none&amp;type=tcp&amp;security=reality&amp;sni=8d3887t.nl25.h1clayd.shop&amp;pbk=U7ImjCYEBT1tWOuNwz06qezlLVXsXDkcwVUKfIwV6BM&amp;sid=3c32e1d148f1b29c&amp;fp=chrome#VLESS-n03095
 ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@202.50.253.90:19999#SHADOWSOCKS-n00133
 vmess://eyJ2IjoiMiIsInBzIjoiVk1FU1MtbjAxODE3IiwiYWRkIjoiMTIwLjQ4LjEzMy4xNjIiLCJwb3J0IjoiMTAwODYiLCJpZCI6ImEwNjNkMjk3LWM1NzctNDMzZC05NjRmLTc0ZGVjODI4NzMyNiIsImFpZCI6IjAiLCJzY3kiOiJhdXRvIiwibmV0Ijoid3MiLCJ0eXBlIjoibm9uZSIsImhvc3QiOiIiLCJwYXRoIjoiLyIsInRscyI6IiIsInNuaSI6IiIsImFscG4iOiIiLCJmcCI6IiJ9
@@ -655,6 +675,9 @@ function toggleSsr(el){
 }
 function cpSub(){
   doCopy(document.getElementById('suburl').value.trim(), '订阅地址已复制');
+}
+function cpCand(){
+  doCopy(document.getElementById('candurl').value.trim(), '候选池地址已复制');
 }
 function cpAll(){
   doCopy(document.getElementById('allnodes').value, '全部 18 个节点已复制');
