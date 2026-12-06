@@ -1,0 +1,20 @@
+{
+  "generated": "2026-12-06 14:09:09",
+  "generated_utc": "2026-12-06T14:09:09Z",
+  "total": 6905,
+  "elapsed": 1.4,
+  "source": "cloud-collect",
+  "protocols": {
+    "shadowsocks": 685,
+    "vmess": 1126,
+    "vless": 4520,
+    "trojan": 574
+  },
+  "security": {
+    "none": 2116,
+    "tls": 3339,
+    "reality": 1443,
+    "false": 7
+  },
+  "size_kb": 2772.0
+}
