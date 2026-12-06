@@ -62,13 +62,9 @@ jobs:
       - name: 部署到根目录
         if: steps.res.outputs.nodes != '0'
         run: |
-          # 节点数据库（客户端 sync_verify.py 下载这个）
-          [ -f dist/database.json ] && cp dist/database.json ./database.json
-
-          # 注意：根目录 status.json 归本地验证所有，云端不要覆盖
-
-          echo "=== 根目录 ==="
-          ls -lh database.json 2>/dev/null || true
+          # 数据库只放 dist/（客户端走 jsDelivr 的 dist 路径），
+          # 不再复制一份到根目录：每 6 小时 3 MB 的重复提交会把仓库撑爆。
+          # 根目录 status.json / index.html / sub.txt 归本地验证所有，云端不碰。
           echo "=== dist ==="
           ls -lh dist/ 2>/dev/null || true
 
@@ -81,7 +77,7 @@ jobs:
           N="${{ steps.res.outputs.nodes }}"
           T=$(date -u '+%m-%d %H:%M UTC')
 
-          git add database.json dist/ 2>/dev/null || true
+          git add dist/database.json dist/collect.json 2>/dev/null || true
           if git diff --staged --quiet; then
             echo "无变更"
           else
