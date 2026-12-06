@@ -209,7 +209,7 @@ textarea{position:absolute;left:-9999px;top:0;opacity:0}
     <h1>VPN-Lab</h1>
   </div>
   <div class="meta">
-    <span class="dot"></span>12-06 06:05 · 16 个节点可用
+    <span class="dot"></span>12-06 22:01 · 18 个节点可用
   </div>
 </div>
 
@@ -219,8 +219,8 @@ textarea{position:absolute;left:-9999px;top:0;opacity:0}
   <div class="refresh">
     <div class="refresh-ico">⟳</div>
     <div class="refresh-body">
-      <div class="refresh-name">更新节点</div>
-      <div class="refresh-desc">抓取 · 验证 · 发布，云端运行 5-10 分钟</div>
+      <div class="refresh-name">刷新节点数据库</div>
+      <div class="refresh-desc">云端只采集，1-2 分钟；真实可用性由本地客户端验证</div>
     </div>
     <button class="refresh-btn" id="refreshBtn" onclick="triggerUpdate()">
       立即更新
@@ -228,7 +228,7 @@ textarea{position:absolute;left:-9999px;top:0;opacity:0}
   </div>
   <div class="updated">
     <span class="live"></span>
-    <span id="lastUpdate">上次更新: 12-03 17:27 · 16 个节点可用</span>
+    <span id="lastUpdate">上次更新: 12-06 21:59 · 18 个节点可用</span>
   </div>
 
   <!-- 实时进度 -->
@@ -245,17 +245,17 @@ textarea{position:absolute;left:-9999px;top:0;opacity:0}
     </div>
     <div class="prog-row" id="step3">
       <span class="dot-wait"></span>
-      <span>TCP 探测</span>
+      <span>解析节点</span>
       <span class="prog-time" id="t3"></span>
     </div>
     <div class="prog-row" id="step4">
       <span class="dot-wait"></span>
-      <span>真实代理验证</span>
+      <span>生成数据库</span>
       <span class="prog-time" id="t4"></span>
     </div>
     <div class="prog-row" id="step5">
       <span class="dot-wait"></span>
-      <span>导出并部署</span>
+      <span>部署数据库</span>
       <span class="prog-time" id="t5"></span>
     </div>
     <a class="prog-link" id="actionsLink" href="#" target="_blank" rel="noopener">
@@ -269,11 +269,15 @@ textarea{position:absolute;left:-9999px;top:0;opacity:0}
     <div class="card-d">复制后粘贴到 v2rayNG 的订阅设置，更新节点后地址不变</div>
     <div class="subbox">
       <div class="sublabel">Subscription URL</div>
-      <div class="suburl">https://gist.githubusercontent.com/hzmz/b943ad63ddcbe531d23eb8a360c7c803/raw/sub.txt</div>
+      <div class="suburl">https://hzmz.github.io/vpnlab/sub.txt</div>
     </div>
     <button class="btn b-green" onclick="cpSub()">
       复制订阅地址
     </button>
+    <div class="subbox" style="margin-top:10px">
+      <div class="sublabel">备用地址（主地址打不开时用）</div>
+      <div class="suburl">https://cdn.jsdelivr.net/gh/hzmz/vpnlab@main/sub.txt</div>
+    </div>
   </div>
 
   <!-- 快捷操作 -->
@@ -281,7 +285,7 @@ textarea{position:absolute;left:-9999px;top:0;opacity:0}
     <div class="card-h">⚡ 快捷导入</div>
     <div class="card-d">不订阅也行，直接复制节点粘贴导入</div>
     <button class="btn b-blue" onclick="cpAll()">
-      复制全部 16 个节点
+      复制全部 18 个节点
     </button>
   </div>
 
@@ -291,32 +295,35 @@ textarea{position:absolute;left:-9999px;top:0;opacity:0}
       <div class="left">
         <span class="arrow">▶</span>
         <span class="card-h" style="margin:0">节点列表</span>
-        <span class="count-badge">16</span>
+        <span class="count-badge">18</span>
       </div>
       <span style="font-size:11.5px;color:#5F6577">点击展开</span>
     </div>
     <div class="collapse-body" id="nodeBody">
       <div class="card-d" style="margin-top:11px">点右侧「复制」单个导入</div>
-      <div class="node"><div class="node-info"><div class="node-name">SHADOWSOCKS-n00123</div><div class="node-tag"><span class="pill p-ss">SS</span><span>167.17.64.22:19999</span></div></div><button class="cp" onclick="doCopy('ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@167.17.64.22:19999#SHADOWSOCKS-n00123','节点已复制')">复制</button></div>
-<div class="node"><div class="node-info"><div class="node-name">SHADOWSOCKS-n00124</div><div class="node-tag"><span class="pill p-ss">SS</span><span>198.244.201.129:19999</span></div></div><button class="cp" onclick="doCopy('ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@198.244.201.129:19999#SHADOWSOCKS-n00124','节点已复制')">复制</button></div>
-<div class="node"><div class="node-info"><div class="node-name">VLESS-n03268</div><div class="node-tag"><span class="pill p-vless">VLESS</span><span>93.123.101.198:443</span></div></div><button class="cp" onclick="doCopy('vless://a346c521-7a7f-452b-9356-a4893feb5982@93.123.101.198:443?encryption=none&type=tcp&security=reality&sni=de14-r.bankai.party&pbk=FWitre1jinQR7qz5HQ0q2Q4Gg9xA9B0SyizCziN7Ch0&fp=chrome&flow=xtls-rprx-vision#VLESS-n03268','节点已复制')">复制</button></div>
-<div class="node"><div class="node-info"><div class="node-name">SHADOWSOCKS-n01385</div><div class="node-tag"><span class="pill p-ss">SS</span><span>193.108.116.98:19999</span></div></div><button class="cp" onclick="doCopy('ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@193.108.116.98:19999#SHADOWSOCKS-n01385','节点已复制')">复制</button></div>
-<div class="node"><div class="node-info"><div class="node-name">SHADOWSOCKS-n00122</div><div class="node-tag"><span class="pill p-ss">SS</span><span>167.17.64.175:19999</span></div></div><button class="cp" onclick="doCopy('ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@167.17.64.175:19999#SHADOWSOCKS-n00122','节点已复制')">复制</button></div>
-<div class="node"><div class="node-info"><div class="node-name">VLESS-n00515</div><div class="node-tag"><span class="pill p-vless">VLESS</span><span>147.45.61.144:443</span></div></div><button class="cp" onclick="doCopy('vless://04812b68-47ad-48ee-b96d-ab9127679634@147.45.61.144:443?encryption=none&type=tcp&security=reality&sni=s2.frenchymyrsep.click&pbk=tmiOsPsVgiWU7usQWetCpVdEp3ZTWl9tPY-r399JdCs&sid=b725584749527b07&fp=chrome&flow=xtls-rprx-vision#VLESS-n00515','节点已复制')">复制</button></div>
-<div class="node"><div class="node-info"><div class="node-name">VLESS-n03460</div><div class="node-tag"><span class="pill p-vless">VLESS</span><span>9.247.23.209:443</span></div></div><button class="cp" onclick="doCopy('vless://b9bfa54d-bc44-4592-a6d6-89a9665d286f@9.247.23.209:443?encryption=none&type=tcp&security=reality&sni=mother-earth.fyi&pbk=SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc&fp=chrome&flow=xtls-rprx-vision#VLESS-n03460','节点已复制')">复制</button></div>
-<div class="node"><div class="node-info"><div class="node-name">VLESS-n00491</div><div class="node-tag"><span class="pill p-vless">VLESS</span><span>179.255.176.26:20113</span></div></div><button class="cp" onclick="doCopy('vless://cc84e386-b814-4cc8-bef1-a0732da9a6b3@179.255.176.26:20113?encryption=none&type=tcp&security=reality&sni=betmenvpn.store&pbk=zc8xxFUb7t-0Sqa4tORr_uTH4bFKsJjyqqgTLeoGtlY&sid=fcfff30694e4a94b&fp=chrome&flow=xtls-rprx-vision#VLESS-n00491','节点已复制')">复制</button></div>
-<div class="node"><div class="node-info"><div class="node-name">SHADOWSOCKS-n00889</div><div class="node-tag"><span class="pill p-ss">SS</span><span>136.176.66.193:443</span></div></div><button class="cp" onclick="doCopy('ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTpTV0JKMmVPQ3JMSmtBQUE@136.176.66.193:443#SHADOWSOCKS-n00889','节点已复制')">复制</button></div>
-<div class="node"><div class="node-info"><div class="node-name">VLESS-n04967</div><div class="node-tag"><span class="pill p-vless">VLESS</span><span>104.18.19.2:2087</span></div></div><button class="cp" onclick="doCopy('vless://40af9131-d540-448a-bc56-5bba147a1dc3@104.18.19.2:2087?encryption=none&type=ws&security=tls&sni=proxy-34l.pages.dev&fp=chrome&path=/&host=proxy-34l.pages.dev#VLESS-n04967','节点已复制')">复制</button></div>
-<div class="node"><div class="node-info"><div class="node-name">VLESS-n03615</div><div class="node-tag"><span class="pill p-vless">VLESS</span><span>164.37.224.238:443</span></div></div><button class="cp" onclick="doCopy('vless://cda0862a-0f87-4be9-8ed8-1d0c9e382839@164.37.224.238:443?encryption=none&type=xhttp&security=reality&sni=80cb66x.nl13.h1clayd.click&pbk=jhVdP7NFUaEXGfrmOqJlMCHTvqn3fymbzPfPT6NO4i0&sid=f72d4a2c7cbbacb1&fp=chrome#VLESS-n03615','节点已复制')">复制</button></div>
-<div class="node"><div class="node-info"><div class="node-name">VLESS-n03619</div><div class="node-tag"><span class="pill p-vless">VLESS</span><span>195.206.235.74:443</span></div></div><button class="cp" onclick="doCopy('vless://cda0862a-0f87-4be9-8ed8-1d0c9e382839@195.206.235.74:443?encryption=none&type=tcp&security=reality&sni=f0d7aft.nl13.h1clayd.click&pbk=kkCGiCQCKnkozJR1KKCRNtmdBECmThCgI9VSv7iDcWI&sid=8956c57cb4c4f8d2&fp=chrome#VLESS-n03619','节点已复制')">复制</button></div>
-<div class="node"><div class="node-info"><div class="node-name">VLESS-n00372</div><div class="node-tag"><span class="pill p-vless">VLESS</span><span>179.255.176.26:20129</span></div></div><button class="cp" onclick="doCopy('vless://cc84e386-b814-4cc8-bef1-a0732da9a6b3@179.255.176.26:20129?encryption=none&type=tcp&security=reality&sni=betmenvpn.store&pbk=UMxsvJW2VnITcnoBmK9AiMWK0iDZptSGTKY6l6cYfB8&sid=0c68c075fb4afb06&fp=edge&flow=xtls-rprx-vision#VLESS-n00372','节点已复制')">复制</button></div>
-<div class="node"><div class="node-info"><div class="node-name">VLESS-n04871</div><div class="node-tag"><span class="pill p-vless">VLESS</span><span>8.6.112.0:443</span></div></div><button class="cp" onclick="doCopy('vless://eac64826-e281-49c2-88bf-cd0078675b09@8.6.112.0:443?encryption=none&type=ws&security=tls&sni=worker3.cexewob845.workers.dev&fp=firefox&path=/Nu2VsE5wrioADb0C&host=worker3.cexewob845.workers.dev#VLESS-n04871','节点已复制')">复制</button></div>
-<div class="node"><div class="node-info"><div class="node-name">TROJAN-n04598</div><div class="node-tag"><span class="pill p-ssr">TROJAN</span><span>172.67.128.240:443</span></div></div><button class="cp" onclick="doCopy('trojan://e4ef5c9e-f4b1-4cc8-9389-1ae324700b25@172.67.128.240:443?type=ws&sni=sopor-gpbs.amirkhanir20.workers.dev#TROJAN-n04598','节点已复制')">复制</button></div>
-<div class="node"><div class="node-info"><div class="node-name">TROJAN-n04628</div><div class="node-tag"><span class="pill p-ssr">TROJAN</span><span>104.18.12.229:8443</span></div></div><button class="cp" onclick="doCopy('trojan://trojan@104.18.12.229:8443?type=ws&sni=longwanghen.pages.dev#TROJAN-n04628','节点已复制')">复制</button></div>
+      <div class="node"><div class="node-info"><div class="node-name">VLESS-n03095</div><div class="node-tag"><span class="pill p-vless">VLESS</span><span>8d3887t.nl25.h1clayd.shop:443</span></div></div><button class="cp" onclick="doCopy('vless://2d6b68d0-8376-4338-8225-db1c8226a6eb@8d3887t.nl25.h1clayd.shop:443?encryption=none&type=tcp&security=reality&sni=8d3887t.nl25.h1clayd.shop&pbk=U7ImjCYEBT1tWOuNwz06qezlLVXsXDkcwVUKfIwV6BM&sid=3c32e1d148f1b29c&fp=chrome#VLESS-n03095','节点已复制')">复制</button></div>
+<div class="node"><div class="node-info"><div class="node-name">SHADOWSOCKS-n00133</div><div class="node-tag"><span class="pill p-ss">SS</span><span>202.50.253.90:19999</span></div></div><button class="cp" onclick="doCopy('ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@202.50.253.90:19999#SHADOWSOCKS-n00133','节点已复制')">复制</button></div>
+<div class="node"><div class="node-info"><div class="node-name">VMESS-3</div><div class="node-tag"><span class="pill p-vmess">VMESS</span><span>120.48.133.162:10086</span></div></div><button class="cp" onclick="doCopy('vmess://eyJ2IjoiMiIsInBzIjoiVk1FU1MtbjAxODE3IiwiYWRkIjoiMTIwLjQ4LjEzMy4xNjIiLCJwb3J0IjoiMTAwODYiLCJpZCI6ImEwNjNkMjk3LWM1NzctNDMzZC05NjRmLTc0ZGVjODI4NzMyNiIsImFpZCI6IjAiLCJzY3kiOiJhdXRvIiwibmV0Ijoid3MiLCJ0eXBlIjoibm9uZSIsImhvc3QiOiIiLCJwYXRoIjoiLyIsInRscyI6IiIsInNuaSI6IiIsImFscG4iOiIiLCJmcCI6IiJ9','节点已复制')">复制</button></div>
+<div class="node"><div class="node-info"><div class="node-name">SHADOWSOCKS-n00012</div><div class="node-tag"><span class="pill p-ss">SS</span><span>202.50.253.72:19999</span></div></div><button class="cp" onclick="doCopy('ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@202.50.253.72:19999#SHADOWSOCKS-n00012','节点已复制')">复制</button></div>
+<div class="node"><div class="node-info"><div class="node-name">VLESS-n04544</div><div class="node-tag"><span class="pill p-vless">VLESS</span><span>edge.bookmai.com:443</span></div></div><button class="cp" onclick="doCopy('vless://b9bfa54d-bc44-4592-a6d6-89a9665d286f@edge.bookmai.com:443?encryption=none&type=tcp&security=reality&sni=mother-earth.fyi&pbk=SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc&fp=chrome&flow=xtls-rprx-vision#VLESS-n04544','节点已复制')">复制</button></div>
+<div class="node"><div class="node-info"><div class="node-name">SHADOWSOCKS-n00170</div><div class="node-tag"><span class="pill p-ss">SS</span><span>202.50.253.18:19999</span></div></div><button class="cp" onclick="doCopy('ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@202.50.253.18:19999#SHADOWSOCKS-n00170','节点已复制')">复制</button></div>
+<div class="node"><div class="node-info"><div class="node-name">VLESS-n00267</div><div class="node-tag"><span class="pill p-vless">VLESS</span><span>nl.alpheratzz.org:8443</span></div></div><button class="cp" onclick="doCopy('vless://fedcf544-dc4f-4160-affc-d6aa35fc7e58@nl.alpheratzz.org:8443?encryption=none&type=tcp&security=tls&sni=api-v1-6b10251e.vmagnum.win&fp=firefox&alpn=h2&flow=xtls-rprx-vision#VLESS-n00267','节点已复制')">复制</button></div>
+<div class="node"><div class="node-info"><div class="node-name">SHADOWSOCKS-n00007</div><div class="node-tag"><span class="pill p-ss">SS</span><span>202.50.253.63:19999</span></div></div><button class="cp" onclick="doCopy('ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@202.50.253.63:19999#SHADOWSOCKS-n00007','节点已复制')">复制</button></div>
+<div class="node"><div class="node-info"><div class="node-name">SHADOWSOCKS-n00306</div><div class="node-tag"><span class="pill p-ss">SS</span><span>47.254.143.169:443</span></div></div><button class="cp" onclick="doCopy('ss://MjAyMi1ibGFrZTMtY2hhY2hhMjAtcG9seTEzMDU6OHlPM0FOV2VmdXVHczFsUktYRUNRQTFGRWh4bFdGVjJwcFFNY0JhWm81WT0@47.254.143.169:443#SHADOWSOCKS-n00306','节点已复制')">复制</button></div>
+<div class="node"><div class="node-info"><div class="node-name">VLESS-n03973</div><div class="node-tag"><span class="pill p-vless">VLESS</span><span>13.141.36.121:443</span></div></div><button class="cp" onclick="doCopy('vless://891f0db1-7a8c-40b5-9c47-39f540e12c64@13.141.36.121:443?encryption=none&type=tcp&security=reality&sni=bdc5a0t.lt1.h1clayd.click&pbk=I-cI3okOx4SiWx96IJOm9T0EZV-MX_7NwZ4DeKS1WDo&sid=0b7a02ad3ef5b4e3&fp=chrome#VLESS-n03973','节点已复制')">复制</button></div>
+<div class="node"><div class="node-info"><div class="node-name">VLESS-n00491</div><div class="node-tag"><span class="pill p-vless">VLESS</span><span>n4.fernstatic.com:443</span></div></div><button class="cp" onclick="doCopy('vless://ad295072-0049-4981-a9aa-6314c43e87e5@n4.fernstatic.com:443?encryption=none&type=xhttp&security=reality&sni=n4.fernstatic.com&pbk=0MSoevDfxrS1SB5IVdzFT2sMmicWY3Q1FjgZWbqsvXo&sid=3b1a6acf74e481e7&fp=chrome#VLESS-n00491','节点已复制')">复制</button></div>
+<div class="node"><div class="node-info"><div class="node-name">VLESS-n04488</div><div class="node-tag"><span class="pill p-vless">VLESS</span><span>185.16.110.62:443</span></div></div><button class="cp" onclick="doCopy('vless://b538377e-c372-414d-bd02-becfed21852f@185.16.110.62:443?encryption=none&type=ws&security=tls&sni=shazam.wbciran.com&fp=chrome&path=/usiHjIz&host=shazam.wbciran.com#VLESS-n04488','节点已复制')">复制</button></div>
+<div class="node"><div class="node-info"><div class="node-name">VMESS-13</div><div class="node-tag"><span class="pill p-vmess">VMESS</span><span>188.114.99.137:443</span></div></div><button class="cp" onclick="doCopy('vmess://eyJ2IjoiMiIsInBzIjoiVk1FU1MtbjAwMDAyIiwiYWRkIjoiMTg4LjExNC45OS4xMzciLCJwb3J0IjoiNDQzIiwiaWQiOiI2YTg5YTIxNS0yMmJmLTRiZDctOTY0Mi1iOTViMmUwOTU4M2EiLCJhaWQiOiIwIiwic2N5IjoiYXV0byIsIm5ldCI6IndzIiwidHlwZSI6Im5vbmUiLCJob3N0IjoiZ3VhbndhbmcuYXdzbm8uY29tIiwicGF0aCI6Ii9obHMvY2N0djVwaGQubTN1OCIsInRscyI6InRscyIsInNuaSI6Imd1YW53YW5nLmF3c25vLmNvbSIsImFscG4iOiIiLCJmcCI6ImNocm9tZSJ9','节点已复制')">复制</button></div>
+<div class="node"><div class="node-info"><div class="node-name">VMESS-14</div><div class="node-tag"><span class="pill p-vmess">VMESS</span><span>172.67.190.164:443</span></div></div><button class="cp" onclick="doCopy('vmess://eyJ2IjoiMiIsInBzIjoiVk1FU1MtbjA1MjgyIiwiYWRkIjoiMTcyLjY3LjE5MC4xNjQiLCJwb3J0IjoiNDQzIiwiaWQiOiI2YTg5YTIxNS0yMmJmLTRiZDctOTY0Mi1iOTViMmUwOTU4M2EiLCJhaWQiOiIwIiwic2N5IjoiYXV0byIsIm5ldCI6IndzIiwidHlwZSI6Im5vbmUiLCJob3N0IjoiZ3VhbndhbmcuYXdzbm8uY29tIiwicGF0aCI6Ii9obHMvY2N0djVwaGQubTN1OCIsInRscyI6InRscyIsInNuaSI6Imd1YW53YW5nLmF3c25vLmNvbSIsImFscG4iOiIiLCJmcCI6ImZpcmVmb3gifQ==','节点已复制')">复制</button></div>
+<div class="node"><div class="node-info"><div class="node-name">VLESS-n04922</div><div class="node-tag"><span class="pill p-vless">VLESS</span><span>196.242.3.9:443</span></div></div><button class="cp" onclick="doCopy('vless://e3a5bf36-5607-4fc7-bd56-a11d335e204b@196.242.3.9:443?encryption=none&type=tcp&security=reality&sni=c12d96t.es7.h1clayd.click&pbk=9XQoqN7-WFqEQyy7qCfnduEISTbInIc3O-JOCB7PM2w&sid=81aa48dc17a132ee&fp=chrome#VLESS-n04922','节点已复制')">复制</button></div>
+<div class="node"><div class="node-info"><div class="node-name">VLESS-n00481</div><div class="node-tag"><span class="pill p-vless">VLESS</span><span>5d0319t.nl7.h1clayd.click:443</span></div></div><button class="cp" onclick="doCopy('vless://cda0862a-0f87-4be9-8ed8-1d0c9e382839@5d0319t.nl7.h1clayd.click:443?encryption=none&type=tcp&security=reality&sni=5d0319t.nl7.h1clayd.click&pbk=l-GzBDuNuhnjxoRlZqKvT7jAt_sbVAxhGFsAttO5kXs&sid=361d0dd59c70516f&fp=chrome#VLESS-n00481','节点已复制')">复制</button></div>
+<div class="node"><div class="node-info"><div class="node-name">VLESS-n00482</div><div class="node-tag"><span class="pill p-vless">VLESS</span><span>e60833x.nl7.h1clayd.click:443</span></div></div><button class="cp" onclick="doCopy('vless://cda0862a-0f87-4be9-8ed8-1d0c9e382839@e60833x.nl7.h1clayd.click:443?encryption=none&type=xhttp&security=reality&sni=e60833x.nl7.h1clayd.click&pbk=jIRVNEf9SpuWP2nJrAbHGGIUnfzOmwZZlrNGw-Y-O2Q&sid=2d2598d60447a967&fp=qq#VLESS-n00482','节点已复制')">复制</button></div>
+<div class="node"><div class="node-info"><div class="node-name">VLESS-n00588</div><div class="node-tag"><span class="pill p-vless">VLESS</span><span>ffffff.02o.ccwu.cc:443</span></div></div><button class="cp" onclick="doCopy('vless://ec7b8366-7003-4363-802a-9a08494ffc40@ffffff.02o.ccwu.cc:443?encryption=none&type=xhttp&security=tls&sni=ffffff.02o.ccwu.cc&fp=chrome&alpn=h2#VLESS-n00588','节点已复制')">复制</button></div>
     </div>
   </div>
 
-  <div class="card"><div class="collapse-h" onclick="toggleSsr(this)"><div class="left"><span class="arrow">▶</span><span class="card-h" style="margin:0">SSR 节点</span><span class="count-badge">1</span></div><span style="font-size:11.5px;color:#5F6577">点击展开</span></div><div class="collapse-body" id="ssrBody"><div class="card-d" style="margin-top:11px">v2rayNG 不支持，需 ShadowsocksR 客户端</div><div class="node"><div class="node-info"><div class="node-name">SSR 节点</div><div class="node-tag"><span class="pill p-ssr">SSR</span></div></div><button class="cp ssr" onclick="doCopy('ssr://c3NyMi43NjI5ODgueHl6OjMzMzM2OmF1dGhfY2hhaW5fYTpjaGFjaGEyMC1pZXRmOnRsczEuMl90aWNrZXRfYXV0aDpaRzl1WjNSaGFYZGhibWN1WTI5dC8_b2Jmc3BhcmFtPSZyZW1hcmtzPVUxTlM2SXFDNTRLNQ','SSR 已复制')">复制</button></div><button class="btn b-blue" style="margin-top:10px" onclick="cpSsr()">复制全部 SSR</button></div></div>
+  <div class="card"><div class="collapse-h" onclick="toggleSsr(this)"><div class="left"><span class="arrow">▶</span><span class="card-h" style="margin:0">SSR 节点</span><span class="count-badge">2</span></div><span style="font-size:11.5px;color:#5F6577">点击展开</span></div><div class="collapse-body" id="ssrBody"><div class="card-d" style="margin-top:11px">v2rayNG 不支持，需 ShadowsocksR 客户端</div><div class="node"><div class="node-info"><div class="node-name">SSR 节点</div><div class="node-tag"><span class="pill p-ssr">SSR</span></div></div><button class="cp ssr" onclick="doCopy('ssr://c3NyMi43NjI5ODgueHl6OjMzMzM2OmF1dGhfY2hhaW5fYTpjaGFjaGEyMC1pZXRmOnRsczEuMl90aWNrZXRfYXV0aDpaRzl1WjNSaGFYZGhibWN1WTI5dC8_b2Jmc3BhcmFtPSZyZW1hcmtzPVUxTlM2SXFDNTRLNQ','SSR 已复制')">复制</button></div>
+<div class="node"><div class="node-info"><div class="node-name">SSR 节点</div><div class="node-tag"><span class="pill p-ssr">SSR</span></div></div><button class="cp ssr" onclick="doCopy('ssr://c3NyMi43NjI5ODgueHl6OjMzMzM2OmF1dGhfY2hhaW5fYTpjaGFjaGEyMC1pZXRmOnRsczEuMl90aWNrZXRfYXV0aDpaRzl1WjNSaGFYZGhibWN1WTI5dC8_cmVtYXJrcz1VMU5TNklxQzU0SzU','SSR 已复制')">复制</button></div><button class="btn b-blue" style="margin-top:10px" onclick="cpSsr()">复制全部 SSR</button></div></div>
 
   <!-- 客户端下载 -->
   <div class="card">
@@ -413,24 +420,27 @@ textarea{position:absolute;left:-9999px;top:0;opacity:0}
   <span>✓</span><span id="toast-text">已复制</span>
 </div>
 
-<textarea id="suburl">https://gist.githubusercontent.com/hzmz/b943ad63ddcbe531d23eb8a360c7c803/raw/sub.txt</textarea>
-<textarea id="allnodes">ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@167.17.64.22:19999#SHADOWSOCKS-n00123
-ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@198.244.201.129:19999#SHADOWSOCKS-n00124
-vless://a346c521-7a7f-452b-9356-a4893feb5982@93.123.101.198:443?encryption=none&amp;type=tcp&amp;security=reality&amp;sni=de14-r.bankai.party&amp;pbk=FWitre1jinQR7qz5HQ0q2Q4Gg9xA9B0SyizCziN7Ch0&amp;fp=chrome&amp;flow=xtls-rprx-vision#VLESS-n03268
-ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@193.108.116.98:19999#SHADOWSOCKS-n01385
-ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@167.17.64.175:19999#SHADOWSOCKS-n00122
-vless://04812b68-47ad-48ee-b96d-ab9127679634@147.45.61.144:443?encryption=none&amp;type=tcp&amp;security=reality&amp;sni=s2.frenchymyrsep.click&amp;pbk=tmiOsPsVgiWU7usQWetCpVdEp3ZTWl9tPY-r399JdCs&amp;sid=b725584749527b07&amp;fp=chrome&amp;flow=xtls-rprx-vision#VLESS-n00515
-vless://b9bfa54d-bc44-4592-a6d6-89a9665d286f@9.247.23.209:443?encryption=none&amp;type=tcp&amp;security=reality&amp;sni=mother-earth.fyi&amp;pbk=SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc&amp;fp=chrome&amp;flow=xtls-rprx-vision#VLESS-n03460
-vless://cc84e386-b814-4cc8-bef1-a0732da9a6b3@179.255.176.26:20113?encryption=none&amp;type=tcp&amp;security=reality&amp;sni=betmenvpn.store&amp;pbk=zc8xxFUb7t-0Sqa4tORr_uTH4bFKsJjyqqgTLeoGtlY&amp;sid=fcfff30694e4a94b&amp;fp=chrome&amp;flow=xtls-rprx-vision#VLESS-n00491
-ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTpTV0JKMmVPQ3JMSmtBQUE@136.176.66.193:443#SHADOWSOCKS-n00889
-vless://40af9131-d540-448a-bc56-5bba147a1dc3@104.18.19.2:2087?encryption=none&amp;type=ws&amp;security=tls&amp;sni=proxy-34l.pages.dev&amp;fp=chrome&amp;path=/&amp;host=proxy-34l.pages.dev#VLESS-n04967
-vless://cda0862a-0f87-4be9-8ed8-1d0c9e382839@164.37.224.238:443?encryption=none&amp;type=xhttp&amp;security=reality&amp;sni=80cb66x.nl13.h1clayd.click&amp;pbk=jhVdP7NFUaEXGfrmOqJlMCHTvqn3fymbzPfPT6NO4i0&amp;sid=f72d4a2c7cbbacb1&amp;fp=chrome#VLESS-n03615
-vless://cda0862a-0f87-4be9-8ed8-1d0c9e382839@195.206.235.74:443?encryption=none&amp;type=tcp&amp;security=reality&amp;sni=f0d7aft.nl13.h1clayd.click&amp;pbk=kkCGiCQCKnkozJR1KKCRNtmdBECmThCgI9VSv7iDcWI&amp;sid=8956c57cb4c4f8d2&amp;fp=chrome#VLESS-n03619
-vless://cc84e386-b814-4cc8-bef1-a0732da9a6b3@179.255.176.26:20129?encryption=none&amp;type=tcp&amp;security=reality&amp;sni=betmenvpn.store&amp;pbk=UMxsvJW2VnITcnoBmK9AiMWK0iDZptSGTKY6l6cYfB8&amp;sid=0c68c075fb4afb06&amp;fp=edge&amp;flow=xtls-rprx-vision#VLESS-n00372
-vless://eac64826-e281-49c2-88bf-cd0078675b09@8.6.112.0:443?encryption=none&amp;type=ws&amp;security=tls&amp;sni=worker3.cexewob845.workers.dev&amp;fp=firefox&amp;path=/Nu2VsE5wrioADb0C&amp;host=worker3.cexewob845.workers.dev#VLESS-n04871
-trojan://e4ef5c9e-f4b1-4cc8-9389-1ae324700b25@172.67.128.240:443?type=ws&amp;sni=sopor-gpbs.amirkhanir20.workers.dev#TROJAN-n04598
-trojan://trojan@104.18.12.229:8443?type=ws&amp;sni=longwanghen.pages.dev#TROJAN-n04628</textarea>
-<textarea id="allssr">ssr://c3NyMi43NjI5ODgueHl6OjMzMzM2OmF1dGhfY2hhaW5fYTpjaGFjaGEyMC1pZXRmOnRsczEuMl90aWNrZXRfYXV0aDpaRzl1WjNSaGFYZGhibWN1WTI5dC8_b2Jmc3BhcmFtPSZyZW1hcmtzPVUxTlM2SXFDNTRLNQ</textarea>
+<textarea id="suburl">https://hzmz.github.io/vpnlab/sub.txt</textarea>
+<textarea id="allnodes">vless://2d6b68d0-8376-4338-8225-db1c8226a6eb@8d3887t.nl25.h1clayd.shop:443?encryption=none&amp;type=tcp&amp;security=reality&amp;sni=8d3887t.nl25.h1clayd.shop&amp;pbk=U7ImjCYEBT1tWOuNwz06qezlLVXsXDkcwVUKfIwV6BM&amp;sid=3c32e1d148f1b29c&amp;fp=chrome#VLESS-n03095
+ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@202.50.253.90:19999#SHADOWSOCKS-n00133
+vmess://eyJ2IjoiMiIsInBzIjoiVk1FU1MtbjAxODE3IiwiYWRkIjoiMTIwLjQ4LjEzMy4xNjIiLCJwb3J0IjoiMTAwODYiLCJpZCI6ImEwNjNkMjk3LWM1NzctNDMzZC05NjRmLTc0ZGVjODI4NzMyNiIsImFpZCI6IjAiLCJzY3kiOiJhdXRvIiwibmV0Ijoid3MiLCJ0eXBlIjoibm9uZSIsImhvc3QiOiIiLCJwYXRoIjoiLyIsInRscyI6IiIsInNuaSI6IiIsImFscG4iOiIiLCJmcCI6IiJ9
+ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@202.50.253.72:19999#SHADOWSOCKS-n00012
+vless://b9bfa54d-bc44-4592-a6d6-89a9665d286f@edge.bookmai.com:443?encryption=none&amp;type=tcp&amp;security=reality&amp;sni=mother-earth.fyi&amp;pbk=SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc&amp;fp=chrome&amp;flow=xtls-rprx-vision#VLESS-n04544
+ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@202.50.253.18:19999#SHADOWSOCKS-n00170
+vless://fedcf544-dc4f-4160-affc-d6aa35fc7e58@nl.alpheratzz.org:8443?encryption=none&amp;type=tcp&amp;security=tls&amp;sni=api-v1-6b10251e.vmagnum.win&amp;fp=firefox&amp;alpn=h2&amp;flow=xtls-rprx-vision#VLESS-n00267
+ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@202.50.253.63:19999#SHADOWSOCKS-n00007
+ss://MjAyMi1ibGFrZTMtY2hhY2hhMjAtcG9seTEzMDU6OHlPM0FOV2VmdXVHczFsUktYRUNRQTFGRWh4bFdGVjJwcFFNY0JhWm81WT0@47.254.143.169:443#SHADOWSOCKS-n00306
+vless://891f0db1-7a8c-40b5-9c47-39f540e12c64@13.141.36.121:443?encryption=none&amp;type=tcp&amp;security=reality&amp;sni=bdc5a0t.lt1.h1clayd.click&amp;pbk=I-cI3okOx4SiWx96IJOm9T0EZV-MX_7NwZ4DeKS1WDo&amp;sid=0b7a02ad3ef5b4e3&amp;fp=chrome#VLESS-n03973
+vless://ad295072-0049-4981-a9aa-6314c43e87e5@n4.fernstatic.com:443?encryption=none&amp;type=xhttp&amp;security=reality&amp;sni=n4.fernstatic.com&amp;pbk=0MSoevDfxrS1SB5IVdzFT2sMmicWY3Q1FjgZWbqsvXo&amp;sid=3b1a6acf74e481e7&amp;fp=chrome#VLESS-n00491
+vless://b538377e-c372-414d-bd02-becfed21852f@185.16.110.62:443?encryption=none&amp;type=ws&amp;security=tls&amp;sni=shazam.wbciran.com&amp;fp=chrome&amp;path=/usiHjIz&amp;host=shazam.wbciran.com#VLESS-n04488
+vmess://eyJ2IjoiMiIsInBzIjoiVk1FU1MtbjAwMDAyIiwiYWRkIjoiMTg4LjExNC45OS4xMzciLCJwb3J0IjoiNDQzIiwiaWQiOiI2YTg5YTIxNS0yMmJmLTRiZDctOTY0Mi1iOTViMmUwOTU4M2EiLCJhaWQiOiIwIiwic2N5IjoiYXV0byIsIm5ldCI6IndzIiwidHlwZSI6Im5vbmUiLCJob3N0IjoiZ3VhbndhbmcuYXdzbm8uY29tIiwicGF0aCI6Ii9obHMvY2N0djVwaGQubTN1OCIsInRscyI6InRscyIsInNuaSI6Imd1YW53YW5nLmF3c25vLmNvbSIsImFscG4iOiIiLCJmcCI6ImNocm9tZSJ9
+vmess://eyJ2IjoiMiIsInBzIjoiVk1FU1MtbjA1MjgyIiwiYWRkIjoiMTcyLjY3LjE5MC4xNjQiLCJwb3J0IjoiNDQzIiwiaWQiOiI2YTg5YTIxNS0yMmJmLTRiZDctOTY0Mi1iOTViMmUwOTU4M2EiLCJhaWQiOiIwIiwic2N5IjoiYXV0byIsIm5ldCI6IndzIiwidHlwZSI6Im5vbmUiLCJob3N0IjoiZ3VhbndhbmcuYXdzbm8uY29tIiwicGF0aCI6Ii9obHMvY2N0djVwaGQubTN1OCIsInRscyI6InRscyIsInNuaSI6Imd1YW53YW5nLmF3c25vLmNvbSIsImFscG4iOiIiLCJmcCI6ImZpcmVmb3gifQ==
+vless://e3a5bf36-5607-4fc7-bd56-a11d335e204b@196.242.3.9:443?encryption=none&amp;type=tcp&amp;security=reality&amp;sni=c12d96t.es7.h1clayd.click&amp;pbk=9XQoqN7-WFqEQyy7qCfnduEISTbInIc3O-JOCB7PM2w&amp;sid=81aa48dc17a132ee&amp;fp=chrome#VLESS-n04922
+vless://cda0862a-0f87-4be9-8ed8-1d0c9e382839@5d0319t.nl7.h1clayd.click:443?encryption=none&amp;type=tcp&amp;security=reality&amp;sni=5d0319t.nl7.h1clayd.click&amp;pbk=l-GzBDuNuhnjxoRlZqKvT7jAt_sbVAxhGFsAttO5kXs&amp;sid=361d0dd59c70516f&amp;fp=chrome#VLESS-n00481
+vless://cda0862a-0f87-4be9-8ed8-1d0c9e382839@e60833x.nl7.h1clayd.click:443?encryption=none&amp;type=xhttp&amp;security=reality&amp;sni=e60833x.nl7.h1clayd.click&amp;pbk=jIRVNEf9SpuWP2nJrAbHGGIUnfzOmwZZlrNGw-Y-O2Q&amp;sid=2d2598d60447a967&amp;fp=qq#VLESS-n00482
+vless://ec7b8366-7003-4363-802a-9a08494ffc40@ffffff.02o.ccwu.cc:443?encryption=none&amp;type=xhttp&amp;security=tls&amp;sni=ffffff.02o.ccwu.cc&amp;fp=chrome&amp;alpn=h2#VLESS-n00588</textarea>
+<textarea id="allssr">ssr://c3NyMi43NjI5ODgueHl6OjMzMzM2OmF1dGhfY2hhaW5fYTpjaGFjaGEyMC1pZXRmOnRsczEuMl90aWNrZXRfYXV0aDpaRzl1WjNSaGFYZGhibWN1WTI5dC8_b2Jmc3BhcmFtPSZyZW1hcmtzPVUxTlM2SXFDNTRLNQ
+ssr://c3NyMi43NjI5ODgueHl6OjMzMzM2OmF1dGhfY2hhaW5fYTpjaGFjaGEyMC1pZXRmOnRsczEuMl90aWNrZXRfYXV0aDpaRzl1WjNSaGFYZGhibWN1WTI5dC8_cmVtYXJrcz1VMU5TNklxQzU0SzU</textarea>
 
 <script>
 var toastTimer = null;
@@ -468,7 +478,7 @@ var startTime = 0;
 function triggerUpdate(){
   var btn = document.getElementById('refreshBtn');
 
-  if(!confirm('重新抓取并验证节点？\n\n云端运行 5-10 分钟，可实时查看进度。')){
+  if(!confirm('刷新云端节点数据库？\n\n云端只做采集（1-2 分钟），不会改变本页的可用节点。\n要在本机验证并更新本页，请在客户端点「更新节点」。')){
     return;
   }
 
@@ -560,7 +570,7 @@ function pollProgress(){
     .catch(function(){});
 }
 
-function toggleNodes(el)function toggleNodes(el){
+function toggleNodes(el){
   var body = document.getElementById('nodeBody');
   var open = body.classList.toggle('open');
   el.classList.toggle('open', open);
@@ -577,7 +587,7 @@ function cpSub(){
   doCopy(document.getElementById('suburl').value.trim(), '订阅地址已复制');
 }
 function cpAll(){
-  doCopy(document.getElementById('allnodes').value, '全部 16 个节点已复制');
+  doCopy(document.getElementById('allnodes').value, '全部 18 个节点已复制');
 }
 function cpSsr(){
   doCopy(document.getElementById('allssr').value, 'SSR 节点已复制');
