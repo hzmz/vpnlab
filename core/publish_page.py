@@ -143,7 +143,7 @@ h1{font-size:20px;font-weight:700;letter-spacing:-.3px}
 .refresh-btn:active{transform:scale(.94);background:#2FB574}
 .refresh-btn:disabled{background:#3A3E4A;color:#6B7181;cursor:not-allowed}
 .updated{font-size:11px;color:#5F6577;margin-top:9px;
-         display:flex;align-items:center;gap:5px}
+         display:flex;align-items:center;gap:5px;flex-wrap:wrap}
 .updated .live{width:5px;height:5px;border-radius:50%;background:#38CD85}
 .mini-link{margin-left:auto;color:#6B7181;text-decoration:none;
            border-bottom:1px dotted #3A3E4A;font-size:11px}

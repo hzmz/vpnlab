@@ -213,8 +213,12 @@ def main():
             'source': 'local-probe',
             'fastest_ms': min((g.get('ms', 99999) for g in good), default=None),
         }
-    meta['updated'] = time.strftime('%Y-%m-%d %H:%M:%S')
-    meta['updated_utc'] = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
+    # 只发布时不要把「验证时间」改成「发布时间」，否则网页上的“上次验证”会漂移
+    if not publish_only or not meta.get('updated'):
+        meta['updated'] = time.strftime('%Y-%m-%d %H:%M:%S')
+        meta['updated_utc'] = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
+    meta.setdefault('updated_utc',
+                    time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()))
     with open(meta_path, 'w', encoding='utf-8') as f:
         json.dump(meta, f, ensure_ascii=False, indent=2)
     os.makedirs(DIST, exist_ok=True)
