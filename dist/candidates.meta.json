@@ -1,8 +1,8 @@
 {
-  "generated_utc": "2026-12-16T23:47:52Z",
-  "generated": "2026-12-16 23:47:52",
-  "source_total": 6752,
-  "usable_total": 5435,
+  "generated_utc": "2026-12-17T04:51:21Z",
+  "generated": "2026-12-17 04:51:21",
+  "source_total": 6985,
+  "usable_total": 5505,
   "count": 200,
   "protocols": {
     "vless": 110,
