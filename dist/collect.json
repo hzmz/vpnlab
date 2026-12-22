@@ -1,20 +1,20 @@
 {
-  "generated": "2026-12-22 00:07:04",
-  "generated_utc": "2026-12-22T00:07:04Z",
-  "total": 6855,
-  "elapsed": 2.1,
+  "generated": "2026-12-22 13:35:16",
+  "generated_utc": "2026-12-22T13:35:16Z",
+  "total": 6656,
+  "elapsed": 2.3,
   "source": "cloud-collect",
   "protocols": {
-    "vmess": 1968,
-    "vless": 3434,
-    "shadowsocks": 991,
-    "trojan": 462
+    "vmess": 1924,
+    "vless": 3258,
+    "shadowsocks": 997,
+    "trojan": 477
   },
   "security": {
     "none": 2287,
-    "tls": 3133,
-    "reality": 1433,
-    "false": 2
+    "tls": 2976,
+    "reality": 1392,
+    "false": 1
   },
-  "size_kb": 2708.5
+  "size_kb": 2626.7
 }
