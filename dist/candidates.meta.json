@@ -1,14 +1,14 @@
 {
-  "generated_utc": "2026-12-25T22:31:47Z",
-  "generated": "2026-12-25 22:31:47",
-  "source_total": 6500,
-  "usable_total": 5472,
+  "generated_utc": "2026-12-26T04:49:30Z",
+  "generated": "2026-12-26 04:49:30",
+  "source_total": 7704,
+  "usable_total": 6675,
   "count": 200,
   "protocols": {
-    "vless": 80,
+    "vless": 101,
     "trojan": 17,
-    "vmess": 64,
-    "shadowsocks": 39
+    "vmess": 51,
+    "shadowsocks": 31
   },
-  "size_kb": 66.2
+  "size_kb": 65.6
 }
